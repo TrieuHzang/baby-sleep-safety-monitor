@@ -19,6 +19,7 @@
 <p align="center">
   <img src="./docs/images/san_pham.jpg" width="850" alt="Nguyên mẫu hệ thống">
 </p>
+
 <p align="center"><i>Hình 1. Nguyên mẫu hệ thống giám sát an toàn giấc ngủ cho trẻ sơ sinh</i></p>
 
 ## 1. Giới thiệu
@@ -38,6 +39,8 @@ Các chức năng chính:
 - Điều khiển âm thanh trắng theo điều kiện vận hành của hệ thống.
 - Ghi nhận sự kiện và thông tin cảnh báo vào cơ sở dữ liệu SQLite.
 - Giám sát trong điều kiện thiếu sáng nhờ camera NoIR và đèn hồng ngoại.
+- Hỗ trợ giám sát liên tục, không giới hạn tổng số sự kiện cảnh báo theo phiên trong chế độ Real Baby được cấu hình tương ứng.
+- Hỗ trợ quản lý vòng đời chương trình bằng systemd trên Raspberry Pi OS.
 
 ## 2. Thiết kế phần cứng
 
@@ -76,6 +79,7 @@ Các chức năng chính:
 | Gửi thông báo | Telegram Bot API |
 | Gửi SMS | SIM7600CE, lệnh AT |
 | Lưu trữ sự kiện | SQLite |
+| Quản lý tiến trình | systemd |
 | Quản lý mã nguồn | Git, GitHub |
 
 ### 3.2. Nguyên lý hoạt động
@@ -90,7 +94,20 @@ Kết quả từ hai nhánh được đưa đến bộ điều phối sự kiệ
 <p align="center">
   <img src="./docs/images/luudo_tongquat.jpg" width="450" alt="Lưu đồ hoạt động tổng quát">
 </p>
+
 <p align="center"><i>Hình 2. Lưu đồ hoạt động tổng quát của hệ thống</i></p>
+
+### 3.3. Chương trình tích hợp Real Baby R46I
+
+Chương trình Real Baby R46I kế thừa các thành phần xử lý đã được xây dựng qua những giai đoạn phát triển trước đó.
+
+`run_live.py` đóng vai trò chương trình khởi chạy, quản lý tiến trình xử lý chính và ghi nhật ký hoạt động.
+
+`r46l_real_live_candidate.py` tích hợp cơ chế sử dụng chung kết quả suy luận thị giác, giúp hạn chế các phép tính trùng lặp trên cùng khung hình.
+
+Các thành phần xử lý phía dưới tiếp tục thực hiện thu nhận dữ liệu, phát hiện trẻ, suy luận tư thế, phân tích che phủ mặt, nhận diện tiếng khóc và điều phối cảnh báo.
+
+Đối với chế độ không giới hạn tổng số sự kiện, chương trình sử dụng thêm `r46i_unlimited_boot.py`. Thành phần này điều chỉnh giới hạn của bộ điều phối cảnh báo trong phiên chạy Real Baby mà không cần sửa trực tiếp các tệp nguồn đã được khóa SHA256.
 
 ## 4. Các chức năng chính
 
@@ -105,6 +122,7 @@ Khi không đủ điều kiện xác nhận, hệ thống áp dụng **chính s�
 <p align="center">
   <img src="./docs/images/baby_detect.jpg" width="550" alt="Kết quả phát hiện trẻ">
 </p>
+
 <p align="center"><i>Hình 3. Kết quả phát hiện trẻ bằng YOLO</i></p>
 
 ### 4.2. Ước lượng điểm đặc trưng và nhận diện tư thế
@@ -114,6 +132,7 @@ Mô hình **RTMPose-m** trích xuất các điểm đặc trưng trên cơ thể
 <p align="center">
   <img src="./docs/images/rtmpose_results.jpg" width="800" alt="Kết quả ước lượng điểm đặc trưng">
 </p>
+
 <p align="center"><i>Hình 4. Kết quả ước lượng các điểm đặc trưng cơ thể</i></p>
 
 Các trạng thái tư thế được biểu diễn như sau:
@@ -135,11 +154,13 @@ Chương trình xác định vùng quan tâm chứa đầu trẻ (**Head ROI**) 
 <p align="center">
   <img src="./docs/images/roi_head.jpg" width="600" alt="Vùng quan tâm chứa đầu trẻ">
 </p>
+
 <p align="center"><i>Hình 5. Kết quả xác định vùng đầu</i></p>
 
 <p align="center">
   <img src="./docs/images/face_covered.jpg" width="600" alt="Kết quả phát hiện che mặt">
 </p>
+
 <p align="center"><i>Hình 6. Kết quả nhận diện tình trạng che phủ vùng mặt</i></p>
 
 | Trạng thái | Ý nghĩa |
@@ -171,11 +192,13 @@ Kết quả suy luận đơn lẻ có thể sai lệch do thay đổi ánh sáng
 <p align="center">
   <img src="./docs/images/telegram_alert.jpg" width="750" alt="Cảnh báo qua Telegram">
 </p>
+
 <p align="center"><i>Hình 7. Thông báo và xác nhận cảnh báo qua Telegram</i></p>
 
 <p align="center">
   <img src="./docs/images/sms_alert.jpg" width="650" alt="Cảnh báo SMS dự phòng">
 </p>
+
 <p align="center"><i>Hình 8. Tin nhắn SMS cảnh báo dự phòng</i></p>
 
 ### 4.7. Phát âm thanh trắng
@@ -186,6 +209,23 @@ Hệ thống hỗ trợ phát âm thanh trắng qua loa USB nhằm phục vụ c
 
 Cơ sở dữ liệu **SQLite** lưu thông tin sự kiện, trạng thái cảnh báo và các dữ liệu phục vụ theo dõi, kiểm thử. Đối với sự kiện hình ảnh phù hợp, hệ thống có thể lưu ảnh tại thời điểm phát hiện.
 
+### 4.9. Quản lý sự kiện và vận hành liên tục
+
+Ở các phiên bản thử nghiệm ban đầu, hệ thống sử dụng tham số `max-events` để giới hạn tổng số tuyến cảnh báo được tạo trong một phiên chạy.
+
+Đối với chế độ giám sát liên tục của Real Baby R46I, chương trình bổ sung cơ chế cho phép sử dụng:
+
+`--seconds 0 --max-events 0`
+
+Trong đó:
+
+- `--seconds 0`: không đặt giới hạn thời gian cho vòng lặp giám sát.
+- `--max-events 0`: kích hoạt cơ chế không giới hạn tổng số tuyến cảnh báo theo phiên thông qua adapter R46I.
+
+Cơ chế này loại bỏ giới hạn tổng số sự kiện của bộ điều phối, nhưng không vô hiệu hóa các chính sách kiểm tra tính hợp lệ của sự kiện, chống trùng, xác nhận ACK hoặc hạn chế cảnh báo lặp.
+
+Chương trình cũng hỗ trợ quản lý tiến trình bằng systemd, bao gồm gửi tín hiệu dừng, theo dõi mã thoát và cấu hình khởi động lại có giới hạn khi xảy ra lỗi.
+
 ## 5. Lưu đồ thuật toán
 
 ### 5.1. Xử lý hình ảnh
@@ -193,6 +233,7 @@ Cơ sở dữ liệu **SQLite** lưu thông tin sự kiện, trạng thái cản
 <p align="center">
   <img src="./docs/images/luudo_hinhanh.jpg" width="750" alt="Lưu đồ xử lý hình ảnh">
 </p>
+
 <p align="center"><i>Hình 9. Lưu đồ xử lý hình ảnh</i></p>
 
 ### 5.2. Nhận diện tiếng khóc
@@ -200,6 +241,7 @@ Cơ sở dữ liệu **SQLite** lưu thông tin sự kiện, trạng thái cản
 <p align="center">
   <img src="./docs/images/luudo_tiengkhoc.jpg" width="450" alt="Lưu đồ nhận diện tiếng khóc">
 </p>
+
 <p align="center"><i>Hình 10. Lưu đồ nhận diện tiếng khóc</i></p>
 
 ### 5.3. Điều phối cảnh báo
@@ -207,6 +249,7 @@ Cơ sở dữ liệu **SQLite** lưu thông tin sự kiện, trạng thái cản
 <p align="center">
   <img src="./docs/images/luudo_canhbao.jpg" width="750" alt="Lưu đồ xử lý cảnh báo">
 </p>
+
 <p align="center"><i>Hình 11. Lưu đồ xử lý và điều phối cảnh báo</i></p>
 
 ## 6. Cấu trúc kho mã nguồn
@@ -216,22 +259,31 @@ baby-sleep-safety-monitor/
 ├── configs/                         # Cấu hình dữ liệu và mô hình
 ├── datasets/
 │   └── posture_v4/                  # Bộ dữ liệu tư thế được công bố
+├── deployment/
+│   └── systemd/
+│       ├── baby-real-r46i.service   # Dịch vụ tự khởi chạy Real Baby
+│       └── README.md                # Hướng dẫn triển khai dịch vụ
 ├── docs/
-│   ├── images/                     # Ảnh hệ thống, kết quả và lưu đồ
+│   ├── images/                      # Ảnh hệ thống, kết quả và lưu đồ
 │   ├── DATASETS_AND_MODELS.md
 │   └── SOURCE_NOTES.md
-├── models/                          # Các mô hình AI
+├── models/                           # Các mô hình AI
 ├── src/
-│   ├── step260r46i_candidate/       # Chương trình tích hợp Real Baby
-│   ├── step260r46f_candidate/       # Các thành phần tích hợp liên quan
-│   ├── real_baby_unified_v31/       # Xử lý thị giác và tư thế
+│   ├── step260r46i_candidate/
+│   │   ├── run_live.py              # Chương trình khởi chạy
+│   │   ├── r46l_real_live_candidate.py
+│   │   ├── r46i_unlimited_boot.py    # Adapter không giới hạn sự kiện
+│   │   ├── selftest_r46i_unlimited_integration.py
+│   │   └── ...                      # Các module tích hợp liên quan
+│   ├── step260r46f_candidate/        # Các thành phần tích hợp liên quan
+│   ├── real_baby_unified_v31/        # Xử lý thị giác và tư thế
 │   ├── baby_monitor_runtime_v1/     # Các thành phần xử lý nền tảng
-│   ├── yamnet_cry_pipeline_v2/     # Xử lý tiếng khóc và cảnh báo
-│   └── research/                    # Mã nguồn nghiên cứu tư thế V2/V3
+│   ├── yamnet_cry_pipeline_v2/      # Xử lý tiếng khóc và cảnh báo
+│   └── research/                     # Mã nguồn nghiên cứu tư thế V2/V3
 ├── results/
-│   ├── system_tests/               # Kiểm thử toàn hệ thống
-│   ├── vision/                     # Kiểm thử thị giác và vùng đầu
-│   └── research/                   # Kết quả nghiên cứu theo giai đoạn
+│   ├── system_tests/                # Kiểm thử toàn hệ thống
+│   ├── vision/                      # Kiểm thử thị giác và vùng đầu
+│   └── research/                    # Kết quả nghiên cứu theo giai đoạn
 ├── .gitattributes
 ├── .gitignore
 └── README.md
@@ -240,6 +292,12 @@ baby-sleep-safety-monitor/
 Sơ đồ chỉ thể hiện các thư mục chính; mã nguồn còn có những thư mục theo từng bước phát triển và thử nghiệm.
 
 **Mã nguồn chương trình tích hợp:** [`src/step260r46i_candidate/run_live.py`](src/step260r46i_candidate/run_live.py).
+
+**Bộ điều chỉnh giới hạn sự kiện:** [`src/step260r46i_candidate/r46i_unlimited_boot.py`](src/step260r46i_candidate/r46i_unlimited_boot.py).
+
+**Bài kiểm thử tích hợp:** [`src/step260r46i_candidate/selftest_r46i_unlimited_integration.py`](src/step260r46i_candidate/selftest_r46i_unlimited_integration.py).
+
+**Cấu hình và hướng dẫn triển khai systemd:** [`deployment/systemd/`](deployment/systemd/).
 
 **Các bước nghiên cứu tư thế:** [`src/research/posture_candidate_v2/`](src/research/posture_candidate_v2/) và [`src/research/posture_candidate_v3/`](src/research/posture_candidate_v3/), bao gồm chọn dữ liệu, tạo tập dữ liệu, huấn luyện, so sánh phương án và đánh giá.
 
@@ -282,6 +340,43 @@ Các tiêu chí đánh giá mô hình gồm độ chính xác, độ chính xác
 
 Các tệp trong `results/research/` được giữ theo tên nhánh và giai đoạn nghiên cứu để bảo toàn nguồn gốc. **Kết quả của những thử nghiệm trung gian không đồng nghĩa với kết quả cuối cùng của hệ thống**, vì dữ liệu, mô hình và điều kiện đánh giá có thể khác nhau.
 
+### 8.3. Kiểm thử vận hành liên tục và quản lý tiến trình
+
+Đối với Real Baby R46I, hệ thống đã được bổ sung và kiểm thử cơ chế loại bỏ giới hạn tổng số tuyến cảnh báo theo phiên.
+
+Bài kiểm thử tích hợp sử dụng `LifecycleCoordinator`, cơ sở dữ liệu SQLite tạm và bộ vận chuyển giả lập, không cần truy cập camera, microphone hoặc gửi thông báo thật.
+
+Kết quả:
+
+| Nội dung kiểm thử | Kết quả |
+| --- | --- |
+| Khởi tạo bộ điều phối không giới hạn sự kiện | PASS |
+| Tiếp nhận liên tiếp 15 sự kiện | PASS |
+| Sự kiện thứ 11–15 không bị chặn bởi giới hạn tổng | PASS |
+| Kiểm tra chống trùng `event_id` | PASS |
+| SQLite ghi nhận đủ 15 tuyến cảnh báo | PASS |
+| Bộ vận chuyển giả lập xử lý 15 lượt gửi Telegram | PASS |
+| ACK ngăn SMS dự phòng trong bài kiểm thử | PASS |
+| Kiểm thử tích hợp thông qua `systemd-run` | PASS |
+| Truyền mã thoát chương trình con về launcher | PASS |
+| Chuyển tiếp SIGINT và dừng an toàn giả lập | PASS |
+| systemd gửi SIGINT khi dừng dịch vụ thử nghiệm | PASS |
+| Kiểm tra cú pháp file systemd | PASS |
+
+Bài kiểm thử tích hợp kết thúc với trạng thái:
+
+```text
+R46I_UNLIMITED_INTEGRATION_PASS
+```
+
+Bài kiểm thử này xác nhận bộ điều phối không còn chặn các sự kiện thử nghiệm sau giới hạn 10 sự kiện và các cơ chế ACK, chống trùng vẫn hoạt động trong phạm vi kiểm thử.
+
+Các kết quả trên **không đồng nghĩa hệ thống đã được xác nhận vận hành liên tục không gián đoạn trong nhiều ngày**, hoặc đã kiểm thử đầy đủ khả năng phục hồi và gửi cảnh báo thật sau khi khởi động lại.
+
+Mã nguồn bài kiểm thử được lưu tại:
+
+[`src/step260r46i_candidate/selftest_r46i_unlimited_integration.py`](src/step260r46i_candidate/selftest_r46i_unlimited_integration.py).
+
 ## 9. Cài đặt và khởi chạy
 
 ### 9.1. Phần mềm cần thiết
@@ -290,6 +385,9 @@ Các tệp trong `results/research/` được giữ theo tên nhánh và giai đ
 - OpenCV, NumPy, ONNX Runtime, TensorFlow Lite Runtime.
 - ALSA, PySerial và SQLite.
 - Các mô hình, thiết bị ngoại vi và cấu hình phù hợp với phiên bản triển khai.
+- systemd để quản lý dịch vụ giám sát khi triển khai tự khởi chạy.
+
+Kho mã nguồn chứa các thành phần nghiên cứu và triển khai; không phải mọi thành phần đều có thể chạy ngay trên một thiết bị mới chỉ bằng thao tác clone repository. Cần chuẩn bị đúng môi trường Python, đường dẫn mô hình, các module phụ thuộc và cấu hình thiết bị.
 
 ### 9.2. Kiểm tra thiết bị
 
@@ -302,16 +400,72 @@ ls /dev/ttyUSB*
 
 Thông tin cần cấu hình gồm đường dẫn mô hình, thiết bị camera và âm thanh, thông tin Telegram, số điện thoại nhận SMS và cổng nối tiếp của SIM7600CE. Không công khai mã truy cập Telegram hoặc thông tin cá nhân trong mã nguồn.
 
-### 9.3. Khởi chạy hệ thống
+### 9.3. Khởi chạy thủ công
 
-Hệ thống trong quá trình thực nghiệm được **khởi chạy thủ công** trên Raspberry Pi. Lệnh sử dụng trên bản triển khai gốc:
+Trên Raspberry Pi đã được cấu hình đầy đủ, chương trình tích hợp Real Baby được lưu tại:
+
+`/home/pi4/step260r46i_candidate/run_live.py`
+
+Lệnh khởi chạy ở chế độ giám sát liên tục:
 
 ```bash
 cd /home/pi4/step260r46i_candidate
-python3 -u run_live.py --real --speaker-real --volume-checked --seconds 0 --max-events 3 | python3 -u simple_real_log_1hz.py
+
+python3 -u run_live.py \
+  --real \
+  --speaker-real \
+  --volume-checked \
+  --seconds 0 \
+  --max-events 0
 ```
 
-Đây là lệnh sử dụng trong môi trường đã chuẩn bị đầy đủ thư viện, mô hình, đường dẫn và thiết bị; không phải lệnh bảo đảm chạy ngay sau khi tải kho mã nguồn về một thiết bị khác.
+Trong đó, `--real` cho phép sử dụng các kênh cảnh báo thật, còn `--speaker-real --volume-checked` yêu cầu người vận hành đã kiểm tra âm lượng trước khi sử dụng loa.
+
+**Lưu ý:** Lệnh trên chỉ dành cho thiết bị đã cấu hình và kiểm tra đầy đủ. Khi chạy, chương trình có thể gửi cảnh báo thật. Không khởi chạy đồng thời một chương trình khác đang sử dụng cùng camera, microphone hoặc các thiết bị cảnh báo.
+
+### 9.4. Tự khởi chạy bằng systemd
+
+Hệ thống cung cấp file cấu hình systemd để hỗ trợ tự khởi chạy chương trình giám sát khi Raspberry Pi hoàn tất quá trình khởi động hệ điều hành.
+
+Tệp cấu hình:
+
+[`deployment/systemd/baby-real-r46i.service`](deployment/systemd/baby-real-r46i.service)
+
+Tệp hướng dẫn:
+
+[`deployment/systemd/README.md`](deployment/systemd/README.md)
+
+Cấu hình chính:
+
+| Thuộc tính | Giá trị |
+| --- | --- |
+| Chương trình khởi chạy | `run_live.py` |
+| Giới hạn thời gian | `--seconds 0` |
+| Giới hạn tổng sự kiện | `--max-events 0` |
+| Chính sách khởi động lại | `Restart=on-failure` |
+| Thời gian chờ trước khi khởi động lại | `RestartSec=30s` |
+| Khoảng thời gian giới hạn khởi động | `StartLimitIntervalSec=600s` |
+| Số lần khởi động được giới hạn | `StartLimitBurst=3` |
+| Tín hiệu dừng | `SIGINT` |
+| Thời gian chờ dừng | `TimeoutStopSec=90s` |
+
+Sau khi triển khai đúng mã nguồn và môi trường phụ thuộc trên Raspberry Pi, người vận hành có thể cài đặt file dịch vụ vào thư mục `/etc/systemd/system/`, nạp lại cấu hình và kích hoạt dịch vụ theo hướng dẫn trong `deployment/systemd/README.md`.
+
+File dịch vụ sử dụng các đường dẫn tuyệt đối phù hợp với cấu hình Raspberry Pi của dự án. Nếu triển khai sang thiết bị khác, cần điều chỉnh đường dẫn và môi trường thực thi tương ứng.
+
+**Trạng thái kiểm thử:** Cấu hình systemd và các cơ chế quản lý tiến trình đã vượt qua những bài kiểm thử ngoại tuyến. Dịch vụ Real Baby chưa được kích hoạt và chưa được xác nhận tự khởi chạy sau khi cấp nguồn trong cấu hình triển khai hiện tại.
+
+### 9.5. Kiểm thử ngoại tuyến
+
+Bài kiểm thử tích hợp cho cơ chế không giới hạn tổng số sự kiện:
+
+```bash
+PYTHONPATH=/usr/lib/python3/dist-packages \
+/home/pi4/baby_monitor_venvs/vision/bin/python \
+-u /home/pi4/step260r46i_candidate/selftest_r46i_unlimited_integration.py
+```
+
+Bài kiểm thử sử dụng sự kiện, cơ sở dữ liệu và bộ vận chuyển thử nghiệm. Nó không truy cập camera, microphone hoặc gửi Telegram/SMS thật.
 
 ## 10. Kết quả đạt được và hạn chế
 
@@ -324,7 +478,11 @@ python3 -u run_live.py --real --speaker-real --volume-checked --seconds 0 --max-
 - Xây dựng chức năng nhận diện tiếng khóc và xác nhận theo thời gian.
 - Tích hợp cảnh báo Telegram, xác nhận thông báo và SMS dự phòng.
 - Tích hợp phát âm thanh trắng và ghi nhận sự kiện bằng SQLite.
-- Thực hiện các thử nghiệm riêng lẻ và tích hợp trên hệ thống thực tế.
+- Bổ sung cơ chế không giới hạn tổng số sự kiện theo phiên cho bộ điều phối Real Baby R46I.
+- Kiểm thử tích hợp 15 sự kiện với SQLite và bộ vận chuyển cảnh báo giả lập.
+- Xây dựng cấu hình systemd để hỗ trợ tự khởi chạy và khởi động lại khi chương trình báo lỗi.
+- Kiểm thử ngoại tuyến khả năng truyền mã lỗi, chuyển tiếp SIGINT và dừng an toàn của chương trình.
+- Thực hiện các thử nghiệm riêng lẻ và tích hợp trên hệ thống thực tế, đồng thời bổ sung các bài kiểm thử phần mềm ngoại tuyến.
 
 ### 10.2. Hạn chế
 
@@ -333,7 +491,9 @@ python3 -u run_live.py --real --speaker-real --volume-checked --seconds 0 --max-
 - Tài nguyên tính toán của Raspberry Pi 4 còn hạn chế.
 - Chất lượng nhận diện tiếng khóc phụ thuộc vào tiếng ồn và vị trí microphone.
 - Việc gửi cảnh báo chịu ảnh hưởng của trạng thái kết nối mạng và module truyền thông.
-- Cần đánh giá thêm độ ổn định khi vận hành liên tục trong thời gian dài.
+- Cơ chế vận hành không giới hạn sự kiện mới được xác nhận ở mức kiểm thử tích hợp ngoại tuyến; cần đánh giá thêm với toàn bộ hệ thống hoạt động trong thời gian dài.
+- Dịch vụ Real Baby chưa được xác nhận qua kiểm thử tự khởi chạy sau khi cấp nguồn và phục hồi khi lỗi phần cứng xảy ra trong thực tế.
+- Cần tiếp tục đánh giá khả năng quản lý dung lượng nhật ký và tính liên tục của trạng thái cảnh báo sau khi tiến trình khởi động lại.
 
 ## 11. Hướng phát triển
 
@@ -341,7 +501,9 @@ python3 -u run_live.py --real --speaker-real --volume-checked --seconds 0 --max-
 - Cải thiện độ chính xác và độ ổn định của mô hình AI.
 - Tối ưu tốc độ xử lý và mức sử dụng tài nguyên trên Raspberry Pi.
 - Nghiên cứu lượng tử hóa mô hình để giảm chi phí suy luận.
-- Bổ sung cơ chế tự khởi động và tự phục hồi khi có lỗi.
+- Nâng cao khả năng tự phát hiện lỗi và khôi phục hoạt động khi camera, microphone hoặc các dịch vụ gặp sự cố.
+- Tiếp tục kiểm thử tự khởi chạy, phục hồi sau lỗi và điều phối cảnh báo trong điều kiện vận hành thực tế.
+- Bổ sung cơ chế quản lý dung lượng nhật ký, cơ sở dữ liệu và ảnh sự kiện khi giám sát lâu dài.
 - Cải tiến cách bố trí phần cứng, giao diện theo dõi và truy xuất lịch sử.
 - Mở rộng đánh giá trong nhiều điều kiện giám sát và thời gian vận hành dài hơn.
 
@@ -366,7 +528,6 @@ python3 -u run_live.py --real --speaker-real --volume-checked --seconds 0 --max-
 Thank you for visiting this repository.
 If you have any questions or feedback about the game design or firmware, feel free to reach out directly.
 ```
-> **Note:** A pre-built `.bin` firmware file is available in the `hardware/bin` directory, allowing users to flash and play the game directly without rebuilding the source code.
 
 **My contact:**
 
