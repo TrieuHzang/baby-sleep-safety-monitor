@@ -1,11 +1,15 @@
-![Repo Traffic](https://visitor-badge.laobi.icu/badge?page_id=TrieuHzang.baby-sleep-safety-monitor)
+<p align="center">
+  <img src="https://visitor-badge.laobi.icu/badge?page_id=TrieuHzang.baby-sleep-safety-monitor&left_text=Repo%20Traffic" alt="Repo Traffic">
+</p>
 
 <h1 align="center">Baby Sleep Safety Monitor - Edge AI on Raspberry Pi 4</h1>
 
-![Platform](https://img.shields.io/badge/Platform-Raspberry%20Pi%204-C51A4A?logo=raspberrypi&logoColor=white)
-![Language](https://img.shields.io/badge/Language-Python-3776AB?logo=python&logoColor=white)
-![OS](https://img.shields.io/badge/OS-Embedded%20Linux-FCC624?logo=linux&logoColor=black)
-![AI](https://img.shields.io/badge/AI-Edge%20AI-007ACC)
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Raspberry%20Pi%204-C51A4A?logo=raspberrypi&logoColor=white" alt="Platform">
+  <img src="https://img.shields.io/badge/Language-Python-3776AB?logo=python&logoColor=white" alt="Language">
+  <img src="https://img.shields.io/badge/OS-Embedded%20Linux-FCC624?logo=linux&logoColor=black" alt="OS">
+  <img src="https://img.shields.io/badge/AI-Edge%20AI-007ACC" alt="AI">
+</p>
 
 **Đề tài: Thiết kế hệ thống giám sát an toàn giấc ngủ và cảnh báo cho trẻ sơ sinh**
 
