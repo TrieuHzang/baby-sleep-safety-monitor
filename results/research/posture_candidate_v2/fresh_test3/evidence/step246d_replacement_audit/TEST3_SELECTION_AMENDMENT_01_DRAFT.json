@@ -1,0 +1,64 @@
+{
+  "step": "STEP246D_R1",
+  "status": "REPLACEMENT_SELECTION_DRAFT_BEFORE_INFERENCE",
+  "reason": "Original InfAct video 39 and video 70 were unavailable from their recorded source URLs.",
+  "selection_rule": "Keep video 40. Replacements are the lowest Video Index official-test SUPINE/PRONE videos with both stable segments >=60 annotation frames, currently available source, and distinct source URL.",
+  "original_selection": [
+    39,
+    40,
+    70
+  ],
+  "unavailable_original": [
+    39,
+    70
+  ],
+  "selected_after_availability_audit": [
+    {
+      "video_index": 40,
+      "p1_class": 0,
+      "p1_start": 0,
+      "p1_end": 137,
+      "p1_frames": 138,
+      "p3_class": 1,
+      "p3_start": 249,
+      "p3_end": 378,
+      "p3_frames": 130,
+      "setting": "living room",
+      "url": "https://www.youtube.com/watch?v=n5V2W1KZRqI",
+      "availability": "AVAILABLE",
+      "source_id": "n5V2W1KZRqI"
+    },
+    {
+      "video_index": 76,
+      "p1_class": 1,
+      "p1_start": 0,
+      "p1_end": 77,
+      "p1_frames": 78,
+      "p3_class": 0,
+      "p3_start": 92,
+      "p3_end": 201,
+      "p3_frames": 110,
+      "setting": "bedroom",
+      "url": "https://www.youtube.com/watch?v=swcJmDX1bVM",
+      "availability": "AVAILABLE",
+      "source_id": "swcJmDX1bVM"
+    },
+    {
+      "video_index": 78,
+      "p1_class": 0,
+      "p1_start": 0,
+      "p1_end": 123,
+      "p1_frames": 124,
+      "p3_class": 1,
+      "p3_start": 186,
+      "p3_end": 245,
+      "p3_frames": 60,
+      "setting": "living room",
+      "url": "https://www.youtube.com/watch?v=AA9kYMKFN1I",
+      "availability": "AVAILABLE",
+      "source_id": "AA9kYMKFN1I"
+    }
+  ],
+  "candidate_v2_inference_performed": false,
+  "fresh_test2_used": false
+}

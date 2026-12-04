@@ -1,0 +1,311 @@
+{
+  "type": "builtins.dict",
+  "keys": [
+    "candidate",
+    "status",
+    "model",
+    "threshold",
+    "sample_hz",
+    "sequence_length",
+    "feature_dim",
+    "feature",
+    "body8_joint_ids",
+    "core_joint_ids",
+    "core_min_threshold",
+    "localizer",
+    "classifier_recipe",
+    "training_data",
+    "forbidden_data",
+    "mutation_policy"
+  ],
+  "children": {
+    "candidate": {
+      "type": "str",
+      "value": "POSTURE_DIRECT_TEMPORAL_BODY8_V3_1"
+    },
+    "status": {
+      "type": "str",
+      "value": "FROZEN_FOR_FRESH_TEST4"
+    },
+    "model": {
+      "type": "sklearn.pipeline.Pipeline",
+      "n_features_in_": 120,
+      "classes_": {
+        "shape": [
+          2
+        ]
+      },
+      "pipeline_steps": [
+        {
+          "name": "scaler",
+          "type": "sklearn.preprocessing._data.StandardScaler",
+          "n_features_in": 120
+        },
+        {
+          "name": "clf",
+          "type": "sklearn.linear_model._logistic.LogisticRegression",
+          "n_features_in": 120
+        }
+      ]
+    },
+    "threshold": {
+      "type": "float",
+      "value": 0.5
+    },
+    "sample_hz": {
+      "type": "float",
+      "value": 4.0
+    },
+    "sequence_length": {
+      "type": "int",
+      "value": 5
+    },
+    "feature_dim": {
+      "type": "int",
+      "value": 120
+    },
+    "feature": {
+      "type": "str",
+      "value": "BODY8_NORMALIZED_TEMPORAL"
+    },
+    "body8_joint_ids": {
+      "type": "builtins.list",
+      "length": 8,
+      "children": [
+        {
+          "type": "int",
+          "value": 5
+        },
+        {
+          "type": "int",
+          "value": 6
+        },
+        {
+          "type": "int",
+          "value": 11
+        },
+        {
+          "type": "int",
+          "value": 12
+        },
+        {
+          "type": "int",
+          "value": 13
+        },
+        {
+          "type": "int",
+          "value": 14
+        },
+        {
+          "type": "int",
+          "value": 15
+        },
+        {
+          "type": "int",
+          "value": 16
+        }
+      ]
+    },
+    "core_joint_ids": {
+      "type": "builtins.list",
+      "length": 4,
+      "children": [
+        {
+          "type": "int",
+          "value": 5
+        },
+        {
+          "type": "int",
+          "value": 6
+        },
+        {
+          "type": "int",
+          "value": 11
+        },
+        {
+          "type": "int",
+          "value": 12
+        }
+      ]
+    },
+    "core_min_threshold": {
+      "type": "float",
+      "value": 0.15
+    },
+    "localizer": {
+      "type": "builtins.dict",
+      "keys": [
+        "policy",
+        "baby_model",
+        "baby_model_sha256",
+        "baby_proposal_threshold",
+        "first_stage",
+        "fallback"
+      ],
+      "children": {
+        "policy": {
+          "type": "str",
+          "value": "C"
+        },
+        "baby_model": {
+          "type": "str",
+          "value": "/home/pi4/baby_monitor_runtime_v1/models/baby_detector_v4.onnx"
+        },
+        "baby_model_sha256": {
+          "type": "str",
+          "value": "8d0437ff61781a7c4db7a22794c3ae96627c39553bdc74ed4690011e02d187dd"
+        },
+        "baby_proposal_threshold": {
+          "type": "float",
+          "value": 0.001
+        },
+        "first_stage": {
+          "type": "str",
+          "value": "Baby V4 crop -> RTMPose"
+        },
+        "fallback": {
+          "type": "str",
+          "value": "Full-frame RTMPose when crop pose invalid"
+        }
+      }
+    },
+    "classifier_recipe": {
+      "type": "builtins.dict",
+      "keys": [
+        "source_step",
+        "selected_recipe",
+        "C",
+        "class_weight",
+        "solver",
+        "max_iter",
+        "random_state",
+        "decision_threshold",
+        "D4_total_weight_share"
+      ],
+      "children": {
+        "source_step": {
+          "type": "str",
+          "value": "STEP250D"
+        },
+        "selected_recipe": {
+          "type": "str",
+          "value": "R7_CLEAN_D4_D4SHARE20_C01"
+        },
+        "C": {
+          "type": "float",
+          "value": 0.1
+        },
+        "class_weight": {
+          "type": "str",
+          "value": "balanced"
+        },
+        "solver": {
+          "type": "str",
+          "value": "liblinear"
+        },
+        "max_iter": {
+          "type": "int",
+          "value": 4000
+        },
+        "random_state": {
+          "type": "int",
+          "value": 20261004
+        },
+        "decision_threshold": {
+          "type": "float",
+          "value": 0.5
+        },
+        "D4_total_weight_share": {
+          "type": "float",
+          "value": 0.2
+        }
+      }
+    },
+    "training_data": {
+      "type": "builtins.dict",
+      "keys": [
+        "development_v3",
+        "development_v4",
+        "excluded_d4_segments",
+        "excluded_d4_sequences",
+        "final_training_sequences",
+        "safe_sequences",
+        "prone_sequences"
+      ],
+      "children": {
+        "development_v3": {
+          "type": "str",
+          "value": "INCLUDED"
+        },
+        "development_v4": {
+          "type": "str",
+          "value": "CLEAN_SUBSET_INCLUDED"
+        },
+        "excluded_d4_segments": {
+          "type": "builtins.list",
+          "length": 4,
+          "children": [
+            {
+              "type": "str",
+              "value": "infact_train_075_safe"
+            },
+            {
+              "type": "str",
+              "value": "infact_train_089_prone"
+            },
+            {
+              "type": "str",
+              "value": "infact_train_113_safe"
+            },
+            {
+              "type": "str",
+              "value": "infact_train_116_safe"
+            }
+          ]
+        },
+        "excluded_d4_sequences": {
+          "type": "int",
+          "value": 30
+        },
+        "final_training_sequences": {
+          "type": "int",
+          "value": 884
+        },
+        "safe_sequences": {
+          "type": "int",
+          "value": 455
+        },
+        "prone_sequences": {
+          "type": "int",
+          "value": 429
+        }
+      }
+    },
+    "forbidden_data": {
+      "type": "builtins.list",
+      "length": 4,
+      "children": [
+        {
+          "type": "str",
+          "value": "Fresh TEST2"
+        },
+        {
+          "type": "str",
+          "value": "Fresh TEST3"
+        },
+        {
+          "type": "str",
+          "value": "InfAct official TEST split"
+        },
+        {
+          "type": "str",
+          "value": "InfAct REST split"
+        }
+      ]
+    },
+    "mutation_policy": {
+      "type": "str",
+      "value": "Any model, feature, preprocessing, localizer threshold, pose quality gate, classifier threshold, or training recipe change requires a new candidate version and a new independent fresh test."
+    }
+  }
+}

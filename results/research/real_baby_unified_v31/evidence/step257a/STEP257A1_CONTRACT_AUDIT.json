@@ -1,0 +1,450 @@
+{
+  "step": "STEP257A_1",
+  "status": "AUDIT_BLOCKED",
+  "artifacts": {
+    "v31_model": {
+      "path": "/home/pi4/posture_candidate_v3/models/frozen/posture_direct_temporal_body8_candidate_v3_1.joblib",
+      "sha256": "91d1f1907c7636405dad04f12b1e8356629441a21ffabb46c9629ddec4aae828"
+    },
+    "v31_freeze_lock": {
+      "path": "/home/pi4/posture_candidate_v3/evidence/step250e_freeze_candidate_v3_1/CANDIDATE_V3_1_FREEZE_LOCK.json",
+      "sha256": "f905022ef37d1cf9d206ad8771f9f9d964ece92bc95a944a9610b3018295333b"
+    },
+    "baby_v4_sha256": "8d0437ff61781a7c4db7a22794c3ae96627c39553bdc74ed4690011e02d187dd",
+    "rtmpose_sha256": "5c0a4bf67953e6d2ac43ce15e77dc9d5d354ae18430a47d2c5963a7bc5683e3c",
+    "face_v2_sha256": "5965e7a95eb9c966a183684bcf7da162550971d62ced82490dae767d44b9f08a",
+    "head_roi_sha256": "6dbfe82026b3cc33021a673a0dd33967d3b3ae959678228dab91354bc98c207b"
+  },
+  "joblib_contract": {
+    "type": "builtins.dict",
+    "n_features_in": null,
+    "classes": null,
+    "pipeline_steps": []
+  },
+  "source_candidate_count": 17,
+  "top_source_candidates": [
+    {
+      "path": "/home/pi4/posture_candidate_v3/runtime/step250b_evaluate_full_pipeline.py",
+      "sha256": "6d036591066e0643b2908a4a3e463e268f10bf33750bedd80597e3b24f576538",
+      "score": 47,
+      "hits": {
+        "body8": 10,
+        "torso": 9,
+        "normalize": 0,
+        "normalise": 0,
+        "localizer": 9,
+        "full_frame": 0,
+        "full-frame": 1,
+        "predict_proba": 1,
+        "core_threshold": 2,
+        "core_min": 11,
+        "temporal": 3,
+        "120": 1,
+        "5, 6, 11, 12": 0,
+        "13, 14, 15, 16": 0
+      },
+      "functions": [
+        {
+          "name": "body8_feature",
+          "kind": "FunctionDef",
+          "start": 402,
+          "end": 568
+        },
+        {
+          "name": "extract_feature_c",
+          "kind": "FunctionDef",
+          "start": 575,
+          "end": 685
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "start": 692,
+          "end": 1705
+        }
+      ]
+    },
+    {
+      "path": "/home/pi4/posture_candidate_v3/runtime/step250a_benchmark_localizers.py",
+      "sha256": "f1e8c1ca841c4ad5b53e5b5c451c06adca05d6225710e044f99207788435aa51",
+      "score": 46,
+      "hits": {
+        "body8": 10,
+        "torso": 11,
+        "normalize": 0,
+        "normalise": 0,
+        "localizer": 4,
+        "full_frame": 0,
+        "full-frame": 3,
+        "predict_proba": 0,
+        "core_threshold": 4,
+        "core_min": 14,
+        "temporal": 0,
+        "120": 0,
+        "5, 6, 11, 12": 0,
+        "13, 14, 15, 16": 0
+      },
+      "functions": [
+        {
+          "name": "validate_body8",
+          "kind": "FunctionDef",
+          "start": 447,
+          "end": 646
+        },
+        {
+          "name": "draw_pose",
+          "kind": "FunctionDef",
+          "start": 653,
+          "end": 768
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "start": 883,
+          "end": 1900
+        }
+      ]
+    },
+    {
+      "path": "/home/pi4/posture_candidate_v3/runtime/step250c_retrain_candidate_v3_1.py",
+      "sha256": "3f3a409f6ec57f3ff757e07b66583e536f4e4a458a43962076185fc21fca7771",
+      "score": 30,
+      "hits": {
+        "body8": 6,
+        "torso": 0,
+        "normalize": 2,
+        "normalise": 0,
+        "localizer": 7,
+        "full_frame": 1,
+        "full-frame": 1,
+        "predict_proba": 1,
+        "core_threshold": 0,
+        "core_min": 0,
+        "temporal": 5,
+        "120": 7,
+        "5, 6, 11, 12": 0,
+        "13, 14, 15, 16": 0
+      },
+      "functions": [
+        {
+          "name": "load_old_development",
+          "kind": "FunctionDef",
+          "start": 273,
+          "end": 593
+        },
+        {
+          "name": "build_development_v4_features",
+          "kind": "FunctionDef",
+          "start": 600,
+          "end": 963
+        },
+        {
+          "name": "session_balanced_weights",
+          "kind": "FunctionDef",
+          "start": 970,
+          "end": 999
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "start": 1061,
+          "end": 2123
+        }
+      ]
+    },
+    {
+      "path": "/home/pi4/posture_candidate_v3/runtime/step253c1_face_visibility_audit.py",
+      "sha256": "a48915b69102668a00c271fd43f8dedd2e93394c042941d0b12f0e5f55138ea2",
+      "score": 24,
+      "hits": {
+        "body8": 0,
+        "torso": 9,
+        "normalize": 0,
+        "normalise": 0,
+        "localizer": 0,
+        "full_frame": 0,
+        "full-frame": 0,
+        "predict_proba": 0,
+        "core_threshold": 0,
+        "core_min": 15,
+        "temporal": 0,
+        "120": 0,
+        "5, 6, 11, 12": 0,
+        "13, 14, 15, 16": 0
+      },
+      "functions": [
+        {
+          "name": "dynamic_head_roi",
+          "kind": "FunctionDef",
+          "start": 237,
+          "end": 439
+        },
+        {
+          "name": "run_trial",
+          "kind": "FunctionDef",
+          "start": 1024,
+          "end": 1692
+        }
+      ]
+    },
+    {
+      "path": "/home/pi4/posture_candidate_v3/runtime/step252a_historical_test3_regression.py",
+      "sha256": "ce5a9f70c4dee9345d8898521f16bc48610a0b1b54f8740f61061cb396cad502",
+      "score": 20,
+      "hits": {
+        "body8": 3,
+        "torso": 0,
+        "normalize": 0,
+        "normalise": 0,
+        "localizer": 3,
+        "full_frame": 0,
+        "full-frame": 0,
+        "predict_proba": 1,
+        "core_threshold": 0,
+        "core_min": 3,
+        "temporal": 4,
+        "120": 6,
+        "5, 6, 11, 12": 0,
+        "13, 14, 15, 16": 0
+      },
+      "functions": [
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "start": 533,
+          "end": 1742
+        }
+      ]
+    },
+    {
+      "path": "/home/pi4/posture_candidate_v3/runtime/step253a_controlled_camera.py",
+      "sha256": "d9509b5c591ac59bd0349f03b2d2302ab5114d5896425c965517cd157d2eaeae",
+      "score": 15,
+      "hits": {
+        "body8": 2,
+        "torso": 0,
+        "normalize": 0,
+        "normalise": 0,
+        "localizer": 3,
+        "full_frame": 0,
+        "full-frame": 0,
+        "predict_proba": 1,
+        "core_threshold": 0,
+        "core_min": 3,
+        "temporal": 5,
+        "120": 1,
+        "5, 6, 11, 12": 0,
+        "13, 14, 15, 16": 0
+      },
+      "functions": [
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "start": 383,
+          "end": 1278
+        }
+      ]
+    },
+    {
+      "path": "/home/pi4/posture_candidate_v3/runtime/step250e_freeze_candidate_v3_1.py",
+      "sha256": "f21008b85109d2df8a80d9d133d3a708a88e07258959b7361c94e1dd8b0776f2",
+      "score": 15,
+      "hits": {
+        "body8": 4,
+        "torso": 0,
+        "normalize": 2,
+        "normalise": 0,
+        "localizer": 2,
+        "full_frame": 0,
+        "full-frame": 1,
+        "predict_proba": 1,
+        "core_threshold": 0,
+        "core_min": 1,
+        "temporal": 3,
+        "120": 1,
+        "5, 6, 11, 12": 0,
+        "13, 14, 15, 16": 0
+      },
+      "functions": [
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "start": 327,
+          "end": 1241
+        }
+      ]
+    },
+    {
+      "path": "/home/pi4/posture_candidate_v3/runtime/step253b_pose_audit.py",
+      "sha256": "eb7b90a3588f99d040f7c0392c90cb989cfdd5299ae592c1b97080f51ba3c087",
+      "score": 14,
+      "hits": {
+        "body8": 7,
+        "torso": 0,
+        "normalize": 0,
+        "normalise": 0,
+        "localizer": 0,
+        "full_frame": 0,
+        "full-frame": 0,
+        "predict_proba": 0,
+        "core_threshold": 0,
+        "core_min": 7,
+        "temporal": 0,
+        "120": 0,
+        "5, 6, 11, 12": 0,
+        "13, 14, 15, 16": 0
+      },
+      "functions": [
+        {
+          "name": "draw_overlay",
+          "kind": "FunctionDef",
+          "start": 153,
+          "end": 263
+        },
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "start": 266,
+          "end": 481
+        }
+      ]
+    },
+    {
+      "path": "/home/pi4/posture_candidate_v3/runtime/step251a_r1_select_stable_test4.py",
+      "sha256": "a1457f5afd9bd1021455a0d0bbc92e364b2715c39d92a69457532fc0cb3b09b7",
+      "score": 12,
+      "hits": {
+        "body8": 2,
+        "torso": 0,
+        "normalize": 0,
+        "normalise": 0,
+        "localizer": 0,
+        "full_frame": 0,
+        "full-frame": 0,
+        "predict_proba": 0,
+        "core_threshold": 0,
+        "core_min": 0,
+        "temporal": 2,
+        "120": 8,
+        "5, 6, 11, 12": 0,
+        "13, 14, 15, 16": 0
+      },
+      "functions": [
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "start": 350,
+          "end": 1053
+        }
+      ]
+    },
+    {
+      "path": "/home/pi4/posture_candidate_v3/runtime/step249e_build_development_v4.py",
+      "sha256": "6cb74478f4d6f7d07d2c5525adca4d3604b50bc0eb17bc058f3afc6c7fe242aa",
+      "score": 7,
+      "hits": {
+        "body8": 3,
+        "torso": 0,
+        "normalize": 0,
+        "normalise": 0,
+        "localizer": 2,
+        "full_frame": 0,
+        "full-frame": 0,
+        "predict_proba": 0,
+        "core_threshold": 0,
+        "core_min": 0,
+        "temporal": 2,
+        "120": 0,
+        "5, 6, 11, 12": 0,
+        "13, 14, 15, 16": 0
+      },
+      "functions": [
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "start": 429,
+          "end": 1601
+        }
+      ]
+    },
+    {
+      "path": "/home/pi4/posture_candidate_v3/runtime/step252b_lock_regression.py",
+      "sha256": "97336d36fb444cf19175e59018cb389ace57f848964e4fb80d818aaad45b2958",
+      "score": 6,
+      "hits": {
+        "body8": 2,
+        "torso": 0,
+        "normalize": 0,
+        "normalise": 0,
+        "localizer": 2,
+        "full_frame": 0,
+        "full-frame": 0,
+        "predict_proba": 0,
+        "core_threshold": 0,
+        "core_min": 0,
+        "temporal": 2,
+        "120": 0,
+        "5, 6, 11, 12": 0,
+        "13, 14, 15, 16": 0
+      },
+      "functions": [
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "start": 84,
+          "end": 354
+        }
+      ]
+    },
+    {
+      "path": "/home/pi4/posture_candidate_v3/runtime/step251b_download_test4_raw.py",
+      "sha256": "1cac78ac1116fa331db2bd49cbb4c460939c6c06c626dfa126679880128fab49",
+      "score": 5,
+      "hits": {
+        "body8": 0,
+        "torso": 0,
+        "normalize": 0,
+        "normalise": 0,
+        "localizer": 0,
+        "full_frame": 0,
+        "full-frame": 0,
+        "predict_proba": 0,
+        "core_threshold": 0,
+        "core_min": 0,
+        "temporal": 0,
+        "120": 5,
+        "5, 6, 11, 12": 0,
+        "13, 14, 15, 16": 0
+      },
+      "functions": [
+        {
+          "name": "main",
+          "kind": "FunctionDef",
+          "start": 650,
+          "end": 1092
+        }
+      ]
+    }
+  ],
+  "current_alert_policy": {
+    "PRONE": false,
+    "FACE_COVERED": false,
+    "CRY": true
+  },
+  "integration_policy": "/home/pi4/real_baby_unified_v31/config/integration_policy.json",
+  "gates": {
+    "v31_model_hash": true,
+    "baby_v4_hash": true,
+    "rtmpose_hash": true,
+    "face_v2_hash": true,
+    "posture_input_is_120": false,
+    "source_candidates_found": true,
+    "prone_alert_off": true,
+    "face_alert_off": true
+  },
+  "inference_performed": false,
+  "training_performed": false,
+  "fresh_test_used": false,
+  "alert_sent": false,
+  "next_action": "FIX_AUDIT_BLOCKER"
+}

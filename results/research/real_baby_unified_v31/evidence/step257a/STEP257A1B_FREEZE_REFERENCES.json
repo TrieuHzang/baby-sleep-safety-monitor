@@ -1,0 +1,278 @@
+{
+  "step250c": [
+    {
+      "line": 23,
+      "text": "from sklearn.preprocessing import StandardScaler"
+    },
+    {
+      "line": 93,
+      "text": "    / \"development_v4_candidate_v3_features.npz\""
+    },
+    {
+      "line": 98,
+      "text": "    / \"combined_development_v3_v4_features.npz\""
+    },
+    {
+      "line": 108,
+      "text": "THRESHOLD = 0.5"
+    },
+    {
+      "line": 304,
+      "text": "    # Detect feature array: Nx120"
+    },
+    {
+      "line": 307,
+      "text": "    feature_candidates = []"
+    },
+    {
+      "line": 318,
+      "text": "            arr.shape[1] == 120"
+    },
+    {
+      "line": 321,
+      "text": "            feature_candidates.append("
+    },
+    {
+      "line": 326,
+      "text": "        feature_candidates"
+    },
+    {
+      "line": 331,
+      "text": "            f\"old 120-D feature array: \""
+    },
+    {
+      "line": 332,
+      "text": "            f\"{feature_candidates}\""
+    },
+    {
+      "line": 336,
+      "text": "        feature_candidates[0]"
+    },
+    {
+      "line": 540,
+      "text": "        \"Selected feature key:\","
+    },
+    {
+      "line": 597,
+      "text": "# DEVELOPMENT V4 FEATURE EXTRACTION"
+    },
+    {
+      "line": 600,
+      "text": "def build_development_v4_features():"
+    },
+    {
+      "line": 605,
+      "text": "        \"EXTRACT DEVELOPMENT V4 FEATURES WITH LOCALIZER C\""
+    },
+    {
+      "line": 695,
+      "text": "            runtime.extract_feature_c("
+    },
+    {
+      "line": 705,
+      "text": "                \"feature\""
+    },
+    {
+      "line": 712,
+      "text": "                \"feature during STEP250C.\\n\""
+    },
+    {
+      "line": 724,
+      "text": "            \"feature\":"
+    },
+    {
+      "line": 727,
+      "text": "                        \"feature\""
+    },
+    {
+      "line": 831,
+      "text": "                        \"feature\""
+    },
+    {
+      "line": 838,
+      "text": "                120,"
+    },
+    {
+      "line": 842,
+      "text": "                    f\"Unexpected D4 feature \""
+    },
+    {
+      "line": 1010,
+      "text": "            \"scaler\","
+    },
+    {
+      "line": 1011,
+      "text": "            StandardScaler()"
+    },
+    {
+      "line": 1092,
+      "text": "        \"Threshold tuning: FALSE\""
+    },
+    {
+      "line": 1177,
+      "text": "    if X3.shape[1] != 120:"
+    },
+    {
+      "line": 1180,
+      "text": "            \"Old Development V3 is not 120-D.\""
+    },
+    {
+      "line": 1193,
+      "text": "    ) = build_development_v4_features()"
+    },
+    {
+      "line": 1389,
+      "text": "            THRESHOLD"
+    },
+    {
+      "line": 1766,
+      "text": "            \"threshold\":"
+    },
+    {
+      "line": 1767,
+      "text": "                THRESHOLD,"
+    },
+    {
+      "line": 1775,
+      "text": "            \"feature_dim\":"
+    },
+    {
+      "line": 1776,
+      "text": "                120,"
+    },
+    {
+      "line": 1778,
+      "text": "            \"feature\":"
+    },
+    {
+      "line": 1821,
+      "text": "        joblib.dump("
+    },
+    {
+      "line": 1866,
+      "text": "            \"baby_threshold\":"
+    },
+    {
+      "line": 1872,
+      "text": "            \"feature\":"
+    },
+    {
+      "line": 1881,
+      "text": "            \"classifier\":"
+    },
+    {
+      "line": 1882,
+      "text": "                \"StandardScaler + LogisticRegression\","
+    },
+    {
+      "line": 1884,
+      "text": "            \"classifier_threshold\":"
+    },
+    {
+      "line": 1885,
+      "text": "                THRESHOLD,"
+    },
+    {
+      "line": 1983,
+      "text": "        \"threshold_tuned\":"
+    }
+  ],
+  "step250e": [
+    {
+      "line": 14,
+      "text": "from sklearn.preprocessing import StandardScaler"
+    },
+    {
+      "line": 29,
+      "text": "    / \"step250c_candidate_v3_1\""
+    },
+    {
+      "line": 36,
+      "text": "    / \"step250c_candidate_v3_1\""
+    },
+    {
+      "line": 43,
+      "text": "    / \"step250e_freeze_candidate_v3_1\""
+    },
+    {
+      "line": 54,
+      "text": "    / \"posture_direct_temporal_body8_candidate_v3_1.joblib\""
+    },
+    {
+      "line": 59,
+      "text": "    / \"CANDIDATE_V3_1_FREEZE_LOCK.json\""
+    },
+    {
+      "line": 64,
+      "text": "    / \"CANDIDATE_V3_1_TRAINING_MANIFEST.csv\""
+    },
+    {
+      "line": 82,
+      "text": "THRESHOLD = 0.5"
+    },
+    {
+      "line": 278,
+      "text": "            \"scaler\","
+    },
+    {
+      "line": 279,
+      "text": "            StandardScaler()"
+    },
+    {
+      "line": 359,
+      "text": "        \"Threshold tuning: FALSE\""
+    },
+    {
+      "line": 829,
+      "text": "    # Train final classifier"
+    },
+    {
+      "line": 849,
+      "text": "        THRESHOLD"
+    },
+    {
+      "line": 876,
+      "text": "        \"threshold\":"
+    },
+    {
+      "line": 877,
+      "text": "            THRESHOLD,"
+    },
+    {
+      "line": 903,
+      "text": "        \"core_min_threshold\":"
+    },
+    {
+      "line": 918,
+      "text": "            \"baby_proposal_threshold\":"
+    },
+    {
+      "line": 928,
+      "text": "        \"classifier_recipe\": {"
+    },
+    {
+      "line": 950,
+      "text": "            \"decision_threshold\":"
+    },
+    {
+      "line": 951,
+      "text": "                THRESHOLD,"
+    },
+    {
+      "line": 1002,
+      "text": "                \"localizer threshold, pose quality gate, \""
+    },
+    {
+      "line": 1003,
+      "text": "                \"classifier threshold, or training recipe \""
+    },
+    {
+      "line": 1009,
+      "text": "    joblib.dump("
+    },
+    {
+      "line": 1135,
+      "text": "        \"threshold_tuned\":"
+    }
+  ]
+}

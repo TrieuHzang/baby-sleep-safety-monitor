@@ -1,0 +1,29 @@
+{
+  "step": "STEP247",
+  "status": "LOCKED_BEFORE_TEST3_INFERENCE",
+  "candidate": "POSTURE_DIRECT_TEMPORAL_BODY8_V2",
+
+  "evaluation_level": "temporal_sequence",
+
+  "unknown_policy": "UNKNOWN counts as incorrect for effective class recall and effective balanced accuracy.",
+
+  "gate": {
+    "effective_balanced_accuracy_min": 0.85,
+    "safe_effective_recall_min": 0.80,
+    "prone_effective_recall_min": 0.80,
+    "worst_segment_effective_accuracy_min": 0.70,
+    "sequence_coverage_min": 0.80
+  },
+
+  "threshold": 0.5,
+  "sample_hz": 4.0,
+  "sequence_length": 5,
+
+  "temporal_policy": "Only windows whose five sampling timestamps are fully inside one locked stable GT segment are evaluated.",
+
+  "candidate_change_allowed_after_test": false,
+  "threshold_change_allowed_after_test": false,
+  "test3_rerun_for_tuning_allowed": false,
+
+  "fresh_test2_used": false
+}

@@ -1,0 +1,198 @@
+{
+  "step": "STEP249E",
+  "dataset": "DEVELOPMENT_V4_CURATED_V1",
+  "status": "BUILD_COMPLETE",
+  "source": "InfAct official TRAIN split only",
+  "curated_manifest": "/home/pi4/posture_candidate_v3/evidence/step249d_curated_manifest/DEVELOPMENT_V4_CURATED_SEGMENTS.json",
+  "curated_manifest_sha256": "3b44c7dd8e2a3d8067cdc0ebb524d1d7e985da2322f64f53955f6df431fea2a4",
+  "sampling": {
+    "sample_hz": 4.0,
+    "sample_period_sec": 0.25,
+    "sequence_length": 5,
+    "sequence_span_sec": 1.0,
+    "window_stride_samples": 1,
+    "window_stride_sec": 0.25
+  },
+  "labels": {
+    "SAFE": 0,
+    "PRONE": 1
+  },
+  "totals": {
+    "frames": 138,
+    "sequences": 90,
+    "safe_frames": 72,
+    "prone_frames": 66,
+    "safe_sequences": 48,
+    "prone_sequences": 42
+  },
+  "segments": [
+    {
+      "video_id": 10,
+      "segment_id": "infact_train_010_safe",
+      "label": "SAFE",
+      "interval_start_sec": 1.4,
+      "interval_end_sec": 5.8,
+      "duration_sec": 4.4,
+      "sample_hz": 4.0,
+      "frame_count": 18,
+      "sequence_count": 14
+    },
+    {
+      "video_id": 10,
+      "segment_id": "infact_train_010_prone",
+      "label": "PRONE",
+      "interval_start_sec": 11.2,
+      "interval_end_sec": 14.2,
+      "duration_sec": 3.0,
+      "sample_hz": 4.0,
+      "frame_count": 13,
+      "sequence_count": 9
+    },
+    {
+      "video_id": 51,
+      "segment_id": "infact_train_051_safe",
+      "label": "SAFE",
+      "interval_start_sec": 60.3,
+      "interval_end_sec": 62.6,
+      "duration_sec": 2.3000000000000043,
+      "sample_hz": 4.0,
+      "frame_count": 10,
+      "sequence_count": 6
+    },
+    {
+      "video_id": 51,
+      "segment_id": "infact_train_051_prone",
+      "label": "PRONE",
+      "interval_start_sec": 56.6,
+      "interval_end_sec": 57.9,
+      "duration_sec": 1.2999999999999972,
+      "sample_hz": 4.0,
+      "frame_count": 6,
+      "sequence_count": 2
+    },
+    {
+      "video_id": 75,
+      "segment_id": "infact_train_075_safe",
+      "label": "SAFE",
+      "interval_start_sec": 10.6,
+      "interval_end_sec": 12.6,
+      "duration_sec": 2.0,
+      "sample_hz": 4.0,
+      "frame_count": 9,
+      "sequence_count": 5
+    },
+    {
+      "video_id": 75,
+      "segment_id": "infact_train_075_prone",
+      "label": "PRONE",
+      "interval_start_sec": 14.9,
+      "interval_end_sec": 18.8,
+      "duration_sec": 3.9000000000000004,
+      "sample_hz": 4.0,
+      "frame_count": 16,
+      "sequence_count": 12
+    },
+    {
+      "video_id": 89,
+      "segment_id": "infact_train_089_safe",
+      "label": "SAFE",
+      "interval_start_sec": 71.5,
+      "interval_end_sec": 73.8,
+      "duration_sec": 2.299999999999997,
+      "sample_hz": 4.0,
+      "frame_count": 10,
+      "sequence_count": 6
+    },
+    {
+      "video_id": 89,
+      "segment_id": "infact_train_089_prone",
+      "label": "PRONE",
+      "interval_start_sec": 60.9,
+      "interval_end_sec": 63.8,
+      "duration_sec": 2.8999999999999986,
+      "sample_hz": 4.0,
+      "frame_count": 12,
+      "sequence_count": 8
+    },
+    {
+      "video_id": 113,
+      "segment_id": "infact_train_113_safe",
+      "label": "SAFE",
+      "interval_start_sec": 0.9,
+      "interval_end_sec": 3.8,
+      "duration_sec": 2.9,
+      "sample_hz": 4.0,
+      "frame_count": 12,
+      "sequence_count": 8
+    },
+    {
+      "video_id": 113,
+      "segment_id": "infact_train_113_prone",
+      "label": "PRONE",
+      "interval_start_sec": 8.3,
+      "interval_end_sec": 10.6,
+      "duration_sec": 2.299999999999999,
+      "sample_hz": 4.0,
+      "frame_count": 10,
+      "sequence_count": 6
+    },
+    {
+      "video_id": 116,
+      "segment_id": "infact_train_116_safe",
+      "label": "SAFE",
+      "interval_start_sec": 8.0,
+      "interval_end_sec": 11.2,
+      "duration_sec": 3.1999999999999993,
+      "sample_hz": 4.0,
+      "frame_count": 13,
+      "sequence_count": 9
+    },
+    {
+      "video_id": 116,
+      "segment_id": "infact_train_116_prone",
+      "label": "PRONE",
+      "interval_start_sec": 0.7,
+      "interval_end_sec": 2.9,
+      "duration_sec": 2.2,
+      "sample_hz": 4.0,
+      "frame_count": 9,
+      "sequence_count": 5
+    }
+  ],
+  "raw_videos": {
+    "010": {
+      "path": "/home/pi4/posture_candidate_v3/raw/infact_train_010.mp4",
+      "sha256": "e69a2b3d9ba20551a866b24d410a7a5f729cc7aa667c4b55a60216126771027d"
+    },
+    "051": {
+      "path": "/home/pi4/posture_candidate_v3/raw/infact_train_051.mp4",
+      "sha256": "ea9877f79932c2e0454c76a4175fa81a1f885c64255763bf31423105e8b19a28"
+    },
+    "075": {
+      "path": "/home/pi4/posture_candidate_v3/raw/infact_train_075.mp4",
+      "sha256": "99532f39e37d27c4e4debb6c7a6f5581325c850ec11d654248bc79f362b40556"
+    },
+    "089": {
+      "path": "/home/pi4/posture_candidate_v3/raw/infact_train_089.mp4",
+      "sha256": "1906e2adcb06bd67d968f1880100987bb3402c53e80964b2bc3246358a4c00fb"
+    },
+    "113": {
+      "path": "/home/pi4/posture_candidate_v3/raw/infact_train_113.mp4",
+      "sha256": "f6b963c90bc51a7dc7fb7d687d40141ba11b9dbba590a3714a480489de815800"
+    },
+    "116": {
+      "path": "/home/pi4/posture_candidate_v3/raw/infact_train_116.mp4",
+      "sha256": "521b364b770e585cf3f52d3fdc24b743c4e30c84eb2ade0728ae681431c920dc"
+    }
+  },
+  "methodology": {
+    "candidate_inference_used": false,
+    "baby_detector_used": false,
+    "rtmpose_used": false,
+    "body8_classifier_used": false,
+    "fresh_test3_rerun": false,
+    "infact_test_used": false,
+    "infact_rest_used": false,
+    "purpose": "Development-only frame and temporal sequence construction for Candidate V3 localizer/posture development."
+  }
+}

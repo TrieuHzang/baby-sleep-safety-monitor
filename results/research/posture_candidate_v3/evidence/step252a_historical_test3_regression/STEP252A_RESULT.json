@@ -1,0 +1,178 @@
+{
+  "step": "STEP252A",
+  "status": "HISTORICAL_REGRESSION_IMPROVED",
+  "purpose": "Historical TEST3 regression diagnostic for frozen Candidate V3.1",
+  "candidate": "POSTURE_DIRECT_TEMPORAL_BODY8_V3_1",
+  "candidate_sha256": "91d1f1907c7636405dad04f12b1e8356629441a21ffabb46c9629ddec4aae828",
+  "test_data": "Previously consumed Fresh TEST3",
+  "segments": [
+    {
+      "segment_id": "infact040_safe",
+      "video_id": 40,
+      "true_label": "SAFE",
+      "samples": 22,
+      "valid_frames": 22,
+      "total_windows": 18,
+      "valid_windows": 18,
+      "unknown_windows": 0,
+      "sequence_coverage": 1.0,
+      "correct_windows": 18,
+      "effective_accuracy": 1.0,
+      "valid_only_accuracy": 1.0,
+      "mean_p_prone": 0.01610686844314255
+    },
+    {
+      "segment_id": "infact040_prone",
+      "video_id": 40,
+      "true_label": "PRONE",
+      "samples": 21,
+      "valid_frames": 21,
+      "total_windows": 17,
+      "valid_windows": 17,
+      "unknown_windows": 0,
+      "sequence_coverage": 1.0,
+      "correct_windows": 17,
+      "effective_accuracy": 1.0,
+      "valid_only_accuracy": 1.0,
+      "mean_p_prone": 0.9998664600839907
+    },
+    {
+      "segment_id": "infact076_prone",
+      "video_id": 76,
+      "true_label": "PRONE",
+      "samples": 13,
+      "valid_frames": 13,
+      "total_windows": 9,
+      "valid_windows": 9,
+      "unknown_windows": 0,
+      "sequence_coverage": 1.0,
+      "correct_windows": 9,
+      "effective_accuracy": 1.0,
+      "valid_only_accuracy": 1.0,
+      "mean_p_prone": 0.9996234616564126
+    },
+    {
+      "segment_id": "infact076_safe",
+      "video_id": 76,
+      "true_label": "SAFE",
+      "samples": 18,
+      "valid_frames": 18,
+      "total_windows": 14,
+      "valid_windows": 14,
+      "unknown_windows": 0,
+      "sequence_coverage": 1.0,
+      "correct_windows": 14,
+      "effective_accuracy": 1.0,
+      "valid_only_accuracy": 1.0,
+      "mean_p_prone": 0.004191014309800672
+    },
+    {
+      "segment_id": "infact078_safe",
+      "video_id": 78,
+      "true_label": "SAFE",
+      "samples": 20,
+      "valid_frames": 19,
+      "total_windows": 16,
+      "valid_windows": 13,
+      "unknown_windows": 3,
+      "sequence_coverage": 0.8125,
+      "correct_windows": 9,
+      "effective_accuracy": 0.5625,
+      "valid_only_accuracy": 0.6923076923076923,
+      "mean_p_prone": 0.3234097296894664
+    },
+    {
+      "segment_id": "infact078_prone",
+      "video_id": 78,
+      "true_label": "PRONE",
+      "samples": 10,
+      "valid_frames": 10,
+      "total_windows": 6,
+      "valid_windows": 6,
+      "unknown_windows": 0,
+      "sequence_coverage": 1.0,
+      "correct_windows": 6,
+      "effective_accuracy": 1.0,
+      "valid_only_accuracy": 1.0,
+      "mean_p_prone": 0.838855153063497
+    }
+  ],
+  "metrics": {
+    "total_samples": 104,
+    "total_windows": 80,
+    "sequence_coverage": 0.9625,
+    "balanced_accuracy": 0.9270833333333333,
+    "safe_recall": 0.8541666666666666,
+    "prone_recall": 1.0,
+    "valid_only_confusion_matrix": [
+      [
+        41,
+        4
+      ],
+      [
+        0,
+        32
+      ]
+    ],
+    "unknown_safe": 3,
+    "unknown_prone": 0,
+    "worst_segment": {
+      "segment_id": "infact078_safe",
+      "video_id": 78,
+      "true_label": "SAFE",
+      "samples": 20,
+      "valid_frames": 19,
+      "total_windows": 16,
+      "valid_windows": 13,
+      "unknown_windows": 3,
+      "sequence_coverage": 0.8125,
+      "correct_windows": 9,
+      "effective_accuracy": 0.5625,
+      "valid_only_accuracy": 0.6923076923076923,
+      "mean_p_prone": 0.3234097296894664
+    },
+    "localizer_frame_sources": {
+      "LOWBOX": 88,
+      "FULLFRAME": 15,
+      "INVALID": 1
+    }
+  },
+  "historical_candidate_v2_baseline": {
+    "candidate": "POSTURE_DIRECT_TEMPORAL_BODY8_V2",
+    "balanced_accuracy": 0.5104,
+    "safe_recall": 0.2083,
+    "prone_recall": 0.8125,
+    "sequence_coverage": 0.45,
+    "worst_segment_effective_accuracy": 0.0,
+    "valid_only_confusion_matrix": [
+      [
+        10,
+        0
+      ],
+      [
+        0,
+        26
+      ]
+    ],
+    "unknown_safe": 38,
+    "unknown_prone": 6,
+    "final_decision": "REJECT"
+  },
+  "delta_vs_candidate_v2": {
+    "balanced_accuracy": 0.4166833333333333,
+    "safe_recall": 0.6458666666666666,
+    "prone_recall": 0.1875,
+    "sequence_coverage": 0.5125,
+    "worst_segment_effective_accuracy": 0.5625
+  },
+  "methodology": {
+    "historical_test3_data_reused": true,
+    "fresh_test3_acceptance_rerun": false,
+    "original_test3_reject_changed": false,
+    "independent_validation_claim": false,
+    "tuning_from_result_permitted": false,
+    "infact_rest_used": false,
+    "fresh_test4_claim": false
+  },
+  "note": "This result may demonstrate correction of previously observed failure modes, especially localization/coverage failure, but cannot be used as independent validation because TEST3 was previously consumed."
+}

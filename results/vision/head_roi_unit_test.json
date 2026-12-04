@@ -1,0 +1,11 @@
+{
+  "scope": "DETERMINISTIC_GEOMETRY_UNIT_TEST",
+  "checks": {
+    "primary_landmarks": true,
+    "body_axis_fallback": true,
+    "two_frame_hold": true,
+    "hold_exhausted": true,
+    "bounds_valid": true
+  },
+  "overall": "PASS"
+}

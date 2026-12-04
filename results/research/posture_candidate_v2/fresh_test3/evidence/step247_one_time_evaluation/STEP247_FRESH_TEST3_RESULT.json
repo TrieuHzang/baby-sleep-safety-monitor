@@ -1,0 +1,133 @@
+{
+  "step": "STEP247",
+  "test": "FRESH_TEST3",
+  "candidate": "POSTURE_DIRECT_TEMPORAL_BODY8_V2",
+  "decision": "REJECT",
+  "candidate_model_sha256": "e38f9d99bb743fab97ce3d2bd315230d6b922219f00d6b565ebeec68b58e36f8",
+  "fresh_test2_used": false,
+  "test3_membership_changed_after_inference": false,
+  "metrics": {
+    "effective_balanced_accuracy": 0.5104166666666666,
+    "safe_effective_recall": 0.20833333333333334,
+    "prone_effective_recall": 0.8125,
+    "overall_sequence_coverage": 0.45,
+    "worst_segment": {
+      "segment_id": "infact076_safe",
+      "effective_accuracy": 0.0
+    },
+    "valid_only_confusion_matrix": [
+      [
+        10,
+        0
+      ],
+      [
+        0,
+        26
+      ]
+    ],
+    "unknown_safe_windows": 38,
+    "unknown_prone_windows": 6
+  },
+  "gate": {
+    "effective_balanced_accuracy_min": 0.85,
+    "safe_effective_recall_min": 0.8,
+    "prone_effective_recall_min": 0.8,
+    "worst_segment_effective_accuracy_min": 0.7,
+    "sequence_coverage_min": 0.8
+  },
+  "segments": [
+    {
+      "segment_id": "infact040_safe",
+      "true_label": "SAFE",
+      "sample_count": 22,
+      "total_windows": 18,
+      "valid_windows": 10,
+      "unknown_windows": 8,
+      "coverage": 0.5555555555555556,
+      "correct_windows": 10,
+      "effective_accuracy": 0.5555555555555556,
+      "safe_predictions": 10,
+      "prone_predictions": 0,
+      "mean_p_prone_valid": 0.0025204760384864135
+    },
+    {
+      "segment_id": "infact040_prone",
+      "true_label": "PRONE",
+      "sample_count": 21,
+      "total_windows": 17,
+      "valid_windows": 17,
+      "unknown_windows": 0,
+      "coverage": 1.0,
+      "correct_windows": 17,
+      "effective_accuracy": 1.0,
+      "safe_predictions": 0,
+      "prone_predictions": 17,
+      "mean_p_prone_valid": 0.9999883461802674
+    },
+    {
+      "segment_id": "infact076_prone",
+      "true_label": "PRONE",
+      "sample_count": 13,
+      "total_windows": 9,
+      "valid_windows": 9,
+      "unknown_windows": 0,
+      "coverage": 1.0,
+      "correct_windows": 9,
+      "effective_accuracy": 1.0,
+      "safe_predictions": 0,
+      "prone_predictions": 9,
+      "mean_p_prone_valid": 0.9999770569948806
+    },
+    {
+      "segment_id": "infact076_safe",
+      "true_label": "SAFE",
+      "sample_count": 18,
+      "total_windows": 14,
+      "valid_windows": 0,
+      "unknown_windows": 14,
+      "coverage": 0.0,
+      "correct_windows": 0,
+      "effective_accuracy": 0.0,
+      "safe_predictions": 0,
+      "prone_predictions": 0,
+      "mean_p_prone_valid": null
+    },
+    {
+      "segment_id": "infact078_safe",
+      "true_label": "SAFE",
+      "sample_count": 20,
+      "total_windows": 16,
+      "valid_windows": 0,
+      "unknown_windows": 16,
+      "coverage": 0.0,
+      "correct_windows": 0,
+      "effective_accuracy": 0.0,
+      "safe_predictions": 0,
+      "prone_predictions": 0,
+      "mean_p_prone_valid": null
+    },
+    {
+      "segment_id": "infact078_prone",
+      "true_label": "PRONE",
+      "sample_count": 10,
+      "total_windows": 6,
+      "valid_windows": 0,
+      "unknown_windows": 6,
+      "coverage": 0.0,
+      "correct_windows": 0,
+      "effective_accuracy": 0.0,
+      "safe_predictions": 0,
+      "prone_predictions": 0,
+      "mean_p_prone_valid": null
+    }
+  ],
+  "methodology": {
+    "sample_hz": 4.0,
+    "sequence_length": 5,
+    "threshold": 0.5,
+    "unknown_counts_as_incorrect": true,
+    "candidate_modified_after_freeze": false,
+    "threshold_tuned_on_test3": false,
+    "one_time_test": true
+  }
+}

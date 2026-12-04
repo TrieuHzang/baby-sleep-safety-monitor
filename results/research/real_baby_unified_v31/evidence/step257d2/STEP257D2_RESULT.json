@@ -1,0 +1,42 @@
+{
+  "step": "STEP257D2",
+  "status": "LIVE_POSTURE_FACE_FUNCTIONAL_PASS",
+  "scope": "LIVE_CAMERA_FUNCTIONAL_SMOKE",
+  "frames": 61,
+  "posture_decision_frames": 35,
+  "face_evaluated_frames": 32,
+  "dynamic_head_roi_frames": 32,
+  "posture_counts": {
+    "WARMUP": 20,
+    "SAFE": 20,
+    "PRONE": 15,
+    "UNKNOWN": 6
+  },
+  "face_counts": {
+    "CLEAR": 15,
+    "COVERED": 17,
+    "UNKNOWN": 29
+  },
+  "unified_counts": {
+    "WARMUP": 4,
+    "CADENCE_UNSATISFIED": 41,
+    "FACE_COVERED": 16
+  },
+  "mean_processing_ms": 895.7113476721223,
+  "mean_effective_posture_hz": 1.0171395313497629,
+  "frozen_4hz_contract_met": false,
+  "checks": {
+    "camera_processed_frames": true,
+    "posture_branch_live": true,
+    "face_branch_live": true,
+    "dynamic_head_roi_live": true,
+    "alerts_off": true
+  },
+  "alerts_enabled": false,
+  "telegram_enabled": false,
+  "training_performed": false,
+  "model_mutated": false,
+  "threshold_tuned": false,
+  "accuracy_measured": false,
+  "next_action": "USE_LIVE_RUNTIME_FOR_FUNCTIONAL_DEMO"
+}

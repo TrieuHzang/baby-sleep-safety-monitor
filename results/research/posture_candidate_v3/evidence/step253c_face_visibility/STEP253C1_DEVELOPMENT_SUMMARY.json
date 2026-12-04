@@ -1,0 +1,118 @@
+{
+  "step": "STEP253C_1_SUMMARY",
+  "status": "NO_CLEAN_CLOTHING_INDEPENDENT_SEPARATION",
+  "development_outfits": [
+    "A",
+    "B"
+  ],
+  "holdout_outfit": "C",
+  "holdout_outfit_used": false,
+  "candidate_metrics": [
+    {
+      "metric": "eye_nose_mean",
+      "safe_min": 0.4764053424199422,
+      "prone_max": 0.4932362238566081,
+      "worst_margin": -0.01683088143666589,
+      "candidate_threshold": 0.48482078313827515,
+      "clean_separation": false,
+      "per_outfit": {
+        "A_SAFE": {
+          "n": 17,
+          "min": 0.4764053424199422,
+          "mean": 0.533624184482238,
+          "median": 0.5298083027203878,
+          "max": 0.6292055447896322,
+          "std": 0.035848011789185154
+        },
+        "A_PRONE": null,
+        "B_SAFE": {
+          "n": 25,
+          "min": 0.6341621081034342,
+          "mean": 0.6948577960332236,
+          "median": 0.6979014873504639,
+          "max": 0.7502119541168213,
+          "std": 0.024703723722420395
+        },
+        "B_PRONE": {
+          "n": 25,
+          "min": 0.387269268433253,
+          "mean": 0.4650519371032715,
+          "median": 0.47276317079861957,
+          "max": 0.4932362238566081,
+          "std": 0.026706129235273147
+        }
+      }
+    },
+    {
+      "metric": "face5_mean",
+      "safe_min": 0.45758848786354067,
+      "prone_max": 0.5128298759460449,
+      "worst_margin": -0.05524138808250423,
+      "candidate_threshold": 0.4852091819047928,
+      "clean_separation": false,
+      "per_outfit": {
+        "A_SAFE": {
+          "n": 17,
+          "min": 0.45758848786354067,
+          "mean": 0.5185743563315447,
+          "median": 0.5156944930553437,
+          "max": 0.6216135740280151,
+          "std": 0.03790389225976206
+        },
+        "A_PRONE": null,
+        "B_SAFE": {
+          "n": 25,
+          "min": 0.6142239093780517,
+          "mean": 0.689184820652008,
+          "median": 0.6935550570487976,
+          "max": 0.7503726840019226,
+          "std": 0.027885436820570486
+        },
+        "B_PRONE": {
+          "n": 25,
+          "min": 0.4459498584270477,
+          "mean": 0.48967564129829405,
+          "median": 0.49306691288948057,
+          "max": 0.5128298759460449,
+          "std": 0.017148514921688864
+        }
+      }
+    }
+  ],
+  "recommended_candidate": {
+    "metric": "eye_nose_mean",
+    "safe_min": 0.4764053424199422,
+    "prone_max": 0.4932362238566081,
+    "worst_margin": -0.01683088143666589,
+    "candidate_threshold": 0.48482078313827515,
+    "clean_separation": false,
+    "per_outfit": {
+      "A_SAFE": {
+        "n": 17,
+        "min": 0.4764053424199422,
+        "mean": 0.533624184482238,
+        "median": 0.5298083027203878,
+        "max": 0.6292055447896322,
+        "std": 0.035848011789185154
+      },
+      "A_PRONE": null,
+      "B_SAFE": {
+        "n": 25,
+        "min": 0.6341621081034342,
+        "mean": 0.6948577960332236,
+        "median": 0.6979014873504639,
+        "max": 0.7502119541168213,
+        "std": 0.024703723722420395
+      },
+      "B_PRONE": {
+        "n": 25,
+        "min": 0.387269268433253,
+        "mean": 0.4650519371032715,
+        "median": 0.47276317079861957,
+        "max": 0.4932362238566081,
+        "std": 0.026706129235273147
+      }
+    }
+  },
+  "important": "Candidate threshold is development-only. It is NOT frozen until STEP253C-2. Outfit C must remain unseen until after freeze."
+}

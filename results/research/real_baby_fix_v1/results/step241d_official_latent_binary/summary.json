@@ -1,0 +1,158 @@
+{
+  "ba": 0.8682472989195678,
+  "safe_recall": 0.8639455782312925,
+  "prone_recall": 0.8725490196078431,
+  "cm": [
+    [
+      127,
+      20
+    ],
+    [
+      26,
+      178
+    ]
+  ],
+  "per_session": {
+    "old_prone_01": 0.9333333333333333,
+    "old_prone_02": 1.0,
+    "old_prone_tummy": 0.26666666666666666,
+    "old_safe_01": 0.6666666666666666,
+    "old_safe_02": 1.0,
+    "plus_prone_02": 1.0,
+    "plus_prone_03": 0.9333333333333333,
+    "plus_prone_05": 1.0,
+    "plus_prone_06": 1.0,
+    "plus_safe_01": 0.9333333333333333,
+    "plus_safe_02": 0.7037037037037037,
+    "plus_safe_03": 1.0
+  },
+  "worst_session": [
+    "old_prone_tummy",
+    0.26666666666666666
+  ],
+  "folds": [
+    {
+      "fold": 1,
+      "val_sessions": [
+        "plus_prone_02",
+        "plus_prone_06",
+        "plus_safe_03"
+      ],
+      "ba": 1.0,
+      "safe_recall": 1.0,
+      "prone_recall": 1.0,
+      "cm": [
+        [
+          30,
+          0
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "per_session": {
+        "plus_prone_02": 1.0,
+        "plus_prone_06": 1.0,
+        "plus_safe_03": 1.0
+      },
+      "worst_session": [
+        "plus_prone_02",
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "val_sessions": [
+        "old_prone_01",
+        "plus_prone_03",
+        "plus_safe_01"
+      ],
+      "ba": 0.9333333333333333,
+      "safe_recall": 0.9333333333333333,
+      "prone_recall": 0.9333333333333333,
+      "cm": [
+        [
+          28,
+          2
+        ],
+        [
+          4,
+          56
+        ]
+      ],
+      "per_session": {
+        "old_prone_01": 0.9333333333333333,
+        "plus_prone_03": 0.9333333333333333,
+        "plus_safe_01": 0.9333333333333333
+      },
+      "worst_session": [
+        "old_prone_01",
+        0.9333333333333333
+      ]
+    },
+    {
+      "fold": 3,
+      "val_sessions": [
+        "old_safe_01",
+        "plus_prone_05",
+        "plus_safe_02"
+      ],
+      "ba": 0.8421052631578947,
+      "safe_recall": 0.6842105263157895,
+      "prone_recall": 1.0,
+      "cm": [
+        [
+          39,
+          18
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "per_session": {
+        "old_safe_01": 0.6666666666666666,
+        "plus_prone_05": 1.0,
+        "plus_safe_02": 0.7037037037037037
+      },
+      "worst_session": [
+        "old_safe_01",
+        0.6666666666666666
+      ]
+    },
+    {
+      "fold": 4,
+      "val_sessions": [
+        "old_prone_02",
+        "old_prone_tummy",
+        "old_safe_02"
+      ],
+      "ba": 0.7962962962962963,
+      "safe_recall": 1.0,
+      "prone_recall": 0.5925925925925926,
+      "cm": [
+        [
+          30,
+          0
+        ],
+        [
+          22,
+          32
+        ]
+      ],
+      "per_session": {
+        "old_prone_02": 1.0,
+        "old_prone_tummy": 0.26666666666666666,
+        "old_safe_02": 1.0
+      },
+      "worst_session": [
+        "old_prone_tummy",
+        0.26666666666666666
+      ]
+    }
+  ],
+  "gate": "REJECT",
+  "feature_dimension": 16,
+  "final_model": null
+}

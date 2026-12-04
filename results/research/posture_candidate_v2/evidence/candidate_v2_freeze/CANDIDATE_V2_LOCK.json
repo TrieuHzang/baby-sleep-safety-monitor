@@ -1,0 +1,11 @@
+{
+  "lock": "POSTURE_CANDIDATE_V2_FREEZE",
+  "candidate": "POSTURE_DIRECT_TEMPORAL_BODY8_V2",
+  "status": "FROZEN_FOR_FRESH_TEST3",
+  "model": "/home/pi4/posture_candidate_v2/models/frozen/posture_direct_temporal_body8_candidate_v2.joblib",
+  "model_sha256": "e38f9d99bb743fab97ce3d2bd315230d6b922219f00d6b565ebeec68b58e36f8",
+  "candidate_config_sha256": "7bc428125c00cc929aef1e134703984dcd2d172e0311bf8532bc9e3156c38cef",
+  "provenance_sha256": "d2fc56795f875c9e55b2c8d098c2a2e2bc8080af7c7ff99294edd88aff6f5d88",
+  "fresh_test2_used": false,
+  "mutation_policy": "Any model/preprocessing/threshold/feature change requires a new candidate version and a new independent test."
+}

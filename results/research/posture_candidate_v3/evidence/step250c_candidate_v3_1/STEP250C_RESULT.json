@@ -1,0 +1,81 @@
+{
+  "step": "STEP250C",
+  "candidate": "POSTURE_DIRECT_TEMPORAL_BODY8_V3_1",
+  "status": "NEEDS_FURTHER_DEVELOPMENT",
+  "architecture": {
+    "localizer": "C",
+    "baby_threshold": 0.001,
+    "pose_fallback": "FULL_FRAME_RTMPOSE",
+    "feature": "BODY8",
+    "sample_hz": 4.0,
+    "sequence_length": 5,
+    "classifier": "StandardScaler + LogisticRegression",
+    "classifier_threshold": 0.5
+  },
+  "data": {
+    "development_v3_sequences": 824,
+    "development_v4_sequences": 90,
+    "combined_sequences": 914,
+    "groups": 17
+  },
+  "oof_metrics": {
+    "balanced_accuracy": 0.7668686345341067,
+    "safe_recall": 0.6939203354297694,
+    "prone_recall": 0.8398169336384439,
+    "confusion_matrix": [
+      [
+        331,
+        146
+      ],
+      [
+        70,
+        367
+      ]
+    ],
+    "worst_group": {
+      "group": "D3_old_safe_02",
+      "domain": "D3_LOCAL",
+      "n": 63,
+      "accuracy": 0.1111111111111111,
+      "balanced_accuracy": 0.1111111111111111,
+      "mean_p_prone": 0.8132202061767072
+    },
+    "domains": {
+      "D3_LOCAL": {
+        "n": 824,
+        "balanced_accuracy": 0.7707060871617835,
+        "safe_recall": 0.6806526806526807,
+        "prone_recall": 0.8607594936708861,
+        "accuracy": 0.7669902912621359
+      },
+      "D4_INFACT_TRAIN": {
+        "n": 90,
+        "balanced_accuracy": 0.7276785714285714,
+        "safe_recall": 0.8125,
+        "prone_recall": 0.6428571428571429,
+        "accuracy": 0.7333333333333333
+      }
+    }
+  },
+  "gate": {
+    "combined_ba_min": 0.85,
+    "safe_recall_min": 0.8,
+    "prone_recall_min": 0.8,
+    "worst_group_accuracy_min": 0.7,
+    "development_v4_ba_min": 0.75
+  },
+  "model_saved": false,
+  "model_path": null,
+  "model_sha256": null,
+  "old_npz_mapping": {
+    "X_key": "X",
+    "y_key": "y",
+    "group_key": "groups"
+  },
+  "fresh_test2_used": false,
+  "fresh_test3_rerun": false,
+  "infact_test_used": false,
+  "infact_rest_used": false,
+  "threshold_tuned": false,
+  "next_action": "STEP250D_FAILURE_ANALYSIS"
+}

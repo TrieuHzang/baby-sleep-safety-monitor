@@ -1,0 +1,75 @@
+{
+  "step": "STEP252B",
+  "status": "HISTORICAL_REGRESSION_EVIDENCE_LOCKED",
+  "candidate": "POSTURE_DIRECT_TEMPORAL_BODY8_V3_1",
+  "candidate_model": "/home/pi4/posture_candidate_v3/models/frozen/posture_direct_temporal_body8_candidate_v3_1.joblib",
+  "candidate_model_sha256": "91d1f1907c7636405dad04f12b1e8356629441a21ffabb46c9629ddec4aae828",
+  "historical_test3_regression": {
+    "sequence_coverage": 0.9625,
+    "balanced_accuracy": 0.9270833333333333,
+    "safe_recall": 0.8541666666666666,
+    "prone_recall": 1.0,
+    "unknown_safe": 3,
+    "unknown_prone": 0,
+    "localizer_frame_sources": {
+      "LOWBOX": 88,
+      "FULLFRAME": 15,
+      "INVALID": 1
+    },
+    "worst_segment": {
+      "segment_id": "infact078_safe",
+      "video_id": 78,
+      "true_label": "SAFE",
+      "samples": 20,
+      "valid_frames": 19,
+      "total_windows": 16,
+      "valid_windows": 13,
+      "unknown_windows": 3,
+      "sequence_coverage": 0.8125,
+      "correct_windows": 9,
+      "effective_accuracy": 0.5625,
+      "valid_only_accuracy": 0.6923076923076923,
+      "mean_p_prone": 0.3234097296894664
+    }
+  },
+  "original_candidate_v2_test3": {
+    "sequence_coverage": 0.45,
+    "balanced_accuracy": 0.5104,
+    "safe_recall": 0.2083,
+    "prone_recall": 0.8125,
+    "final_decision": "REJECT"
+  },
+  "evidence": {
+    "result_json": {
+      "path": "/home/pi4/posture_candidate_v3/evidence/step252a_historical_test3_regression/STEP252A_RESULT.json",
+      "sha256": "82b20e86814ecf1e2e945cb478900f24d2a0ae0955c3014126d58a89a6683149"
+    },
+    "frame_csv": {
+      "path": "/home/pi4/posture_candidate_v3/evidence/step252a_historical_test3_regression/STEP252A_FRAME_RESULTS.csv",
+      "sha256": "8c9752c70239949adae9bd5bdf1f71f8fa987f1698398e1c159cde2e0285fb8c"
+    },
+    "window_csv": {
+      "path": "/home/pi4/posture_candidate_v3/evidence/step252a_historical_test3_regression/STEP252A_WINDOW_RESULTS.csv",
+      "sha256": "9067a30e95d1133cb5e679fa4bd334931db2138a14bedd4228029df8b528b6d6"
+    },
+    "segment_csv": {
+      "path": "/home/pi4/posture_candidate_v3/evidence/step252a_historical_test3_regression/STEP252A_SEGMENT_RESULTS.csv",
+      "sha256": "0ceb550a3e5b4e2a4f9440bf0f0eb56b02383a219a99443f7345d698347e0915"
+    }
+  },
+  "interpretation": {
+    "localization_failure_substantially_reduced": true,
+    "historical_regression_improved": true,
+    "candidate_v2_original_reject_overridden": false,
+    "independent_generalization_validated": false,
+    "eligible_for_controlled_system_integration": true
+  },
+  "methodology": {
+    "test3_is_previously_consumed": true,
+    "result_is_not_fresh_test": true,
+    "result_may_not_be_used_for_further_tuning": true,
+    "candidate_v3_1_mutated_after_regression": false
+  },
+  "candidate_status": "FROZEN_READY_FOR_CONTROLLED_SYSTEM_INTEGRATION",
+  "next_action": "CONTROLLED_PI_CAMERA_END_TO_END_VALIDATION"
+}

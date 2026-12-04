@@ -1,0 +1,7 @@
+segment_id,video_id,true_label,samples,valid_frames,total_windows,valid_windows,unknown_windows,sequence_coverage,correct_windows,effective_accuracy,valid_only_accuracy,mean_p_prone
+infact040_safe,40,SAFE,22,22,18,18,0,1.0,18,1.0,1.0,0.01610686844314255
+infact040_prone,40,PRONE,21,21,17,17,0,1.0,17,1.0,1.0,0.9998664600839907
+infact076_prone,76,PRONE,13,13,9,9,0,1.0,9,1.0,1.0,0.9996234616564126
+infact076_safe,76,SAFE,18,18,14,14,0,1.0,14,1.0,1.0,0.004191014309800672
+infact078_safe,78,SAFE,20,19,16,13,3,0.8125,9,0.5625,0.6923076923076923,0.3234097296894664
+infact078_prone,78,PRONE,10,10,6,6,0,1.0,6,1.0,1.0,0.838855153063497

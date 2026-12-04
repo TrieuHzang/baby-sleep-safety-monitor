@@ -1,0 +1,12 @@
+{
+  "/home/pi4/posture_candidate_v2/models/frozen/posture_direct_temporal_body8_candidate_v2.joblib": "e38f9d99bb743fab97ce3d2bd315230d6b922219f00d6b565ebeec68b58e36f8",
+  "/home/pi4/posture_candidate_v2/evidence/candidate_v2_freeze/CANDIDATE_V2_LOCK.json": "de2b1c3965fbc19bd589b7a875072e3d641f5338664c50e5b46182a387bf13a5",
+  "/home/pi4/posture_candidate_v2/fresh_test3/locks/TEST3_SELECTION_AMENDMENT_01.json": "1336a1ef61671337df660af9965fe14b7732ec3fc0d6761b8d63238d70966520",
+  "/home/pi4/posture_candidate_v2/fresh_test3/locks/TEST3_TIMING_CORRECTION_01.json": "7ceefc5cc3dffc644f4f35a853c93c9f5e5ccf48772b6c50db37eb3391357361",
+  "/home/pi4/posture_candidate_v2/fresh_test3/locks/TEST3_SOURCE_ALIGNMENT_DRAFT.json": "28da81287590ae53d1002f4d17efbfcaacdf1140a511126380d86bcc563d8a01",
+  "/home/pi4/posture_candidate_v2/fresh_test3/evidence/step246e_final_gt_lock/FINAL_TEST3_GT_MANIFEST.csv": "014b67aa669b167c5dfec0b54cd0cc214ac62564cd8a68d9cc96a2f3102b3622",
+  "/home/pi4/posture_candidate_v2/fresh_test3/evidence/step246e_final_gt_lock/FINAL_TEST3_GT.json": "356c716c745b8309d0548d52814a506e3a2f0873aa034e048d3c2cb3ce6601a0",
+  "/home/pi4/posture_candidate_v2/fresh_test3/raw/infact_040.mp4": "4508d3eea2fefa1588b721fa923735979018409d72202613ca6148dddc03eb80",
+  "/home/pi4/posture_candidate_v2/fresh_test3/raw/infact_076.mp4": "a7d18b02d84f7d9520e1f521152c5ad32ca954908fa9ec0396e3b25795144e75",
+  "/home/pi4/posture_candidate_v2/fresh_test3/raw/infact_078.mp4": "442f6a44f5df93f3c79362c169495a6357db885ec4f4b0e783d378ca0ea3fd0a"
+}

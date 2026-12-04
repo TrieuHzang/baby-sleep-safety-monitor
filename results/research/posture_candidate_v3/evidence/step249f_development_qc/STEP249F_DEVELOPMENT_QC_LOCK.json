@@ -1,0 +1,23 @@
+{
+  "step": "STEP249F",
+  "status": "ACCEPTED_FOR_DEVELOPMENT_BENCHMARK",
+  "dataset": "DEVELOPMENT_V4_CURATED_V1",
+
+  "policy": {
+    "minor_visual_ambiguity": "TOLERATED",
+    "boundary_side_posture_noise": "TOLERATED",
+    "systematic_label_or_alignment_error": "NOT_TOLERATED",
+    "reason": "Development data may contain a small amount of natural posture ambiguity. Final engineering decisions will be based on aggregate pipeline behavior rather than manual rejection of every uncertain frame."
+  },
+
+  "dataset_rebuild_required": false,
+  "candidate_inference_used_for_qc": false,
+
+  "fresh_test3_rerun": false,
+  "infact_test_used": false,
+  "infact_rest_used": false,
+
+  "note": "This tolerance applies only to development. Fresh TEST4 final evaluation will count all failures and UNKNOWN outputs according to its pre-locked policy.",
+
+  "next_action": "STEP250A_LOCALIZER_A_B_C_BENCHMARK"
+}

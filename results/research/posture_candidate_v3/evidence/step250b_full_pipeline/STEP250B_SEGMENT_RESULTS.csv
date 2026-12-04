@@ -1,0 +1,13 @@
+segment_id,true_label,frames,total_windows,correct_windows,unknown_windows,window_accuracy,mean_p_prone,safe_votes,prone_votes,majority_prediction,majority_correct
+infact_train_010_prone,PRONE,13,9,9,0,1.0,0.9999999999989326,0,9,PRONE,True
+infact_train_010_safe,SAFE,18,14,14,0,1.0,9.829027781305176e-10,14,0,SAFE,True
+infact_train_051_prone,PRONE,6,2,2,0,1.0,0.9999324560241774,0,2,PRONE,True
+infact_train_051_safe,SAFE,10,6,6,0,1.0,2.3435608633577915e-05,6,0,SAFE,True
+infact_train_075_prone,PRONE,16,12,12,0,1.0,0.9999906563197407,0,12,PRONE,True
+infact_train_075_safe,SAFE,9,5,0,0,0.0,0.9993553924962113,0,5,PRONE,False
+infact_train_089_prone,PRONE,12,8,1,0,0.125,0.1209623537647343,7,1,SAFE,False
+infact_train_089_safe,SAFE,10,6,6,0,1.0,0.0001937919434721577,6,0,SAFE,True
+infact_train_113_prone,PRONE,10,6,5,0,0.8333333333333334,0.8397636189661849,1,5,PRONE,True
+infact_train_113_safe,SAFE,12,8,4,0,0.5,0.5357151541024989,4,4,SAFE,True
+infact_train_116_prone,PRONE,9,5,5,0,1.0,0.9999996057984168,0,5,PRONE,True
+infact_train_116_safe,SAFE,13,9,4,0,0.4444444444444444,0.594893150127954,4,5,PRONE,False

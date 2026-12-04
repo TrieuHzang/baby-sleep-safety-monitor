@@ -1,0 +1,210 @@
+{
+  "step": "STEP245E",
+  "purpose": "Fair comparison on identical common temporal windows",
+  "fresh_test2_used": false,
+  "common_sequences": 796,
+  "body8": {
+    "name": "BODY8",
+    "balanced_accuracy": 0.979009116582324,
+    "safe_recall": 0.9657701711491442,
+    "prone_recall": 0.9922480620155039,
+    "confusion_matrix": [
+      [
+        395,
+        14
+      ],
+      [
+        3,
+        384
+      ]
+    ],
+    "worst_session": {
+      "session": "plus_safe_02",
+      "n": 90,
+      "true_label": "SAFE",
+      "accuracy": 0.8444444444444444,
+      "mean_p_prone": 0.158162046322878
+    },
+    "per_session": [
+      {
+        "session": "old_prone_01",
+        "n": 42,
+        "true_label": "PRONE",
+        "accuracy": 0.9761904761904762,
+        "mean_p_prone": 0.9761904675887282
+      },
+      {
+        "session": "old_prone_02",
+        "n": 40,
+        "true_label": "PRONE",
+        "accuracy": 1.0,
+        "mean_p_prone": 0.9799480020302326
+      },
+      {
+        "session": "old_safe_01",
+        "n": 56,
+        "true_label": "SAFE",
+        "accuracy": 1.0,
+        "mean_p_prone": 0.04753614931031945
+      },
+      {
+        "session": "old_safe_02",
+        "n": 63,
+        "true_label": "SAFE",
+        "accuracy": 1.0,
+        "mean_p_prone": 0.004528025393909748
+      },
+      {
+        "session": "plus_prone_02",
+        "n": 57,
+        "true_label": "PRONE",
+        "accuracy": 0.9824561403508771,
+        "mean_p_prone": 0.9715241994974131
+      },
+      {
+        "session": "plus_prone_03",
+        "n": 42,
+        "true_label": "PRONE",
+        "accuracy": 1.0,
+        "mean_p_prone": 0.9999987991068091
+      },
+      {
+        "session": "plus_prone_05",
+        "n": 147,
+        "true_label": "PRONE",
+        "accuracy": 0.9931972789115646,
+        "mean_p_prone": 0.6442210252970151
+      },
+      {
+        "session": "plus_prone_06",
+        "n": 59,
+        "true_label": "PRONE",
+        "accuracy": 1.0,
+        "mean_p_prone": 0.9987365925521127
+      },
+      {
+        "session": "plus_safe_01",
+        "n": 77,
+        "true_label": "SAFE",
+        "accuracy": 1.0,
+        "mean_p_prone": 0.005858930521180611
+      },
+      {
+        "session": "plus_safe_02",
+        "n": 90,
+        "true_label": "SAFE",
+        "accuracy": 0.8444444444444444,
+        "mean_p_prone": 0.158162046322878
+      },
+      {
+        "session": "plus_safe_03",
+        "n": 123,
+        "true_label": "SAFE",
+        "accuracy": 1.0,
+        "mean_p_prone": 0.001617578400408815
+      }
+    ]
+  },
+  "all17": {
+    "name": "ALL17",
+    "balanced_accuracy": 0.9694376528117359,
+    "safe_recall": 0.9388753056234719,
+    "prone_recall": 1.0,
+    "confusion_matrix": [
+      [
+        384,
+        25
+      ],
+      [
+        0,
+        387
+      ]
+    ],
+    "worst_session": {
+      "session": "plus_safe_02",
+      "n": 90,
+      "true_label": "SAFE",
+      "accuracy": 0.7222222222222222,
+      "mean_p_prone": 0.28330358647048737
+    },
+    "per_session": [
+      {
+        "session": "old_prone_01",
+        "n": 42,
+        "true_label": "PRONE",
+        "accuracy": 1.0,
+        "mean_p_prone": 0.9999982321513123
+      },
+      {
+        "session": "old_prone_02",
+        "n": 40,
+        "true_label": "PRONE",
+        "accuracy": 1.0,
+        "mean_p_prone": 0.9244357745797389
+      },
+      {
+        "session": "old_safe_01",
+        "n": 56,
+        "true_label": "SAFE",
+        "accuracy": 1.0,
+        "mean_p_prone": 0.0035224496092906626
+      },
+      {
+        "session": "old_safe_02",
+        "n": 63,
+        "true_label": "SAFE",
+        "accuracy": 1.0,
+        "mean_p_prone": 0.01601381104990608
+      },
+      {
+        "session": "plus_prone_02",
+        "n": 57,
+        "true_label": "PRONE",
+        "accuracy": 1.0,
+        "mean_p_prone": 0.9960065462077126
+      },
+      {
+        "session": "plus_prone_03",
+        "n": 42,
+        "true_label": "PRONE",
+        "accuracy": 1.0,
+        "mean_p_prone": 0.999999927738075
+      },
+      {
+        "session": "plus_prone_05",
+        "n": 147,
+        "true_label": "PRONE",
+        "accuracy": 1.0,
+        "mean_p_prone": 0.7932230631073289
+      },
+      {
+        "session": "plus_prone_06",
+        "n": 59,
+        "true_label": "PRONE",
+        "accuracy": 1.0,
+        "mean_p_prone": 0.9987447377075253
+      },
+      {
+        "session": "plus_safe_01",
+        "n": 77,
+        "true_label": "SAFE",
+        "accuracy": 1.0,
+        "mean_p_prone": 0.028883802423559982
+      },
+      {
+        "session": "plus_safe_02",
+        "n": 90,
+        "true_label": "SAFE",
+        "accuracy": 0.7222222222222222,
+        "mean_p_prone": 0.28330358647048737
+      },
+      {
+        "session": "plus_safe_03",
+        "n": 123,
+        "true_label": "SAFE",
+        "accuracy": 1.0,
+        "mean_p_prone": 0.0008634970378309518
+      }
+    ]
+  }
+}

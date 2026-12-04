@@ -1,0 +1,403 @@
+{
+  "step": "STEP253A",
+  "trial": "SAFE",
+  "assessment": "CONTROLLED_TRIAL_PASS",
+  "candidate": "POSTURE_DIRECT_TEMPORAL_BODY8_V3_1",
+  "candidate_sha256": "91d1f1907c7636405dad04f12b1e8356629441a21ffabb46c9629ddec4aae828",
+  "regression_lock_sha256": "f2dd496f165bad4d8ce82f3443809e39333dae5a9172762dffc1c50d7199cde0",
+  "camera": {
+    "resolution_before_rotation": [
+      1280,
+      960
+    ],
+    "rotation": "90_CLOCKWISE",
+    "pixel_conversion": "RGB888_TO_BGR",
+    "tuning": "imx219_noir.json",
+    "sample_hz": 4.0,
+    "capture_seconds": 6.0,
+    "captured_frames": 25
+  },
+  "metrics": {
+    "valid_frames": 25,
+    "frame_coverage": 1.0,
+    "total_windows": 21,
+    "valid_windows": 21,
+    "unknown_windows": 0,
+    "window_coverage": 1.0,
+    "safe_windows": 21,
+    "prone_windows": 0,
+    "effective_accuracy": 1.0,
+    "mean_p_prone": 8.155075446283357e-05,
+    "localizer_sources": {
+      "LOWBOX": 25,
+      "FULLFRAME": 0,
+      "NONE": 0
+    }
+  },
+  "frame_results": [
+    {
+      "frame_index": 0,
+      "capture_time_sec": 0.08850833799988322,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.24518105387687683,
+      "core_min": 0.3984276354312897,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 1,
+      "capture_time_sec": 0.345887789999324,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.28232836723327637,
+      "core_min": 0.4367130398750305,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 2,
+      "capture_time_sec": 0.5775875899998937,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.2893059253692627,
+      "core_min": 0.3864787518978119,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 3,
+      "capture_time_sec": 0.8438789279998673,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.270583838224411,
+      "core_min": 0.42468249797821045,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 4,
+      "capture_time_sec": 1.0771458429999257,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.30197954177856445,
+      "core_min": 0.42774534225463867,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 5,
+      "capture_time_sec": 1.345553769999242,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.2963011860847473,
+      "core_min": 0.4590526223182678,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 6,
+      "capture_time_sec": 1.5877648619998581,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.3798469007015228,
+      "core_min": 0.42284828424453735,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 7,
+      "capture_time_sec": 1.866591334000077,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.19742560386657715,
+      "core_min": 0.426412969827652,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 8,
+      "capture_time_sec": 2.0991629049995026,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.31752145290374756,
+      "core_min": 0.4653323292732239,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 9,
+      "capture_time_sec": 2.3654941959994176,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.42440301179885864,
+      "core_min": 0.382097065448761,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 10,
+      "capture_time_sec": 2.5971613969995815,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.3429557979106903,
+      "core_min": 0.4085886776447296,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 11,
+      "capture_time_sec": 2.8651846409993595,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.36522430181503296,
+      "core_min": 0.34543371200561523,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 12,
+      "capture_time_sec": 3.0978009829996154,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.39517316222190857,
+      "core_min": 0.39638054370880127,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 13,
+      "capture_time_sec": 3.3654530499998145,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.291439026594162,
+      "core_min": 0.43049952387809753,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 14,
+      "capture_time_sec": 3.5967268009999316,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.3236297369003296,
+      "core_min": 0.4257318079471588,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 15,
+      "capture_time_sec": 3.8647845969999253,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.3356550335884094,
+      "core_min": 0.4060169458389282,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 16,
+      "capture_time_sec": 4.097931986999356,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.3951050043106079,
+      "core_min": 0.40193286538124084,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 17,
+      "capture_time_sec": 4.364408804999584,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.3642688989639282,
+      "core_min": 0.3790281414985657,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 18,
+      "capture_time_sec": 4.598356475999935,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.3376690149307251,
+      "core_min": 0.40539947152137756,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 19,
+      "capture_time_sec": 4.8642711389993565,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.3490852415561676,
+      "core_min": 0.45798248052597046,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 20,
+      "capture_time_sec": 5.103409327999543,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.2924937605857849,
+      "core_min": 0.43818899989128113,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 21,
+      "capture_time_sec": 5.364089222000075,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.33138805627822876,
+      "core_min": 0.3811735212802887,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 22,
+      "capture_time_sec": 5.597651813000084,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.32101374864578247,
+      "core_min": 0.3875187039375305,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 23,
+      "capture_time_sec": 5.8655341869998665,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.30957603454589844,
+      "core_min": 0.422784686088562,
+      "reason": "VALID_LOWBOX"
+    },
+    {
+      "frame_index": 24,
+      "capture_time_sec": 6.0973093679995145,
+      "valid": true,
+      "source": "LOWBOX",
+      "baby_conf": 0.3573604226112366,
+      "core_min": 0.36548006534576416,
+      "reason": "VALID_LOWBOX"
+    }
+  ],
+  "window_results": [
+    {
+      "window_index": 0,
+      "prediction": "SAFE",
+      "p_prone": 0.0001187556091808426,
+      "correct": true
+    },
+    {
+      "window_index": 1,
+      "prediction": "SAFE",
+      "p_prone": 0.0001406188409013374,
+      "correct": true
+    },
+    {
+      "window_index": 2,
+      "prediction": "SAFE",
+      "p_prone": 0.00012211705974932225,
+      "correct": true
+    },
+    {
+      "window_index": 3,
+      "prediction": "SAFE",
+      "p_prone": 0.0001199397693682882,
+      "correct": true
+    },
+    {
+      "window_index": 4,
+      "prediction": "SAFE",
+      "p_prone": 0.00010953394653319066,
+      "correct": true
+    },
+    {
+      "window_index": 5,
+      "prediction": "SAFE",
+      "p_prone": 8.476253350290646e-05,
+      "correct": true
+    },
+    {
+      "window_index": 6,
+      "prediction": "SAFE",
+      "p_prone": 8.188284080229343e-05,
+      "correct": true
+    },
+    {
+      "window_index": 7,
+      "prediction": "SAFE",
+      "p_prone": 6.048583734872721e-05,
+      "correct": true
+    },
+    {
+      "window_index": 8,
+      "prediction": "SAFE",
+      "p_prone": 4.5649580467187415e-05,
+      "correct": true
+    },
+    {
+      "window_index": 9,
+      "prediction": "SAFE",
+      "p_prone": 6.189914429183206e-05,
+      "correct": true
+    },
+    {
+      "window_index": 10,
+      "prediction": "SAFE",
+      "p_prone": 7.526399880900324e-05,
+      "correct": true
+    },
+    {
+      "window_index": 11,
+      "prediction": "SAFE",
+      "p_prone": 6.739972594212126e-05,
+      "correct": true
+    },
+    {
+      "window_index": 12,
+      "prediction": "SAFE",
+      "p_prone": 6.239086825429775e-05,
+      "correct": true
+    },
+    {
+      "window_index": 13,
+      "prediction": "SAFE",
+      "p_prone": 5.313985480218024e-05,
+      "correct": true
+    },
+    {
+      "window_index": 14,
+      "prediction": "SAFE",
+      "p_prone": 4.817563014571402e-05,
+      "correct": true
+    },
+    {
+      "window_index": 15,
+      "prediction": "SAFE",
+      "p_prone": 6.210636074971088e-05,
+      "correct": true
+    },
+    {
+      "window_index": 16,
+      "prediction": "SAFE",
+      "p_prone": 8.984708490569522e-05,
+      "correct": true
+    },
+    {
+      "window_index": 17,
+      "prediction": "SAFE",
+      "p_prone": 7.986278075243233e-05,
+      "correct": true
+    },
+    {
+      "window_index": 18,
+      "prediction": "SAFE",
+      "p_prone": 7.158865638274657e-05,
+      "correct": true
+    },
+    {
+      "window_index": 19,
+      "prediction": "SAFE",
+      "p_prone": 7.891913434811218e-05,
+      "correct": true
+    },
+    {
+      "window_index": 20,
+      "prediction": "SAFE",
+      "p_prone": 7.822658648156354e-05,
+      "correct": true
+    }
+  ],
+  "visual_samples": [
+    "/home/pi4/posture_candidate_v3/evidence/step253a_controlled_camera/safe_trial/camera_frame_000.jpg",
+    "/home/pi4/posture_candidate_v3/evidence/step253a_controlled_camera/safe_trial/camera_frame_012.jpg",
+    "/home/pi4/posture_candidate_v3/evidence/step253a_controlled_camera/safe_trial/camera_frame_024.jpg"
+  ],
+  "methodology": {
+    "controlled_demo": true,
+    "independent_validation": false,
+    "candidate_mutated": false,
+    "telegram_posture_alert_enabled": false
+  }
+}

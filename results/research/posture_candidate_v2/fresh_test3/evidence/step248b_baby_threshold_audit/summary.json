@@ -1,0 +1,97 @@
+{
+  "step": "STEP248B",
+  "new_inference_performed": false,
+  "fresh_test3_rerun": false,
+  "candidate_v2_modified": false,
+  "no_baby_samples": 48,
+  "confidence_bands": {
+    "NO_PROPOSAL_<0.001": 13,
+    "0.001_to_<0.005": 23,
+    "0.005_to_<0.010": 8,
+    "0.010_to_<0.015": 2,
+    "0.015_to_<0.020": 2
+  },
+  "global_threshold_recovery": {
+    "0.02": {
+      "recoverable_proposals": 0,
+      "still_missing": 48,
+      "proposal_recovery_rate": 0.0
+    },
+    "0.015": {
+      "recoverable_proposals": 2,
+      "still_missing": 46,
+      "proposal_recovery_rate": 0.041666666666666664
+    },
+    "0.01": {
+      "recoverable_proposals": 4,
+      "still_missing": 44,
+      "proposal_recovery_rate": 0.08333333333333333
+    },
+    "0.005": {
+      "recoverable_proposals": 12,
+      "still_missing": 36,
+      "proposal_recovery_rate": 0.25
+    },
+    "0.001": {
+      "recoverable_proposals": 35,
+      "still_missing": 13,
+      "proposal_recovery_rate": 0.7291666666666666
+    }
+  },
+  "per_segment": {
+    "infact040_safe": {
+      "no_baby": 3,
+      "min": 0.005491197109222412,
+      "mean": 0.011732180913289389,
+      "max": 0.01851394772529602,
+      "recoverable_by_threshold": {
+        "0.02": 0,
+        "0.015": 1,
+        "0.01": 2,
+        "0.005": 3,
+        "0.001": 3
+      }
+    },
+    "infact076_safe": {
+      "no_baby": 15,
+      "min": 0.0,
+      "mean": 0.0023494184017181395,
+      "max": 0.008141130208969116,
+      "recoverable_by_threshold": {
+        "0.02": 0,
+        "0.015": 0,
+        "0.01": 0,
+        "0.005": 3,
+        "0.001": 8
+      }
+    },
+    "infact078_prone": {
+      "no_baby": 10,
+      "min": 0.0,
+      "mean": 0.004124480485916138,
+      "max": 0.010426163673400879,
+      "recoverable_by_threshold": {
+        "0.02": 0,
+        "0.015": 0,
+        "0.01": 1,
+        "0.005": 2,
+        "0.001": 9
+      }
+    },
+    "infact078_safe": {
+      "no_baby": 20,
+      "min": 0.0,
+      "mean": 0.0027986407279968263,
+      "max": 0.015424460172653198,
+      "recoverable_by_threshold": {
+        "0.02": 0,
+        "0.015": 1,
+        "0.01": 1,
+        "0.005": 4,
+        "0.001": 15
+      }
+    }
+  },
+  "threshold_only_upper_bound": 0.7291666666666666,
+  "recommendation": "THRESHOLD_ONLY_INSUFFICIENT_FALLBACK_LOCALIZER_REQUIRED"
+}

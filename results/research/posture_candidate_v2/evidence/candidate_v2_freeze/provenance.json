@@ -1,0 +1,13 @@
+{
+  "candidate": "POSTURE_DIRECT_TEMPORAL_BODY8_V2",
+  "development_manifest": "/home/pi4/posture_candidate_v2/data/development_v3/manifest.csv",
+  "development_pose_data": "/home/pi4/posture_candidate_v2/data/pose_sequences/development_v3_pose_sequences.npz",
+  "extractor": "/home/pi4/posture_candidate_v2/runtime/step245a_build_pose_sequences.py",
+  "trainer": "/home/pi4/posture_candidate_v2/runtime/step245b_direct_temporal_logreg.py",
+  "comparison": "/home/pi4/posture_candidate_v2/runtime/step245e_compare_body8_all17.py",
+  "step245a_summary": "/home/pi4/posture_candidate_v2/data/pose_sequences/summary.json",
+  "step245b_summary": "/home/pi4/posture_candidate_v2/results/step245b_direct_temporal_logreg/summary.json",
+  "step245e_summary": "/home/pi4/posture_candidate_v2/results/step245e_compare_body8_all17/summary.json",
+  "frozen_model": "/home/pi4/posture_candidate_v2/models/frozen/posture_direct_temporal_body8_candidate_v2.joblib",
+  "fresh_test2_used": false
+}

@@ -1,0 +1,100 @@
+{
+  "balanced_accuracy": 0.6281512605042017,
+  "safe_recall": 0.7857142857142857,
+  "prone_recall": 0.47058823529411764,
+  "confusion_matrix": [
+    [
+      110,
+      30
+    ],
+    [
+      99,
+      88
+    ]
+  ],
+  "per_session_accuracy": {
+    "old_prone_01": 1.0,
+    "old_prone_02": 0.0,
+    "old_prone_tummy": 0.7931034482758621,
+    "old_safe_01": 1.0,
+    "old_safe_02": 1.0,
+    "plus_prone_02": 0.0625,
+    "plus_prone_03": 1.0,
+    "plus_prone_05": 0.0,
+    "plus_prone_06": 0.2,
+    "plus_safe_01": 0.0,
+    "plus_safe_02": 1.0,
+    "plus_safe_03": 1.0
+  },
+  "worst_session": {
+    "name": "old_prone_02",
+    "accuracy": 0.0
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "ba": 0.5760869565217391,
+      "safe_recall": 1.0,
+      "prone_recall": 0.15217391304347827,
+      "val_sessions": [
+        "plus_prone_02",
+        "plus_prone_06",
+        "plus_safe_03"
+      ],
+      "session_accuracy": {
+        "plus_prone_02": 0.0625,
+        "plus_prone_06": 0.2,
+        "plus_safe_03": 1.0
+      }
+    },
+    {
+      "fold": 2,
+      "ba": 1.0,
+      "safe_recall": 1.0,
+      "prone_recall": 1.0,
+      "val_sessions": [
+        "old_safe_02",
+        "plus_prone_03"
+      ],
+      "session_accuracy": {
+        "old_safe_02": 1.0,
+        "plus_prone_03": 1.0
+      }
+    },
+    {
+      "fold": 3,
+      "ba": 0.5,
+      "safe_recall": 1.0,
+      "prone_recall": 0.0,
+      "val_sessions": [
+        "old_prone_02",
+        "old_safe_01",
+        "plus_prone_05",
+        "plus_safe_02"
+      ],
+      "session_accuracy": {
+        "old_prone_02": 0.0,
+        "old_safe_01": 1.0,
+        "plus_prone_05": 0.0,
+        "plus_safe_02": 1.0
+      }
+    },
+    {
+      "fold": 4,
+      "ba": 0.4473684210526316,
+      "safe_recall": 0.0,
+      "prone_recall": 0.8947368421052632,
+      "val_sessions": [
+        "old_prone_01",
+        "old_prone_tummy",
+        "plus_safe_01"
+      ],
+      "session_accuracy": {
+        "old_prone_01": 1.0,
+        "old_prone_tummy": 0.7931034482758621,
+        "plus_safe_01": 0.0
+      }
+    }
+  ],
+  "gate": "REJECT"
+}

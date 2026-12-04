@@ -1,0 +1,17 @@
+{
+  "step": "STEP242B",
+  "source_predictions": "/home/pi4/real_baby_fix_v1/results/step241a_official_posture/predictions.csv",
+  "rules": {
+    "R1_non_sleep_official": "true=SAFE and pred in SITTING/STANDING and max(p_sitting,p_standing)>0.5",
+    "R2_supine_on_prone_label": "true=PRONE and p_supine>0.95",
+    "R3_low_core_min": "core_min_score<0.15"
+  },
+  "optional_session_excludes": [
+    "old_prone_tummy"
+  ],
+  "problem_sessions_audited": [
+    "old_prone_tummy",
+    "old_safe_01"
+  ],
+  "fresh_test2_used": false
+}

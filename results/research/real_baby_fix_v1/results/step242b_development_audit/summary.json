@@ -1,0 +1,52 @@
+{
+  "step": "STEP242B",
+  "n_samples": 311,
+  "balanced_accuracy": 0.9587207841166122,
+  "safe_recall": 0.9347826086956522,
+  "prone_recall": 0.9826589595375722,
+  "confusion_matrix": [
+    [
+      129,
+      9
+    ],
+    [
+      3,
+      170
+    ]
+  ],
+  "per_session": {
+    "old_prone_01": 1.0,
+    "old_prone_02": 1.0,
+    "old_safe_01": 0.8181818181818182,
+    "old_safe_02": 1.0,
+    "plus_prone_02": 0.9333333333333333,
+    "plus_prone_03": 1.0,
+    "plus_prone_05": 1.0,
+    "plus_prone_06": 0.9666666666666667,
+    "plus_safe_01": 0.9333333333333333,
+    "plus_safe_02": 0.8846153846153846,
+    "plus_safe_03": 1.0
+  },
+  "worst_session": {
+    "name": "old_safe_01",
+    "accuracy": 0.8181818181818182
+  },
+  "gate": {
+    "ba": 0.85,
+    "safe_recall": 0.8,
+    "prone_recall": 0.8,
+    "worst_session": 0.7
+  },
+  "status": "PASS",
+  "exclusion_stats": {
+    "n_source": 351,
+    "n_keep": 311,
+    "n_exclude": 40,
+    "by_first_reason": {
+      "R3_low_core_min": 5,
+      "SESSION_EXCLUDE:old_prone_tummy": 26,
+      "R2_supine_on_prone_label": 3,
+      "R1_non_sleep_official": 6
+    }
+  }
+}

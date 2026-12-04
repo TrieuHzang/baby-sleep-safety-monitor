@@ -1,0 +1,10 @@
+{
+  "step": "STEP247",
+  "event": "ONE_TIME_FRESH_TEST3_EVALUATION_STARTED",
+  "candidate": "POSTURE_DIRECT_TEMPORAL_BODY8_V2",
+  "candidate_model_sha256": "e38f9d99bb743fab97ce3d2bd315230d6b922219f00d6b565ebeec68b58e36f8",
+  "gt_lock_sha256": "d58d1cca1660e90aa64492227b2d68670f33876f53962a0e2beeefe6d70d86d0",
+  "acceptance_policy_sha256": "b55be624c3613606438ecf406dd44d0cf357ec787d533709fcacd55e7165cb8d",
+  "started_utc": "2026-10-04T13:41:44.666725+00:00",
+  "fresh_test2_used": false
+}

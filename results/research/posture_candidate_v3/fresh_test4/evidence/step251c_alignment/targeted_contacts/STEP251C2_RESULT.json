@@ -1,0 +1,80 @@
+{
+  "step": "STEP251C_2",
+  "status": "TARGETED_CONTACTS_READY",
+  "ranges": [
+    {
+      "video_id": 29,
+      "start_sec": 0.0,
+      "end_sec": 11.5,
+      "tag": "candidate_offset_000",
+      "step_sec": 0.25,
+      "samples": 47,
+      "pages": [
+        "/home/pi4/posture_candidate_v3/fresh_test4/evidence/step251c_alignment/targeted_contacts/vid_029_candidate_offset_000_page_01.jpg",
+        "/home/pi4/posture_candidate_v3/fresh_test4/evidence/step251c_alignment/targeted_contacts/vid_029_candidate_offset_000_page_02.jpg"
+      ]
+    },
+    {
+      "video_id": 34,
+      "start_sec": 112.0,
+      "end_sec": 132.0,
+      "tag": "candidate_A",
+      "step_sec": 0.25,
+      "samples": 81,
+      "pages": [
+        "/home/pi4/posture_candidate_v3/fresh_test4/evidence/step251c_alignment/targeted_contacts/vid_034_candidate_A_page_01.jpg",
+        "/home/pi4/posture_candidate_v3/fresh_test4/evidence/step251c_alignment/targeted_contacts/vid_034_candidate_A_page_02.jpg",
+        "/home/pi4/posture_candidate_v3/fresh_test4/evidence/step251c_alignment/targeted_contacts/vid_034_candidate_A_page_03.jpg"
+      ]
+    },
+    {
+      "video_id": 34,
+      "start_sec": 132.0,
+      "end_sec": 150.0,
+      "tag": "candidate_B",
+      "step_sec": 0.25,
+      "samples": 73,
+      "pages": [
+        "/home/pi4/posture_candidate_v3/fresh_test4/evidence/step251c_alignment/targeted_contacts/vid_034_candidate_B_page_01.jpg",
+        "/home/pi4/posture_candidate_v3/fresh_test4/evidence/step251c_alignment/targeted_contacts/vid_034_candidate_B_page_02.jpg",
+        "/home/pi4/posture_candidate_v3/fresh_test4/evidence/step251c_alignment/targeted_contacts/vid_034_candidate_B_page_03.jpg"
+      ]
+    },
+    {
+      "video_id": 120,
+      "start_sec": 0.0,
+      "end_sec": 15.0,
+      "tag": "candidate_offset_000",
+      "step_sec": 0.25,
+      "samples": 61,
+      "pages": [
+        "/home/pi4/posture_candidate_v3/fresh_test4/evidence/step251c_alignment/targeted_contacts/vid_120_candidate_offset_000_page_01.jpg",
+        "/home/pi4/posture_candidate_v3/fresh_test4/evidence/step251c_alignment/targeted_contacts/vid_120_candidate_offset_000_page_02.jpg",
+        "/home/pi4/posture_candidate_v3/fresh_test4/evidence/step251c_alignment/targeted_contacts/vid_120_candidate_offset_000_page_03.jpg"
+      ]
+    },
+    {
+      "video_id": 141,
+      "start_sec": 0.0,
+      "end_sec": 18.0,
+      "tag": "outside_scene",
+      "step_sec": 0.25,
+      "samples": 73,
+      "pages": [
+        "/home/pi4/posture_candidate_v3/fresh_test4/evidence/step251c_alignment/targeted_contacts/vid_141_outside_scene_page_01.jpg",
+        "/home/pi4/posture_candidate_v3/fresh_test4/evidence/step251c_alignment/targeted_contacts/vid_141_outside_scene_page_02.jpg",
+        "/home/pi4/posture_candidate_v3/fresh_test4/evidence/step251c_alignment/targeted_contacts/vid_141_outside_scene_page_03.jpg"
+      ]
+    }
+  ],
+  "candidate_inference_performed": false,
+  "baby_detector_inference_performed": false,
+  "pose_inference_performed": false,
+  "provisional_alignment": {
+    "29": 0.0,
+    "120": 0.0,
+    "34": null,
+    "141": null
+  },
+  "next_action": "MANUAL_TARGETED_ALIGNMENT_REVIEW"
+}

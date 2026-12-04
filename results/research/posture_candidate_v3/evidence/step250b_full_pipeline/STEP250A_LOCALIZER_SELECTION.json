@@ -1,0 +1,31 @@
+{
+  "step": "STEP250A_SELECTION",
+  "status": "SELECTED_FOR_CANDIDATE_V3_DEVELOPMENT",
+
+  "selected_localizer": "C",
+
+  "architecture": [
+    "Baby Detector V4 proposal >= 0.001",
+    "RTMPose on baby crop",
+    "BODY8 quality gate",
+    "if crop pose fails: full-frame RTMPose fallback",
+    "BODY8 quality gate"
+  ],
+
+  "development_result": {
+    "frame_coverage": 1.0,
+    "sequence_coverage": 1.0,
+    "safe_sequence_coverage": 1.0,
+    "prone_sequence_coverage": 1.0
+  },
+
+  "visual_rescue_audit": "PASS_WITH_MINOR_DEVELOPMENT_AMBIGUITY",
+
+  "note": "Selection is development-only and is not an independent generalization claim.",
+
+  "fresh_test3_rerun": false,
+  "infact_test_used": false,
+  "infact_rest_used": false,
+
+  "next_action": "STEP250B_FULL_POSTURE_PIPELINE_DEVELOPMENT_EVALUATION"
+}

@@ -1,0 +1,30 @@
+{
+  "lock": "FINAL_TEST3_GT_LOCK",
+  "status": "READY_FOR_ONE_TIME_EVALUATION",
+  "candidate": "POSTURE_DIRECT_TEMPORAL_BODY8_V2",
+  "candidate_model_sha256": "e38f9d99bb743fab97ce3d2bd315230d6b922219f00d6b565ebeec68b58e36f8",
+  "test3_videos": [
+    40,
+    76,
+    78
+  ],
+  "test3_segments": [
+    "infact040_safe",
+    "infact040_prone",
+    "infact076_prone",
+    "infact076_safe",
+    "infact078_safe",
+    "infact078_prone"
+  ],
+  "annotation_fps": 25.0,
+  "source_offsets_sec": {
+    "40": 10.0,
+    "76": 15.0,
+    "78": 10.0
+  },
+  "gt_manifest_sha256": "014b67aa669b167c5dfec0b54cd0cc214ac62564cd8a68d9cc96a2f3102b3622",
+  "gt_json_sha256": "356c716c745b8309d0548d52814a506e3a2f0873aa034e048d3c2cb3ce6601a0",
+  "candidate_v2_inference_performed_before_lock": false,
+  "fresh_test2_used": false,
+  "next_action": "ONE_TIME_FRESH_TEST3_EVALUATION"
+}

@@ -1,0 +1,13 @@
+{
+  "/home/pi4/posture_candidate_v2/models/frozen/posture_direct_temporal_body8_candidate_v2.joblib": "e38f9d99bb743fab97ce3d2bd315230d6b922219f00d6b565ebeec68b58e36f8",
+  "/home/pi4/posture_candidate_v2/data/development_v3/manifest.csv": "24eb608c7191af23e68a642320ed19999a544e67919dd84531e1f0c53b41138a",
+  "/home/pi4/posture_candidate_v2/data/pose_sequences/development_v3_pose_sequences.npz": "ec6a407d9b018c64d19364b67939098c767c3a40f22079cbccfdb32576035625",
+  "/home/pi4/posture_candidate_v2/runtime/step245a_build_pose_sequences.py": "987ebe1914456cc149716fe7b6d119f5ae0c9e5e2fbd3993486d0291c3bf3b90",
+  "/home/pi4/posture_candidate_v2/runtime/step245b_direct_temporal_logreg.py": "7fa525fbab2273022edede43af95751b9c718c164b267a4a8994da1ed781e1c5",
+  "/home/pi4/posture_candidate_v2/runtime/step245e_compare_body8_all17.py": "060b24172d3b6c073b962ca4c892667104d2d9fa3cbab52e96e96cbb8d21b465",
+  "/home/pi4/posture_candidate_v2/data/pose_sequences/summary.json": "98a61adb3ab8abf9f810116651bb8b7979526c69aa137b0b96901b6cd3a7a9aa",
+  "/home/pi4/posture_candidate_v2/results/step245b_direct_temporal_logreg/summary.json": "6d4a5a5dcde22acfd497973f78c6c38bdc97b195ac78f1989a87f459af164007",
+  "/home/pi4/posture_candidate_v2/results/step245e_compare_body8_all17/summary.json": "fb9d413156f1138695eb8b3a2e3a6739ffd3ed3fc5dd9a6946848fb65667587e",
+  "/home/pi4/posture_candidate_v2/evidence/candidate_v2_freeze/candidate_config.json": "7bc428125c00cc929aef1e134703984dcd2d172e0311bf8532bc9e3156c38cef",
+  "/home/pi4/posture_candidate_v2/evidence/candidate_v2_freeze/provenance.json": "d2fc56795f875c9e55b2c8d098c2a2e2bc8080af7c7ff99294edd88aff6f5d88"
+}

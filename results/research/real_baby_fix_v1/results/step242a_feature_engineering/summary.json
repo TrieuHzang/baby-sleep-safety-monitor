@@ -1,0 +1,106 @@
+{
+  "step": "STEP242A",
+  "description": "Feature engineering on official posture posterior",
+  "inputs": {
+    "predictions_csv": "/home/pi4/real_baby_fix_v1/results/step241a_official_posture/predictions.csv",
+    "geometry_csv": "/home/pi4/real_baby_fix_v1/results/step238b_geometry_audit/step238b_geometry.csv"
+  },
+  "gate_criteria": {
+    "ba": 0.85,
+    "safe_recall": 0.8,
+    "prone_recall": 0.8,
+    "worst_session": 0.7
+  },
+  "overall_gate": "REJECT",
+  "best_config": "config_D_ratio_geo",
+  "best_result": {
+    "balanced_accuracy": 0.8893557422969187,
+    "safe_recall": 0.8571428571428571,
+    "prone_recall": 0.9215686274509803,
+    "confusion_matrix": [
+      [
+        126,
+        21
+      ],
+      [
+        16,
+        188
+      ]
+    ],
+    "worst_session": {
+      "name": "old_safe_01",
+      "accuracy": 0.5666666666666667
+    },
+    "per_session": {
+      "old_prone_01": 0.9666666666666667,
+      "old_prone_02": 1.0,
+      "old_prone_tummy": 0.6,
+      "old_safe_01": 0.5666666666666667,
+      "old_safe_02": 1.0,
+      "plus_prone_02": 0.9333333333333333,
+      "plus_prone_03": 1.0,
+      "plus_prone_05": 1.0,
+      "plus_prone_06": 0.9666666666666667,
+      "plus_safe_01": 1.0,
+      "plus_safe_02": 0.7037037037037037,
+      "plus_safe_03": 1.0
+    },
+    "gate": "REJECT",
+    "feature_names": [
+      "p_prone",
+      "p_supine",
+      "p_sitting",
+      "p_standing",
+      "log_prone_over_supine",
+      "log_prone_over_sitting",
+      "geo_core_min_score",
+      "geo_torso_length_norm",
+      "geo_core_mean_score"
+    ],
+    "description": "Raw 4-dim + log-ratio + geometry (full)"
+  },
+  "all_configs": {
+    "config_A_raw4": {
+      "ba": 0.8931572629051621,
+      "safe_recall": 0.8843537414965986,
+      "prone_recall": 0.9019607843137255,
+      "worst_session": {
+        "name": "old_prone_tummy",
+        "accuracy": 0.4
+      },
+      "gate": "REJECT"
+    },
+    "config_B_ratio": {
+      "ba": 0.8965586234493798,
+      "safe_recall": 0.891156462585034,
+      "prone_recall": 0.9019607843137255,
+      "worst_session": {
+        "name": "old_prone_tummy",
+        "accuracy": 0.43333333333333335
+      },
+      "gate": "REJECT"
+    },
+    "config_C_geo": {
+      "ba": 0.8874549819927972,
+      "safe_recall": 0.8435374149659864,
+      "prone_recall": 0.9313725490196079,
+      "worst_session": {
+        "name": "old_safe_01",
+        "accuracy": 0.5333333333333333
+      },
+      "gate": "REJECT"
+    },
+    "config_D_ratio_geo": {
+      "ba": 0.8893557422969187,
+      "safe_recall": 0.8571428571428571,
+      "prone_recall": 0.9215686274509803,
+      "worst_session": {
+        "name": "old_safe_01",
+        "accuracy": 0.5666666666666667
+      },
+      "gate": "REJECT"
+    }
+  },
+  "fresh_test2_used": false,
+  "methodology": "StratifiedGroupKFold n=4 grouped by session, no test data"
+}

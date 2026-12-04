@@ -1,0 +1,29 @@
+{
+  "step": "STEP249E_VISUAL_QC",
+  "dataset": "DEVELOPMENT_V4_CURATED_V1",
+  "build_status": "BUILD_COMPLETE",
+  "visual_qc_status": "REJECT_FOR_MODEL_BENCHMARK",
+  "reason": "Detailed 4 Hz contact-sheet audit found semantic contamination in several curated intervals.",
+  "clean_segments": [
+    "infact_train_010_safe",
+    "infact_train_010_prone",
+    "infact_train_051_safe",
+    "infact_train_075_prone",
+    "infact_train_113_prone",
+    "infact_train_116_prone"
+  ],
+  "segments_requiring_reaudit": {
+    "infact_train_051_prone": "Tail approaches roll/side posture.",
+    "infact_train_075_safe": "Later samples transition from supine toward prone.",
+    "infact_train_089_safe": "Not consistently clean supine.",
+    "infact_train_089_prone": "Retain but visually recheck side-prone boundary.",
+    "infact_train_113_safe": "Later samples become prone.",
+    "infact_train_116_safe": "Early samples remain prone/side before becoming supine."
+  },
+  "candidate_inference_used_for_qc": false,
+  "fresh_test3_rerun": false,
+  "infact_test_used": false,
+  "infact_rest_used": false,
+  "dataset_v1_must_be_preserved": true,
+  "next_action": "STEP249F_FINE_VISUAL_RECURATION"
+}

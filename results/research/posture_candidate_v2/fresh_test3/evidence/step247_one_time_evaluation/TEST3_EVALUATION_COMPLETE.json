@@ -1,0 +1,11 @@
+{
+  "event": "ONE_TIME_FRESH_TEST3_EVALUATION_COMPLETE",
+  "candidate": "POSTURE_DIRECT_TEMPORAL_BODY8_V2",
+  "decision": "REJECT",
+  "result_sha256": "da16f7e195c96b9dda30ae3d4ea3b40f0f0ac5d125d312eb74d07c925361eb06",
+  "samples_sha256": "912f1db67c033c0c027b7fe506df62649e5838edfbe04dac0675217cbce5dafb",
+  "windows_sha256": "c657025d190ff826afd759c4064ee881e9247e408846a78e29dbe489b93b3b26",
+  "completed_utc": "2026-10-04T13:42:53.639633+00:00",
+  "rerun_for_tuning_allowed": false,
+  "fresh_test2_used": false
+}

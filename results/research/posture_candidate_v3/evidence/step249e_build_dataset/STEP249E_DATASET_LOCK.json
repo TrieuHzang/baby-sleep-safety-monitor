@@ -1,0 +1,17 @@
+{
+  "step": "STEP249E",
+  "status": "DEVELOPMENT_V4_DATASET_BUILT",
+  "dataset": "/home/pi4/posture_candidate_v3/data/development_v4/dataset_v1",
+  "curated_manifest_sha256": "3b44c7dd8e2a3d8067cdc0ebb524d1d7e985da2322f64f53955f6df431fea2a4",
+  "frame_manifest_sha256": "77ff969a675e29b400af00a7dfcb7633081a819de9a305d1e2dcea64306e7dae",
+  "sequence_manifest_sha256": "4fe853dc370698292702c7279ac92ff7e2c17b642cbea4d8099ab52cec2dec92",
+  "summary_sha256": "df37e90337f52fbb6674bff57b9de8caf35901b89b21023c55f97a95968d777b",
+  "dataset_hash_list_sha256": "e34c652132f7e958a7ed2fd301f044c0a314a794780edaf3072717eb6bfb86ab",
+  "zip": "/home/pi4/posture_candidate_v3/evidence/step249e_build_dataset/development_v4_dataset_v1.zip",
+  "zip_sha256": "01873a0f58632152d62bb4b3aac1b7b9258a88b271bc9aa0ba091fcbf27380f2",
+  "candidate_inference_used": false,
+  "fresh_test3_rerun": false,
+  "infact_test_used": false,
+  "infact_rest_used": false,
+  "next_action": "LOCALIZER_A_B_C_DEVELOPMENT_BENCHMARK"
+}

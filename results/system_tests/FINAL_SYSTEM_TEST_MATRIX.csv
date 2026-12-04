@@ -1,0 +1,11 @@
+scenario,expected,actual,status
+SAFE_CLEAR_QUIET,no transition,"[{'transitions': [], 'alert': None}, {'transitions': [], 'alert': None}, {'transitions': [], 'alert': None}]",PASS
+PRONE_ONLY,"one START, no alert","{'transitions': [{'event_id': '7c52b90486d5499f83a244741d82ed63', 'event_type': 'PRONE', 'transition': 'START', 'timestamp': 1.0, 'probability': 0.9, 'model_version': 'posture_v1', 'metadata': {}}], 'alert': None}",PASS
+FACE_COVERED_ONLY,"one START, no alert","{'transitions': [{'event_id': '7bbfb1ab68a54be19c1386d2470e554f', 'event_type': 'FACE_COVERED', 'transition': 'START', 'timestamp': 2.0, 'probability': 0.99, 'model_version': 'face_v2', 'metadata': {}}], 'alert': None}",PASS
+CRY_ONLY,one START and alert,"{'transitions': [{'event_id': 'b79f5952b65043278cc4a0e842c773e6', 'event_type': 'CRY', 'transition': 'START', 'timestamp': 3.0, 'probability': 0.8, 'model_version': 'cry_v2', 'metadata': {}}], 'alert': {'event_id': 'b79f5952b65043278cc4a0e842c773e6', 'event_type': 'CRY', 'timestamp': 3.0}}",PASS
+MULTI_RISK,three independent active events,"{'CRY', 'FACE_COVERED', 'PRONE'}",PASS
+CRY_SOOTHING,"PLAY white, PLAY voice, then ESCALATE once","['PLAY', 'DISCARD_AUDIO_UNTIL', 'PLAY', 'DISCARD_AUDIO_UNTIL', 'ESCALATE']",PASS
+COOLDOWN_DUPLICATE,"new event, alert suppressed","{'transitions': [{'event_id': '0d64f08182b34f5dbe4a051eec26b335', 'event_type': 'CRY', 'transition': 'START', 'timestamp': 20.0, 'probability': 0.8, 'model_version': 'cry_v2', 'metadata': {}}], 'alert': None}",PASS
+EVENT_CLEAR,"one CLEAR, no alert","{'transitions': [{'event_id': '7c52b90486d5499f83a244741d82ed63', 'event_type': 'PRONE', 'transition': 'CLEAR', 'timestamp': 21.0, 'probability': 0.1, 'model_version': 'posture_v1', 'metadata': {}}], 'alert': None}",PASS
+TRANSIENT_FALSE_ACTIVATION,no confirmed event,"before=4, after=4",PASS
+RESTART_RECOVERY,active event recovered without duplicate,"{'transitions': [], 'alert': None}",PASS

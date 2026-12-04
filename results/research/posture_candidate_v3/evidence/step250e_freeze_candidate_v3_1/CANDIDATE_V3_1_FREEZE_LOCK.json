@@ -1,0 +1,39 @@
+{
+  "step": "STEP250E",
+  "status": "FROZEN_FOR_FRESH_TEST4",
+  "candidate": "POSTURE_DIRECT_TEMPORAL_BODY8_V3_1",
+  "selected_recipe": "R7_CLEAN_D4_D4SHARE20_C01",
+  "development_evidence": {
+    "step250d_result": "/home/pi4/posture_candidate_v3/evidence/step250d_rescue_ablation/STEP250D_RESULT.json",
+    "step250d_result_sha256": "82fdeb1dcc60127fd6c829540a73dfc388adda4137c8c11a25ebef451d181609",
+    "R7_balanced_accuracy": 0.9734265734265735,
+    "R7_safe_recall": 0.9538461538461539,
+    "R7_prone_recall": 0.993006993006993,
+    "R7_worst_group": {
+      "group": "D3_plus_safe_02",
+      "domain": "D3_LOCAL",
+      "n": 107,
+      "accuracy": 0.8037383177570093
+    }
+  },
+  "frozen_model": "/home/pi4/posture_candidate_v3/models/frozen/posture_direct_temporal_body8_candidate_v3_1.joblib",
+  "frozen_model_sha256": "91d1f1907c7636405dad04f12b1e8356629441a21ffabb46c9629ddec4aae828",
+  "baby_model_sha256": "8d0437ff61781a7c4db7a22794c3ae96627c39553bdc74ed4690011e02d187dd",
+  "rtmpose_model_sha256": "5c0a4bf67953e6d2ac43ce15e77dc9d5d354ae18430a47d2c5963a7bc5683e3c",
+  "rtmpose_helper_sha256": "3c252fc4377c1c51a9e48b760fc844d071bd1a7080d30404d5c1b00414af48ba",
+  "combined_feature_npz_sha256": "f37420036a92ee6dd7efe3191789a62c86f4eeb47cace16b63a2e3d6fa408026",
+  "development_v4_feature_npz_sha256": "bfc16f402b7faa605be86567c4e1d76376ec0fc5197f56866a93e46f7de9bbb5",
+  "training_manifest": "/home/pi4/posture_candidate_v3/evidence/step250e_freeze_candidate_v3_1/CANDIDATE_V3_1_TRAINING_MANIFEST.csv",
+  "training_manifest_sha256": "aa5a22786ee6cdf4e9c0031c9476725001d40e2d61b3cd9af86af0ad51d9031c",
+  "training_sequence_count": 884,
+  "excluded_ambiguous_d4_sequences": 30,
+  "D3_weight_share": 0.7999999999999998,
+  "D4_weight_share": 0.19999999999999998,
+  "train_accuracy_diagnostic_only": 1.0,
+  "fresh_test2_used": false,
+  "fresh_test3_rerun": false,
+  "infact_test_used": false,
+  "infact_rest_used": false,
+  "threshold_tuned": false,
+  "next_action": "PRELOCK_FRESH_TEST4_BEFORE_ANY_INFERENCE"
+}

@@ -1,0 +1,64 @@
+{
+  "step": "STEP249D_CURATED_MANIFEST",
+  "status": "CURATED_AFTER_VISUAL_AUDIT",
+  "candidate_inference_used": false,
+  "fresh_test3_rerun": false,
+  "infact_test_used": false,
+  "infact_rest_used": false,
+  "annotation_fps": 25.0,
+  "policy": {
+    "goal": "Binary SAFE vs PRONE development enrichment with conservative interval curation",
+    "exclude_patterns": [
+      "kneeling",
+      "all-fours",
+      "crawl-like posture",
+      "clear transition frames",
+      "late relapse to opposite posture"
+    ],
+    "note": "This is development-only curation, not an independent final evaluation set."
+  },
+  "videos": {
+    "010": {
+      "status": "KEEP",
+      "direction": "SUPINE_TO_PRONE",
+      "safe_raw_sec": [1.40, 5.80],
+      "prone_raw_sec": [11.20, 14.20],
+      "notes": "Clean alignment; prone tail trimmed conservatively."
+    },
+    "051": {
+      "status": "KEEP_TRIMMED",
+      "direction": "PRONE_TO_SUPINE",
+      "prone_raw_sec": [56.60, 57.90],
+      "safe_raw_sec": [60.30, 62.60],
+      "notes": "Exclude kneel/all-fours behavior around 58.5s+."
+    },
+    "075": {
+      "status": "KEEP",
+      "direction": "SUPINE_TO_PRONE",
+      "safe_raw_sec": [10.60, 12.60],
+      "prone_raw_sec": [14.90, 18.80],
+      "notes": "Clean alignment."
+    },
+    "089": {
+      "status": "KEEP_CAUTION",
+      "direction": "PRONE_TO_SUPINE",
+      "prone_raw_sec": [60.90, 63.80],
+      "safe_raw_sec": [71.50, 73.80],
+      "notes": "SAFE begins later to avoid transitional side posture."
+    },
+    "113": {
+      "status": "KEEP_TRIMMED",
+      "direction": "SUPINE_TO_PRONE",
+      "safe_raw_sec": [0.90, 3.80],
+      "prone_raw_sec": [8.30, 10.60],
+      "notes": "Exclude late return-to-supine region."
+    },
+    "116": {
+      "status": "KEEP",
+      "direction": "PRONE_TO_SUPINE",
+      "prone_raw_sec": [0.70, 2.90],
+      "safe_raw_sec": [8.00, 11.20],
+      "notes": "Clean alignment."
+    }
+  }
+}

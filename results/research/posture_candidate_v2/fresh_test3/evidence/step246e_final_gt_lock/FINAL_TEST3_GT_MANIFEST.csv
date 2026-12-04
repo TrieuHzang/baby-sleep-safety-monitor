@@ -1,0 +1,7 @@
+segment_id,video_index,source_split,raw_video,raw_sha256,class_id,posture,binary_label,annotation_start_frame,annotation_end_frame,annotation_fps,source_offset_sec,raw_start_sec,raw_end_sec,duration_sec
+infact040_safe,40,InfAct official test,/home/pi4/posture_candidate_v2/fresh_test3/raw/infact_040.mp4,4508d3eea2fefa1588b721fa923735979018409d72202613ca6148dddc03eb80,0,SUPINE,SAFE,0,137,25.0,10.0,10.0,15.48,5.48
+infact040_prone,40,InfAct official test,/home/pi4/posture_candidate_v2/fresh_test3/raw/infact_040.mp4,4508d3eea2fefa1588b721fa923735979018409d72202613ca6148dddc03eb80,1,PRONE,PRONE,249,378,25.0,10.0,19.96,25.119999999999997,5.159999999999997
+infact076_prone,76,InfAct official test,/home/pi4/posture_candidate_v2/fresh_test3/raw/infact_076.mp4,a7d18b02d84f7d9520e1f521152c5ad32ca954908fa9ec0396e3b25795144e75,1,PRONE,PRONE,0,77,25.0,15.0,15.0,18.08,3.0799999999999983
+infact076_safe,76,InfAct official test,/home/pi4/posture_candidate_v2/fresh_test3/raw/infact_076.mp4,a7d18b02d84f7d9520e1f521152c5ad32ca954908fa9ec0396e3b25795144e75,0,SUPINE,SAFE,92,201,25.0,15.0,18.68,23.04,4.359999999999999
+infact078_safe,78,InfAct official test,/home/pi4/posture_candidate_v2/fresh_test3/raw/infact_078.mp4,442f6a44f5df93f3c79362c169495a6357db885ec4f4b0e783d378ca0ea3fd0a,0,SUPINE,SAFE,0,123,25.0,10.0,10.0,14.92,4.92
+infact078_prone,78,InfAct official test,/home/pi4/posture_candidate_v2/fresh_test3/raw/infact_078.mp4,442f6a44f5df93f3c79362c169495a6357db885ec4f4b0e783d378ca0ea3fd0a,1,PRONE,PRONE,186,245,25.0,10.0,17.44,19.8,2.3599999999999994

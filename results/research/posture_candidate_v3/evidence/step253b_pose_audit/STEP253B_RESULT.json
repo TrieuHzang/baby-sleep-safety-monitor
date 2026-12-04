@@ -1,0 +1,314 @@
+{
+  "step": "STEP253B",
+  "status": "POSE_AUDIT_READY",
+  "candidate_mutated": false,
+  "classifier_threshold_changed": false,
+  "results": [
+    {
+      "label": "SAFE",
+      "image": "/home/pi4/posture_candidate_v3/evidence/step253a_controlled_camera/safe_trial/camera_frame_000.jpg",
+      "overlay": "/home/pi4/posture_candidate_v3/evidence/step253b_pose_audit/overlays/safe_camera_frame_000.jpg",
+      "baby_conf": 0.22366118431091309,
+      "core_min": 0.4440588653087616,
+      "pose_valid": true,
+      "reason": "VALID",
+      "keypoints_body8": {
+        "LS": {
+          "x": 557.5442504882812,
+          "y": 410.1354064941406,
+          "confidence": 0.5837488770484924
+        },
+        "RS": {
+          "x": 584.97265625,
+          "y": 225.6171875,
+          "confidence": 0.6358553171157837
+        },
+        "LH": {
+          "x": 305.7018127441406,
+          "y": 320.3697814941406,
+          "confidence": 0.44658422470092773
+        },
+        "RH": {
+          "x": 313.1822814941406,
+          "y": 218.13671875,
+          "confidence": 0.4440588653087616
+        },
+        "LK": {
+          "x": 128.6640625,
+          "y": 285.4609375,
+          "confidence": 0.5773828625679016
+        },
+        "RK": {
+          "x": 131.1575469970703,
+          "y": 220.6302032470703,
+          "confidence": 0.5937356948852539
+        },
+        "LA": {
+          "x": 1.49609375,
+          "y": 250.5520782470703,
+          "confidence": 0.6112970113754272
+        },
+        "RA": {
+          "x": 3.9895832538604736,
+          "y": 210.65625,
+          "confidence": 0.6040447950363159
+        }
+      }
+    },
+    {
+      "label": "SAFE",
+      "image": "/home/pi4/posture_candidate_v3/evidence/step253a_controlled_camera/safe_trial/camera_frame_012.jpg",
+      "overlay": "/home/pi4/posture_candidate_v3/evidence/step253b_pose_audit/overlays/safe_camera_frame_012.jpg",
+      "baby_conf": 0.4328840374946594,
+      "core_min": 0.3855612874031067,
+      "pose_valid": true,
+      "reason": "VALID",
+      "keypoints_body8": {
+        "LS": {
+          "x": 462.9732971191406,
+          "y": 418.5924377441406,
+          "confidence": 0.585523247718811
+        },
+        "RS": {
+          "x": 497.5924377441406,
+          "y": 222.4173126220703,
+          "confidence": 0.654629647731781
+        },
+        "LH": {
+          "x": 232.1790313720703,
+          "y": 330.890625,
+          "confidence": 0.3855612874031067
+        },
+        "RH": {
+          "x": 255.2584686279297,
+          "y": 217.8014373779297,
+          "confidence": 0.4015539884567261
+        },
+        "LK": {
+          "x": 77.546875,
+          "y": 303.1953125,
+          "confidence": 0.4544534385204315
+        },
+        "RK": {
+          "x": 75.23892974853516,
+          "y": 229.3411407470703,
+          "confidence": 0.4476933479309082
+        },
+        "LA": {
+          "x": 26.77213478088379,
+          "y": 287.0397033691406,
+          "confidence": 0.5725609660148621
+        },
+        "RA": {
+          "x": 31.38802146911621,
+          "y": 217.8014373779297,
+          "confidence": 0.5108397006988525
+        }
+      }
+    },
+    {
+      "label": "SAFE",
+      "image": "/home/pi4/posture_candidate_v3/evidence/step253a_controlled_camera/safe_trial/camera_frame_024.jpg",
+      "overlay": "/home/pi4/posture_candidate_v3/evidence/step253b_pose_audit/overlays/safe_camera_frame_024.jpg",
+      "baby_conf": 0.3631861209869385,
+      "core_min": 0.35531458258628845,
+      "pose_valid": true,
+      "reason": "VALID",
+      "keypoints_body8": {
+        "LS": {
+          "x": 483.0625,
+          "y": 416.0859375,
+          "confidence": 0.4926484525203705
+        },
+        "RS": {
+          "x": 499.1953125,
+          "y": 213.2734375,
+          "confidence": 0.5137606859207153
+        },
+        "LH": {
+          "x": 268.7265625,
+          "y": 321.59375,
+          "confidence": 0.35531458258628845
+        },
+        "RH": {
+          "x": 273.3359375,
+          "y": 210.96875,
+          "confidence": 0.371317595243454
+        },
+        "LK": {
+          "x": 93.5703125,
+          "y": 291.6328125,
+          "confidence": 0.40530577301979065
+        },
+        "RK": {
+          "x": 84.3515625,
+          "y": 245.5390625,
+          "confidence": 0.4028048515319824
+        },
+        "LA": {
+          "x": 26.734375,
+          "y": 277.8046875,
+          "confidence": 0.4731605648994446
+        },
+        "RA": {
+          "x": 29.0390625,
+          "y": 234.015625,
+          "confidence": 0.4819306433200836
+        }
+      }
+    },
+    {
+      "label": "PRONE",
+      "image": "/home/pi4/posture_candidate_v3/evidence/step253a_controlled_camera/prone_trial/camera_frame_000.jpg",
+      "overlay": "/home/pi4/posture_candidate_v3/evidence/step253b_pose_audit/overlays/prone_camera_frame_000.jpg",
+      "baby_conf": 0.16509824991226196,
+      "core_min": 0.4503714144229889,
+      "pose_valid": true,
+      "reason": "VALID",
+      "keypoints_body8": {
+        "LS": {
+          "x": 626.5794067382812,
+          "y": 325.9446716308594,
+          "confidence": 0.6521770358085632
+        },
+        "RS": {
+          "x": 634.5579223632812,
+          "y": 137.1197967529297,
+          "confidence": 0.6560961008071899
+        },
+        "LH": {
+          "x": 387.2239685058594,
+          "y": 280.7330627441406,
+          "confidence": 0.4503714144229889
+        },
+        "RH": {
+          "x": 395.2024841308594,
+          "y": 174.3528594970703,
+          "confidence": 0.5158580541610718
+        },
+        "LK": {
+          "x": 224.994140625,
+          "y": 246.1595001220703,
+          "confidence": 0.5436902046203613
+        },
+        "RK": {
+          "x": 224.994140625,
+          "y": 184.9908905029297,
+          "confidence": 0.5399088263511658
+        },
+        "LA": {
+          "x": 49.466796875,
+          "y": 224.8834686279297,
+          "confidence": 0.6170909404754639
+        },
+        "RA": {
+          "x": 52.12630081176758,
+          "y": 179.671875,
+          "confidence": 0.5693438053131104
+        }
+      }
+    },
+    {
+      "label": "PRONE",
+      "image": "/home/pi4/posture_candidate_v3/evidence/step253a_controlled_camera/prone_trial/camera_frame_012.jpg",
+      "overlay": "/home/pi4/posture_candidate_v3/evidence/step253b_pose_audit/overlays/prone_camera_frame_012.jpg",
+      "baby_conf": 0.2328343689441681,
+      "core_min": 0.49349501729011536,
+      "pose_valid": true,
+      "reason": "VALID",
+      "keypoints_body8": {
+        "LS": {
+          "x": 626.5794067382812,
+          "y": 325.78515625,
+          "confidence": 0.6996418833732605
+        },
+        "RS": {
+          "x": 637.2174682617188,
+          "y": 139.6197967529297,
+          "confidence": 0.7081338167190552
+        },
+        "LH": {
+          "x": 379.2454528808594,
+          "y": 277.9140625,
+          "confidence": 0.49349501729011536
+        },
+        "RH": {
+          "x": 389.8834533691406,
+          "y": 174.193359375,
+          "confidence": 0.5517579913139343
+        },
+        "LK": {
+          "x": 217.015625,
+          "y": 246.0,
+          "confidence": 0.5560266375541687
+        },
+        "RK": {
+          "x": 217.015625,
+          "y": 176.8528594970703,
+          "confidence": 0.5726558566093445
+        },
+        "LA": {
+          "x": 44.14778518676758,
+          "y": 222.064453125,
+          "confidence": 0.6823791265487671
+        },
+        "RA": {
+          "x": 49.466796875,
+          "y": 179.5123748779297,
+          "confidence": 0.5970574617385864
+        }
+      }
+    },
+    {
+      "label": "PRONE",
+      "image": "/home/pi4/posture_candidate_v3/evidence/step253a_controlled_camera/prone_trial/camera_frame_024.jpg",
+      "overlay": "/home/pi4/posture_candidate_v3/evidence/step253b_pose_audit/overlays/prone_camera_frame_024.jpg",
+      "baby_conf": 0.2163005769252777,
+      "core_min": 0.43117159605026245,
+      "pose_valid": true,
+      "reason": "VALID",
+      "keypoints_body8": {
+        "LS": {
+          "x": 622.78125,
+          "y": 326.646484375,
+          "confidence": 0.6541951894760132
+        },
+        "RS": {
+          "x": 633.4453125,
+          "y": 137.359375,
+          "confidence": 0.6756691932678223
+        },
+        "LH": {
+          "x": 377.5078125,
+          "y": 283.990234375,
+          "confidence": 0.43117159605026245
+        },
+        "RH": {
+          "x": 388.171875,
+          "y": 174.68359375,
+          "confidence": 0.48854777216911316
+        },
+        "LK": {
+          "x": 220.212890625,
+          "y": 246.666015625,
+          "confidence": 0.5101433396339417
+        },
+        "RK": {
+          "x": 217.546875,
+          "y": 188.013671875,
+          "confidence": 0.5042842626571655
+        },
+        "LA": {
+          "x": 44.255859375,
+          "y": 225.337890625,
+          "confidence": 0.6008700132369995
+        },
+        "RA": {
+          "x": 41.58984375,
+          "y": 177.349609375,
+          "confidence": 0.5448322892189026
+        }
+      }
+    }
+  ]
+}

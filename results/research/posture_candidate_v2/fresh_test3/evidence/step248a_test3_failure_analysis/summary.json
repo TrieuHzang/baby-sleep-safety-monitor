@@ -1,0 +1,93 @@
+{
+  "step": "STEP248A",
+  "purpose": "Post-mortem analysis of frozen STEP247 Fresh TEST3 artifacts only",
+  "new_inference_performed": false,
+  "fresh_test3_rerun": false,
+  "candidate_v2_modified": false,
+  "step247_decision": "REJECT",
+  "step247_metrics": {
+    "effective_balanced_accuracy": 0.5104166666666666,
+    "safe_effective_recall": 0.20833333333333334,
+    "prone_effective_recall": 0.8125,
+    "overall_sequence_coverage": 0.45,
+    "worst_segment": {
+      "segment_id": "infact076_safe",
+      "effective_accuracy": 0.0
+    },
+    "valid_only_confusion_matrix": [
+      [
+        10,
+        0
+      ],
+      [
+        0,
+        26
+      ]
+    ],
+    "unknown_safe_windows": 38,
+    "unknown_prone_windows": 6
+  },
+  "sample_level": {
+    "infact040_prone": {
+      "samples": 21,
+      "valid_samples": 21,
+      "invalid_samples": 0,
+      "valid_rate": 1.0,
+      "reason_counts": {
+        "VALID": 21
+      }
+    },
+    "infact040_safe": {
+      "samples": 22,
+      "valid_samples": 19,
+      "invalid_samples": 3,
+      "valid_rate": 0.8636363636363636,
+      "reason_counts": {
+        "VALID": 19,
+        "NO_BABY": 3
+      }
+    },
+    "infact076_prone": {
+      "samples": 13,
+      "valid_samples": 13,
+      "invalid_samples": 0,
+      "valid_rate": 1.0,
+      "reason_counts": {
+        "VALID": 13
+      }
+    },
+    "infact076_safe": {
+      "samples": 18,
+      "valid_samples": 1,
+      "invalid_samples": 17,
+      "valid_rate": 0.05555555555555555,
+      "reason_counts": {
+        "VALID": 1,
+        "NO_BABY": 15,
+        "LOW_CORE_CONFIDENCE": 2
+      }
+    },
+    "infact078_prone": {
+      "samples": 10,
+      "valid_samples": 0,
+      "invalid_samples": 10,
+      "valid_rate": 0.0,
+      "reason_counts": {
+        "NO_BABY": 10
+      }
+    },
+    "infact078_safe": {
+      "samples": 20,
+      "valid_samples": 0,
+      "invalid_samples": 20,
+      "valid_rate": 0.0,
+      "reason_counts": {
+        "NO_BABY": 20
+      }
+    }
+  },
+  "global_invalid_reasons": {
+    "NO_BABY": 48,
+    "LOW_CORE_CONFIDENCE": 2
+  }
+}

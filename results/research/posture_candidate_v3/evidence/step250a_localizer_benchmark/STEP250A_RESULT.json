@@ -1,0 +1,369 @@
+{
+  "step": "STEP250A",
+  "status": "DEVELOPMENT_LOCALIZER_BENCHMARK_COMPLETE",
+  "dataset": "DEVELOPMENT_V4_CURATED_V1",
+  "methods": {
+    "A": "Baby V4 >=0.020 + crop RTMPose",
+    "B": "Baby V4 >=0.001 + crop RTMPose + BODY8 quality gate",
+    "C": "Method B + full-frame RTMPose fallback when B fails"
+  },
+  "body8_core_threshold": 0.15,
+  "summary": {
+    "A": {
+      "valid_frames": 129,
+      "total_frames": 138,
+      "frame_coverage": 0.9347826086956522,
+      "valid_sequences": 72,
+      "total_sequences": 90,
+      "sequence_coverage": 0.8,
+      "safe_sequence_coverage": 0.7916666666666666,
+      "prone_sequence_coverage": 0.8095238095238095,
+      "worst_segment": {
+        "segment_id": "infact_train_075_safe",
+        "label": "SAFE",
+        "frames": 9,
+        "total_windows": 5,
+        "valid_windows": 1,
+        "sequence_coverage": 0.2
+      },
+      "segments": [
+        {
+          "segment_id": "infact_train_010_prone",
+          "label": "PRONE",
+          "frames": 13,
+          "total_windows": 9,
+          "valid_windows": 9,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_010_safe",
+          "label": "SAFE",
+          "frames": 18,
+          "total_windows": 14,
+          "valid_windows": 14,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_051_prone",
+          "label": "PRONE",
+          "frames": 6,
+          "total_windows": 2,
+          "valid_windows": 2,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_051_safe",
+          "label": "SAFE",
+          "frames": 10,
+          "total_windows": 6,
+          "valid_windows": 5,
+          "sequence_coverage": 0.8333333333333334
+        },
+        {
+          "segment_id": "infact_train_075_prone",
+          "label": "PRONE",
+          "frames": 16,
+          "total_windows": 12,
+          "valid_windows": 7,
+          "sequence_coverage": 0.5833333333333334
+        },
+        {
+          "segment_id": "infact_train_075_safe",
+          "label": "SAFE",
+          "frames": 9,
+          "total_windows": 5,
+          "valid_windows": 1,
+          "sequence_coverage": 0.2
+        },
+        {
+          "segment_id": "infact_train_089_prone",
+          "label": "PRONE",
+          "frames": 12,
+          "total_windows": 8,
+          "valid_windows": 8,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_089_safe",
+          "label": "SAFE",
+          "frames": 10,
+          "total_windows": 6,
+          "valid_windows": 6,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_113_prone",
+          "label": "PRONE",
+          "frames": 10,
+          "total_windows": 6,
+          "valid_windows": 3,
+          "sequence_coverage": 0.5
+        },
+        {
+          "segment_id": "infact_train_113_safe",
+          "label": "SAFE",
+          "frames": 12,
+          "total_windows": 8,
+          "valid_windows": 8,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_116_prone",
+          "label": "PRONE",
+          "frames": 9,
+          "total_windows": 5,
+          "valid_windows": 5,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_116_safe",
+          "label": "SAFE",
+          "frames": 13,
+          "total_windows": 9,
+          "valid_windows": 4,
+          "sequence_coverage": 0.4444444444444444
+        }
+      ]
+    },
+    "B": {
+      "valid_frames": 133,
+      "total_frames": 138,
+      "frame_coverage": 0.9637681159420289,
+      "valid_sequences": 80,
+      "total_sequences": 90,
+      "sequence_coverage": 0.8888888888888888,
+      "safe_sequence_coverage": 0.8541666666666666,
+      "prone_sequence_coverage": 0.9285714285714286,
+      "worst_segment": {
+        "segment_id": "infact_train_116_safe",
+        "label": "SAFE",
+        "frames": 13,
+        "total_windows": 9,
+        "valid_windows": 4,
+        "sequence_coverage": 0.4444444444444444
+      },
+      "segments": [
+        {
+          "segment_id": "infact_train_010_prone",
+          "label": "PRONE",
+          "frames": 13,
+          "total_windows": 9,
+          "valid_windows": 9,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_010_safe",
+          "label": "SAFE",
+          "frames": 18,
+          "total_windows": 14,
+          "valid_windows": 14,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_051_prone",
+          "label": "PRONE",
+          "frames": 6,
+          "total_windows": 2,
+          "valid_windows": 2,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_051_safe",
+          "label": "SAFE",
+          "frames": 10,
+          "total_windows": 6,
+          "valid_windows": 6,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_075_prone",
+          "label": "PRONE",
+          "frames": 16,
+          "total_windows": 12,
+          "valid_windows": 12,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_075_safe",
+          "label": "SAFE",
+          "frames": 9,
+          "total_windows": 5,
+          "valid_windows": 3,
+          "sequence_coverage": 0.6
+        },
+        {
+          "segment_id": "infact_train_089_prone",
+          "label": "PRONE",
+          "frames": 12,
+          "total_windows": 8,
+          "valid_windows": 8,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_089_safe",
+          "label": "SAFE",
+          "frames": 10,
+          "total_windows": 6,
+          "valid_windows": 6,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_113_prone",
+          "label": "PRONE",
+          "frames": 10,
+          "total_windows": 6,
+          "valid_windows": 3,
+          "sequence_coverage": 0.5
+        },
+        {
+          "segment_id": "infact_train_113_safe",
+          "label": "SAFE",
+          "frames": 12,
+          "total_windows": 8,
+          "valid_windows": 8,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_116_prone",
+          "label": "PRONE",
+          "frames": 9,
+          "total_windows": 5,
+          "valid_windows": 5,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_116_safe",
+          "label": "SAFE",
+          "frames": 13,
+          "total_windows": 9,
+          "valid_windows": 4,
+          "sequence_coverage": 0.4444444444444444
+        }
+      ]
+    },
+    "C": {
+      "valid_frames": 138,
+      "total_frames": 138,
+      "frame_coverage": 1.0,
+      "valid_sequences": 90,
+      "total_sequences": 90,
+      "sequence_coverage": 1.0,
+      "safe_sequence_coverage": 1.0,
+      "prone_sequence_coverage": 1.0,
+      "worst_segment": {
+        "segment_id": "infact_train_010_prone",
+        "label": "PRONE",
+        "frames": 13,
+        "total_windows": 9,
+        "valid_windows": 9,
+        "sequence_coverage": 1.0
+      },
+      "segments": [
+        {
+          "segment_id": "infact_train_010_prone",
+          "label": "PRONE",
+          "frames": 13,
+          "total_windows": 9,
+          "valid_windows": 9,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_010_safe",
+          "label": "SAFE",
+          "frames": 18,
+          "total_windows": 14,
+          "valid_windows": 14,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_051_prone",
+          "label": "PRONE",
+          "frames": 6,
+          "total_windows": 2,
+          "valid_windows": 2,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_051_safe",
+          "label": "SAFE",
+          "frames": 10,
+          "total_windows": 6,
+          "valid_windows": 6,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_075_prone",
+          "label": "PRONE",
+          "frames": 16,
+          "total_windows": 12,
+          "valid_windows": 12,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_075_safe",
+          "label": "SAFE",
+          "frames": 9,
+          "total_windows": 5,
+          "valid_windows": 5,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_089_prone",
+          "label": "PRONE",
+          "frames": 12,
+          "total_windows": 8,
+          "valid_windows": 8,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_089_safe",
+          "label": "SAFE",
+          "frames": 10,
+          "total_windows": 6,
+          "valid_windows": 6,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_113_prone",
+          "label": "PRONE",
+          "frames": 10,
+          "total_windows": 6,
+          "valid_windows": 6,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_113_safe",
+          "label": "SAFE",
+          "frames": 12,
+          "total_windows": 8,
+          "valid_windows": 8,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_116_prone",
+          "label": "PRONE",
+          "frames": 9,
+          "total_windows": 5,
+          "valid_windows": 5,
+          "sequence_coverage": 1.0
+        },
+        {
+          "segment_id": "infact_train_116_safe",
+          "label": "SAFE",
+          "frames": 13,
+          "total_windows": 9,
+          "valid_windows": 9,
+          "sequence_coverage": 1.0
+        }
+      ]
+    }
+  },
+  "lowbox_rescued_frames": 4,
+  "fullframe_rescued_frames": 5,
+  "highest_sequence_coverage_method": "C",
+  "posture_classifier_used": false,
+  "fresh_test3_rerun": false,
+  "infact_test_used": false,
+  "infact_rest_used": false,
+  "note": "Highest coverage alone does not freeze the final localizer. Rescue overlays must be visually checked before Candidate V3 architecture is locked."
+}

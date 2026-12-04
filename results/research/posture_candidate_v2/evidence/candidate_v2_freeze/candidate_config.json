@@ -1,0 +1,142 @@
+{
+  "candidate": "POSTURE_DIRECT_TEMPORAL_BODY8_V2",
+  "status": "FROZEN_FOR_FRESH_TEST3",
+  "task": {
+    "labels": [
+      "SAFE",
+      "PRONE"
+    ],
+    "final_taxonomy": "BINARY_ONLY"
+  },
+  "pipeline": [
+    "Baby Detector V4",
+    "exact baby ROI",
+    "RTMPose-M body17 256x192",
+    "BODY8 keypoint selection",
+    "trunk center normalization",
+    "torso scale normalization",
+    "body-axis canonical rotation",
+    "5-frame temporal concatenation",
+    "StandardScaler",
+    "LogisticRegression",
+    "threshold 0.5"
+  ],
+  "representation": {
+    "joint_ids": [
+      5,
+      6,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "joint_names": [
+      "left_shoulder",
+      "right_shoulder",
+      "left_hip",
+      "right_hip",
+      "left_knee",
+      "right_knee",
+      "left_ankle",
+      "right_ankle"
+    ],
+    "values_per_joint": [
+      "x_normalized",
+      "y_normalized",
+      "confidence"
+    ],
+    "per_frame_dimension": 24,
+    "sequence_length": 5,
+    "sample_hz": 4.0,
+    "sequence_dimension": 120,
+    "sequence_span_seconds": 1.0
+  },
+  "quality_gate": {
+    "baby_confidence_min": 0.02,
+    "pose_core_joint_ids": [
+      5,
+      6,
+      11,
+      12
+    ],
+    "pose_core_min_score": 0.15
+  },
+  "classifier": {
+    "type": "LogisticRegression",
+    "C": 1.0,
+    "solver": "liblinear",
+    "class_weight": "balanced",
+    "threshold": 0.5,
+    "random_state": 20261004
+  },
+  "development": {
+    "validation": "Leave-One-Session-Out",
+    "sequences": 824,
+    "safe_sequences": 429,
+    "prone_sequences": 395,
+    "sessions": 11,
+    "balanced_accuracy": 0.9776548346168599,
+    "safe_recall": 0.9603729603729604,
+    "prone_recall": 0.9949367088607595,
+    "confusion_matrix": [
+      [
+        412,
+        17
+      ],
+      [
+        2,
+        393
+      ]
+    ],
+    "worst_session": {
+      "name": "plus_safe_02",
+      "accuracy": 0.8411214953271028
+    },
+    "gate": "PASS"
+  },
+  "representation_comparison": {
+    "BODY8": {
+      "balanced_accuracy": 0.979009116582324,
+      "safe_recall": 0.9657701711491442,
+      "prone_recall": 0.9922480620155039,
+      "worst_session": {
+        "session": "plus_safe_02",
+        "n": 90,
+        "true_label": "SAFE",
+        "accuracy": 0.8444444444444444,
+        "mean_p_prone": 0.158162046322878
+      }
+    },
+    "ALL17": {
+      "decision": "REJECT",
+      "balanced_accuracy": 0.9694376528117359,
+      "safe_recall": 0.9388753056234719,
+      "prone_recall": 1.0,
+      "worst_session": {
+        "session": "plus_safe_02",
+        "n": 90,
+        "true_label": "SAFE",
+        "accuracy": 0.7222222222222222,
+        "mean_p_prone": 0.28330358647048737
+      }
+    },
+    "decision": "BODY8_SELECTED"
+  },
+  "official_4class_classifier": {
+    "used_in_final_candidate": false,
+    "reason": "Removed semantic bottleneck from final SAFE/PRONE decision path."
+  },
+  "fresh_test2": {
+    "status": "CONSUMED_REJECT_NO_RERUN",
+    "used_for_candidate_v2_training": false,
+    "used_for_candidate_v2_validation": false,
+    "used_for_threshold_selection": false,
+    "rerun_allowed": false
+  },
+  "independent_validation": {
+    "status": "NOT_YET_TESTED",
+    "required_next": "FRESH_TEST3"
+  }
+}

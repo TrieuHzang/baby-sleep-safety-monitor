@@ -1,0 +1,51 @@
+{
+  "scope": "CONTROLLED_DOLL_RUNTIME_SMOKE",
+  "source": "C:\\Users\\Giang\\Downloads\\DATN_PI_SNAPSHOT_20261004\\extracted\\camera_final_live\\face_v2_capture\\final\\clear\\final_safe01\\raw\\0001.jpg",
+  "result": {
+    "baby_present": true,
+    "baby_confidence": 0.892639696598053,
+    "baby_box": [
+      47,
+      333,
+      945,
+      800
+    ],
+    "posture": {
+      "raw_label": "SAFE",
+      "p_prone": 0.006662106024233467,
+      "confirmed_label": "SAFE",
+      "temporal_confirmed": false,
+      "quality_valid": true,
+      "core_min_score": 0.5420414805412292,
+      "official_probabilities": [
+        0.9882133603096008,
+        0.0013559183571487665,
+        0.007486738730221987,
+        0.0029439935460686684
+      ]
+    },
+    "face": {
+      "raw_label": "CLEAR",
+      "p_covered": 4.6444807821899303e-07,
+      "confirmed": false,
+      "head_roi": {
+        "box": [
+          527,
+          63,
+          960,
+          496
+        ],
+        "method": "FACE_LANDMARKS",
+        "localization_score": 0.7470495700836182
+      },
+      "expanded_baby_box": [
+        0,
+        287,
+        960,
+        846
+      ]
+    }
+  },
+  "pass": true,
+  "claim_limit": "Load/interface smoke test only; not an accuracy evaluation."
+}

@@ -1,0 +1,74 @@
+{
+  "step": "STEP257B",
+  "status": "STEP257B_UNIFIED_RUNTIME_SMOKE_REVIEW",
+  "purpose": "Functional integration smoke only. No accuracy/generalization claim.",
+  "source": {
+    "path": "/home/pi4/posture_candidate_v3/raw/infact_train_010.mp4",
+    "sha256": "e69a2b3d9ba20551a866b24d410a7a5f729cc7aa667c4b55a60216126771027d",
+    "role": "DEVELOPMENT_ONLY",
+    "fresh": false,
+    "fps": 29.97002997002997,
+    "sample_hz": 4.0,
+    "max_seconds": 15.0
+  },
+  "runtime": {
+    "path": "/home/pi4/real_baby_unified_v31/runtime/vision_engine_v31_face_v2.py",
+    "sha256": "00a128ff4793fbd7c27cbc6b34d5ff3d8fbe410cefe1d4d8604ab55f5e504fda",
+    "step257a2_lock_sha256": "9294337f7e2213938996fbdf94257bab5efc4c316decdce9c4b59ce9a137162f"
+  },
+  "summary": {
+    "sampled_frames": 65,
+    "posture_decision_frames": 61,
+    "face_evaluated_frames": 64,
+    "dynamic_head_roi_frames": 64,
+    "posture_counts": {
+      "WARMUP": 4,
+      "SAFE": 34,
+      "PRONE": 27
+    },
+    "face_counts": {
+      "CLEAR": 40,
+      "COVERED": 24,
+      "UNKNOWN": 1
+    },
+    "unified_counts": {
+      "WARMUP": 4,
+      "NORMAL": 29,
+      "FACE_COVERED": 5,
+      "MULTI_RISK": 20,
+      "PRONE": 7
+    },
+    "alert_leaks": 0,
+    "telegram_leaks": 0,
+    "mean_processing_ms": 915.5824883692101,
+    "wall_seconds": 66.41899465000006
+  },
+  "runtime_errors": [],
+  "checks": {
+    "minimum_sampled_frames": true,
+    "runtime_no_exception": true,
+    "posture_branch_produced_decision": true,
+    "face_branch_evaluated": true,
+    "dynamic_head_roi_observed": true,
+    "no_alert_leak": true,
+    "telegram_hard_off": true,
+    "source_is_development": true,
+    "fresh_test_used": false,
+    "accuracy_gate_used": false
+  },
+  "alert_policy": {
+    "PRONE": false,
+    "FACE_COVERED": false,
+    "MULTI_RISK": false,
+    "telegram_allowed": false
+  },
+  "methodology": {
+    "training_performed": false,
+    "model_mutated": false,
+    "threshold_tuned": false,
+    "fresh_test_used": false,
+    "accuracy_measured": false,
+    "real_infant_generalization_claim": false
+  },
+  "next_action": "REVIEW_STEP257B_FUNCTIONAL_BLOCKER"
+}

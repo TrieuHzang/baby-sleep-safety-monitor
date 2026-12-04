@@ -1,0 +1,209 @@
+{
+  "official": {
+    "ba": 0.8931572629051621,
+    "safe_recall": 0.8843537414965986,
+    "prone_recall": 0.9019607843137255,
+    "cm": [
+      [
+        130,
+        17
+      ],
+      [
+        20,
+        184
+      ]
+    ],
+    "per_session": {
+      "old_prone_01": 1.0,
+      "old_prone_02": 1.0,
+      "old_prone_tummy": 0.4,
+      "old_safe_01": 0.6,
+      "old_safe_02": 1.0,
+      "plus_prone_02": 0.9666666666666667,
+      "plus_prone_03": 1.0,
+      "plus_prone_05": 1.0,
+      "plus_prone_06": 0.9666666666666667,
+      "plus_safe_01": 0.9333333333333333,
+      "plus_safe_02": 0.8888888888888888,
+      "plus_safe_03": 1.0
+    },
+    "worst_session": {
+      "name": "old_prone_tummy",
+      "accuracy": 0.4
+    },
+    "gate": "REJECT"
+  },
+  "fixed_average": {
+    "ba": 0.7642557022809123,
+    "safe_recall": 0.7687074829931972,
+    "prone_recall": 0.7598039215686274,
+    "cm": [
+      [
+        113,
+        34
+      ],
+      [
+        49,
+        155
+      ]
+    ],
+    "per_session": {
+      "old_prone_01": 1.0,
+      "old_prone_02": 0.0,
+      "old_prone_tummy": 0.5,
+      "old_safe_01": 0.7,
+      "old_safe_02": 1.0,
+      "plus_prone_02": 0.9666666666666667,
+      "plus_prone_03": 1.0,
+      "plus_prone_05": 0.8666666666666667,
+      "plus_prone_06": 0.8333333333333334,
+      "plus_safe_01": 0.2,
+      "plus_safe_02": 0.9629629629629629,
+      "plus_safe_03": 1.0
+    },
+    "worst_session": {
+      "name": "old_prone_02",
+      "accuracy": 0.0
+    },
+    "gate": "REJECT"
+  },
+  "logistic_fusion": {
+    "ba": 0.7979191676670668,
+    "safe_recall": 0.6938775510204082,
+    "prone_recall": 0.9019607843137255,
+    "cm": [
+      [
+        102,
+        45
+      ],
+      [
+        20,
+        184
+      ]
+    ],
+    "per_session": {
+      "old_prone_01": 1.0,
+      "old_prone_02": 1.0,
+      "old_prone_tummy": 0.4,
+      "old_safe_01": 0.6,
+      "old_safe_02": 1.0,
+      "plus_prone_02": 0.9666666666666667,
+      "plus_prone_03": 1.0,
+      "plus_prone_05": 1.0,
+      "plus_prone_06": 0.9666666666666667,
+      "plus_safe_01": 0.0,
+      "plus_safe_02": 0.8888888888888888,
+      "plus_safe_03": 1.0
+    },
+    "worst_session": {
+      "name": "plus_safe_01",
+      "accuracy": 0.0
+    },
+    "gate": "REJECT"
+  },
+  "folds": [
+    {
+      "ba": 0.9833333333333334,
+      "safe_recall": 1.0,
+      "prone_recall": 0.9666666666666667,
+      "cm": [
+        [
+          30,
+          0
+        ],
+        [
+          2,
+          58
+        ]
+      ],
+      "per_session": {
+        "plus_prone_02": 0.9666666666666667,
+        "plus_prone_06": 0.9666666666666667,
+        "plus_safe_03": 1.0
+      },
+      "worst_session": {
+        "name": "plus_prone_02",
+        "accuracy": 0.9666666666666667
+      },
+      "gate": "PASS"
+    },
+    {
+      "ba": 0.5,
+      "safe_recall": 0.0,
+      "prone_recall": 1.0,
+      "cm": [
+        [
+          0,
+          30
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "per_session": {
+        "old_prone_01": 1.0,
+        "plus_prone_03": 1.0,
+        "plus_safe_01": 0.0
+      },
+      "worst_session": {
+        "name": "plus_safe_01",
+        "accuracy": 0.0
+      },
+      "gate": "REJECT"
+    },
+    {
+      "ba": 0.868421052631579,
+      "safe_recall": 0.7368421052631579,
+      "prone_recall": 1.0,
+      "cm": [
+        [
+          42,
+          15
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "per_session": {
+        "old_safe_01": 0.6,
+        "plus_prone_05": 1.0,
+        "plus_safe_02": 0.8888888888888888
+      },
+      "worst_session": {
+        "name": "old_safe_01",
+        "accuracy": 0.6
+      },
+      "gate": "REJECT"
+    },
+    {
+      "ba": 0.8333333333333333,
+      "safe_recall": 1.0,
+      "prone_recall": 0.6666666666666666,
+      "cm": [
+        [
+          30,
+          0
+        ],
+        [
+          18,
+          36
+        ]
+      ],
+      "per_session": {
+        "old_prone_02": 1.0,
+        "old_prone_tummy": 0.4,
+        "old_safe_02": 1.0
+      },
+      "worst_session": {
+        "name": "old_prone_tummy",
+        "accuracy": 0.4
+      },
+      "gate": "REJECT"
+    }
+  ],
+  "matched_local": 327,
+  "fallback_official": 24,
+  "final_model": null
+}
