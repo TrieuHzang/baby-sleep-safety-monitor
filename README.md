@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img src="https://visitor-badge.laobi.icu/badge?page_id=TrieuHzang.baby-sleep-safety-monitor&left_text=Luot%20truy%20cap" alt="Repo Traffic">
+  <img src="https://visitor-badge.laobi.icu/badge?page_id=TrieuHzang.baby-sleep-safety-monitor&left_text=Repo%20Traffic" alt="Repo Traffic">
 </p>
 
 <h1 align="center">Hệ thống giám sát an toàn giấc ngủ và cảnh báo cho trẻ sơ sinh</h1>
