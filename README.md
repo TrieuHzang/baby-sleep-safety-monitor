@@ -1,6 +1,6 @@
 ![Repo Traffic](https://visitor-badge.laobi.icu/badge?page_id=TrieuHzang.baby-sleep-safety-monitor)
 
-# Baby Sleep Safety Monitor - Edge AI on Raspberry Pi 4
+<h1 align="center">Baby Sleep Safety Monitor - Edge AI on Raspberry Pi 4</h1>
 
 ![Platform](https://img.shields.io/badge/Platform-Raspberry%20Pi%204-C51A4A?logo=raspberrypi&logoColor=white)
 ![Language](https://img.shields.io/badge/Language-Python-3776AB?logo=python&logoColor=white)
@@ -193,7 +193,7 @@ Mô hình YOLO được sử dụng để phát hiện đối tượng trẻ tro
 Kết quả phát hiện bao gồm tọa độ Bounding Box, độ tin cậy và thông tin lớp đối tượng.
 
 <p align="center">
-  <img src="./docs/images/baby_detect.jpg" width="650" alt="YOLO Baby Detection">
+  <img src="./docs/images/baby_detect.jpg" width="500" alt="YOLO Baby Detection">
 </p>
 <p align="center">
   <i>Hình 2. Kết quả phát hiện đối tượng trẻ bằng mô hình YOLO</i>
@@ -247,7 +247,7 @@ Việc sử dụng chuỗi khung hình hướng đến sự cân bằng giữa �
 Sau khi xác định được đối tượng cần giám sát, hệ thống tiếp tục xác định vùng ảnh chứa đầu của trẻ.
 
 <p align="center">
-  <img src="./docs/images/roi_head.jpg" width="850" alt="Head ROI Extraction">
+  <img src="./docs/images/roi_head.jpg" width="600" alt="Head ROI Extraction">
 </p>
 <p align="center">
   <i>Hình 4. Kết quả xác định và trích xuất vùng Head ROI</i>
@@ -262,7 +262,7 @@ Việc giới hạn vùng xử lý giúp mô hình tập trung vào khu vực c�
 Chức năng Face Coverage Detection được xây dựng nhằm nhận diện tình trạng vùng mặt của trẻ có khả năng bị che phủ bởi chăn, gối hoặc các vật thể khác.
 
 <p align="center">
-  <img src="./docs/images/face_covered.jpg" width="850" alt="Face Coverage Detection">
+  <img src="./docs/images/face_covered.jpg" width="600" alt="Face Coverage Detection">
 </p>
 <p align="center">
   <i>Hình 5. Kết quả nhận diện tình trạng che phủ vùng mặt</i>
@@ -398,7 +398,7 @@ Sau khi hoàn tất quá trình khởi tạo, hệ thống chuyển sang trạng
 Kết quả nhận diện từ các mô hình AI được tổng hợp để xác định trạng thái giám sát và điều phối các chức năng tương ứng.
 
 <p align="center">
-  <img src="./docs/images/luudo_tongquat.jpg" width="650" alt="Overall System Flowchart">
+  <img src="./docs/images/luudo_tongquat.jpg" width="400" alt="Overall System Flowchart">
 </p>
 <p align="center">
   <i>Hình 8. Lưu đồ thuật toán tổng quát của hệ thống</i>
@@ -424,7 +424,7 @@ Nhánh xử lý âm thanh thực hiện thu nhận tín hiệu từ microphone, 
 Kết quả nhận diện được chuyển đến thành phần điều phối hệ thống để thực hiện các hành động phù hợp.
 
 <p align="center">
-  <img src="./docs/images/luudo_tiengkhoc.jpg" width="650" alt="Cry Detection Flowchart">
+  <img src="./docs/images/luudo_tiengkhoc.jpg" width="400" alt="Cry Detection Flowchart">
 </p>
 <p align="center">
   <i>Hình 10. Lưu đồ thuật toán nhận diện tiếng khóc</i>
