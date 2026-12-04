@@ -27,12 +27,14 @@ parser.add_argument('--seconds', type=int, default=120)
 parser.add_argument('--max-events', type=int, default=3)
 parser.add_argument('--alsa-device', default='plughw:3,0')
 args = parser.parse_args()
+if args.real and args.max_events == 0:
+    CANDIDATE = ROOT / 'r46i_unlimited_boot.py'
 
 if not CANDIDATE.is_file() or not VENV_PY.is_file():
     raise SystemExit('ERROR: Candidate/venv missing; run setup_candidate.py first')
 if args.speaker_real and (not args.real or not args.volume_checked):
     raise SystemExit('ERROR: --speaker-real requires --real --volume-checked')
-if args.max_events < 1 or args.max_events > 10 or args.seconds < 0:
+if (args.seconds < 0 or args.max_events < 0 or args.max_events > 10 or (args.max_events == 0 and not args.real)):
     raise SystemExit('ERROR: invalid duration/event limit')
 
 LOG_DIR.mkdir(parents=True, exist_ok=True)
@@ -41,7 +43,7 @@ LOG = LOG_DIR / f"r46l_{datetime.now().strftime('%Y%m%d_%H%M%S')}.log"
 cmd = [str(VENV_PY), '-u', str(CANDIDATE), 'live',
        '--seconds', str(args.seconds), '--grace-seconds', '55',
        '--alsa-device', args.alsa_device,
-       '--max-events', str(args.max_events)]
+       '--max-events', str(10 if args.max_events == 0 else args.max_events)]
 if args.real:
     cmd += ['--alerts', 'real', '--confirm-real-messages',
             '--acknowledge-sim7600-uncertain']
@@ -156,3 +158,6 @@ finally:
             pass
     rc = child.wait()
     print(f'CONTROL | CHILD_EXIT={rc} | RAW_LOG={LOG}', flush=True)
+
+if rc != 0:
+    sys.exit(rc if rc > 0 else 128 - rc)

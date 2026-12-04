@@ -8,7 +8,7 @@ Type=simple
 User=pi4
 WorkingDirectory=/home/pi4/step260r46i_candidate
 
-ExecStart=/usr/bin/python3 -u /home/pi4/step260r46i_candidate/run_live.py --real --speaker-real --volume-checked --seconds 0 --max-events 3
+ExecStart=/usr/bin/python3 -u /home/pi4/step260r46i_candidate/run_live.py --real --speaker-real --volume-checked --seconds 0 --max-events 0
 
 Environment=PYTHONUNBUFFERED=1
 
