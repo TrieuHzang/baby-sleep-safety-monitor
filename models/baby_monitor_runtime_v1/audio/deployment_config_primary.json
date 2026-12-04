@@ -1,0 +1,47 @@
+{
+  "deployment_profile": "balanced_primary",
+  "reason": "Balanced V2 is the default prototype rule because the safety-first rule increased development false positives.",
+  "yamnet_frontend": {
+    "file": "yamnet_embedding_frontend_float32.tflite",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        "audio_samples"
+      ],
+      "sample_rate": 16000,
+      "channels": 1,
+      "range": [
+        -1.0,
+        1.0
+      ]
+    },
+    "output": {
+      "name": "embeddings",
+      "shape": [
+        "yamnet_frames",
+        1024
+      ],
+      "dtype": "float32"
+    }
+  },
+  "classifier": {
+    "file": "classifier_v2_dynamic.tflite",
+    "input_shape": [
+      1024
+    ],
+    "output": "P(cry)"
+  },
+  "clip_decision": {
+    "aggregation": "mean",
+    "threshold": 0.53,
+    "selected_from": "reviewed_validation_v2_only",
+    "selection_mode": "constraints_met_best_macro_domain_f1",
+    "minimum_recall_per_domain": 0.9,
+    "minimum_specificity_per_domain": 0.8
+  },
+  "alternate_profile": {
+    "name": "safety_first_experimental",
+    "config_file": "decision_config_v2_safety_first.json",
+    "warning": "Do not use as primary alert rule without new live sequence validation because false positives increased."
+  }
+}

@@ -1,0 +1,4 @@
+# The project intentionally uses two virtual environments. Install the
+# corresponding files below; do not merge them because their NumPy pins differ.
+# vision: requirements-vision.txt
+# audio:  requirements-audio.txt

@@ -1,0 +1,111 @@
+def extract_feature_c(
+    detector,
+    pose_module,
+    pose_session,
+    frame
+):
+
+    bbox, baby_conf = (
+        detect_baby(
+            detector,
+            frame
+        )
+    )
+
+    # -----------------------------------------------------------------
+    # First: low-threshold Baby V4 crop
+    # -----------------------------------------------------------------
+
+    if bbox is not None:
+
+        crop = crop_bbox(
+            frame,
+            bbox
+        )
+
+        if crop.size:
+
+            kp, sc = infer_pose(
+                pose_module,
+                pose_session,
+                crop
+            )
+
+            feature, core, reason = (
+                body8_feature(
+                    kp,
+                    sc
+                )
+            )
+
+            if feature is not None:
+
+                return {
+                    "feature":
+                        feature,
+
+                    "source":
+                        "LOWBOX",
+
+                    "baby_conf":
+                        baby_conf,
+
+                    "core_min":
+                        core,
+
+                    "reason":
+                        "VALID_LOWBOX",
+                }
+
+    # -----------------------------------------------------------------
+    # Fallback: full frame
+    # -----------------------------------------------------------------
+
+    kp, sc = infer_pose(
+        pose_module,
+        pose_session,
+        frame
+    )
+
+    feature, core, reason = (
+        body8_feature(
+            kp,
+            sc
+        )
+    )
+
+    if feature is not None:
+
+        return {
+            "feature":
+                feature,
+
+            "source":
+                "FULLFRAME",
+
+            "baby_conf":
+                baby_conf,
+
+            "core_min":
+                core,
+
+            "reason":
+                "VALID_FULLFRAME",
+        }
+
+    return {
+        "feature":
+            None,
+
+        "source":
+            "NONE",
+
+        "baby_conf":
+            baby_conf,
+
+        "core_min":
+            core,
+
+        "reason":
+            reason,
+    }

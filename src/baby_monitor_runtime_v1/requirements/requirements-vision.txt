@@ -1,0 +1,12 @@
+joblib==1.5.3
+loguru==0.7.3
+numpy==2.5.2
+onnx==1.22.0
+onnxruntime==1.28.0
+opencv-python==5.0.0.93
+pillow==12.3.0
+scikit-learn==1.9.0
+scipy==1.18.0
+torch==2.13.0+cpu
+torchvision==0.28.0+cpu
+ultralytics==8.4.120
