@@ -13,7 +13,7 @@
 
 **Đề tài: Thiết kế hệ thống giám sát an toàn giấc ngủ và cảnh báo cho trẻ sơ sinh**
 
-Đồ án tốt nghiệp chuyên ngành Phát triển hệ thống nhúng — Học viện Kỹ thuật Mật mã.
+Đồ án tốt nghiệp chuyên ngành Phát triển hệ thống nhúng - Học viện Kỹ thuật Mật mã.
 
 <p align="center">
   <img src="./docs/images/san_pham.jpg" width="850" alt="Baby Sleep Safety Monitor">
