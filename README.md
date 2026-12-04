@@ -1,149 +1,97 @@
+![Repo Traffic](https://visitor-badge.laobi.icu/badge?page_id=TrieuHzang.baby-sleep-safety-monitor)
 
-# BABY SLEEP SAFETY MONITOR
+# Baby Sleep Safety Monitor - Edge AI on Raspberry Pi 4
 
 ![Platform](https://img.shields.io/badge/Platform-Raspberry%20Pi%204-C51A4A?logo=raspberrypi&logoColor=white)
 ![Language](https://img.shields.io/badge/Language-Python-3776AB?logo=python&logoColor=white)
-![OS](https://img.shields.io/badge/OS-Linux-FCC624?logo=linux&logoColor=black)
+![OS](https://img.shields.io/badge/OS-Embedded%20Linux-FCC624?logo=linux&logoColor=black)
 ![AI](https://img.shields.io/badge/AI-Edge%20AI-007ACC)
-![YOLO](https://img.shields.io/badge/Vision-YOLO-00BFFF)
-![RTMPose](https://img.shields.io/badge/Pose-RTMPose--m-8A2BE2)
-![ONNX](https://img.shields.io/badge/Inference-ONNX-005CED)
-![TFLite](https://img.shields.io/badge/Audio-TensorFlow%20Lite-FF6F00)
-![Database](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)
-![Telegram](https://img.shields.io/badge/Alert-Telegram-26A5E4?logo=telegram&logoColor=white)
-![SIM7600](https://img.shields.io/badge/Communication-SIM7600CE-008000)
 
-## THIẾT KẾ HỆ THỐNG GIÁM SÁT AN TOÀN GIẤC NGỦ VÀ CẢNH BÁO CHO TRẺ SƠ SINH
+**Đề tài: Thiết kế hệ thống giám sát an toàn giấc ngủ và cảnh báo cho trẻ sơ sinh**
 
-> Đồ án tốt nghiệp — Chuyên ngành Phát triển hệ thống nhúng — Học viện Kỹ thuật Mật mã.
-
-Hệ thống giám sát an toàn giấc ngủ cho trẻ sơ sinh ứng dụng công nghệ **Edge AI trên nền tảng Raspberry Pi 4**, kết hợp xử lý hình ảnh, xử lý âm thanh và truyền thông IoT nhằm phát hiện các tình huống tiềm ẩn nguy cơ trong quá trình trẻ ngủ, đồng thời gửi cảnh báo đến người chăm sóc.
-
-Toàn bộ quá trình suy luận AI được thực hiện trực tiếp trên thiết bị nhúng, không phụ thuộc vào máy chủ xử lý AI từ xa.
+Đồ án tốt nghiệp chuyên ngành Phát triển hệ thống nhúng — Học viện Kỹ thuật Mật mã.
 
 <p align="center">
-    <img src="docs/images/san_pham.png" width="850">
+  <img src="./docs/images/san_pham.jpg" width="850" alt="Baby Sleep Safety Monitor">
 </p>
-
 <p align="center">
-    <i>Nguyên mẫu hệ thống giám sát an toàn giấc ngủ cho trẻ sơ sinh</i>
+  <i>Hình 1. Nguyên mẫu hệ thống giám sát an toàn giấc ngủ cho trẻ sơ sinh</i>
 </p>
 
-## VIDEO DEMO
+## Documentation
 
-Video trình diễn quá trình lắp đặt, khởi động, vận hành, nhận diện các trạng thái giám sát và gửi cảnh báo của hệ thống.
-
-<!-- Bổ sung đường dẫn video demo tại đây -->
-
-## MỤC LỤC
-
-- [I. Giới thiệu](#i-giới-thiệu)
-- [II. Thiết kế phần cứng](#ii-thiết-kế-phần-cứng)
-- [III. Thiết kế phần mềm](#iii-thiết-kế-phần-mềm)
-- [IV. Kiến trúc hệ thống](#iv-kiến-trúc-hệ-thống)
-- [V. Các chức năng chính](#v-các-chức-năng-chính)
-- [VI. Nguyên lý hoạt động](#vi-nguyên-lý-hoạt-động)
-- [VII. Cấu trúc thư mục](#vii-cấu-trúc-thư-mục)
-- [VIII. Hướng dẫn triển khai](#viii-hướng-dẫn-triển-khai)
-- [IX. Kiểm thử và đánh giá](#ix-kiểm-thử-và-đánh-giá)
-- [X. Kết quả đạt được](#x-kết-quả-đạt-được)
-- [XI. Hạn chế](#xi-hạn-chế)
-- [XII. Hướng phát triển](#xii-hướng-phát-triển)
-
----
-
-## I. GIỚI THIỆU
-
-### 1. Đặt vấn đề
-
-Trong quá trình ngủ, trẻ sơ sinh có thể xuất hiện những tình huống tiềm ẩn nguy cơ như nằm sấp, vùng mặt bị che phủ bởi chăn, gối hoặc các vật thể xung quanh. Bên cạnh đó, tiếng khóc cũng là một tín hiệu cần được người chăm sóc quan tâm.
-
-Việc giám sát liên tục bằng phương pháp thủ công có thể gặp nhiều hạn chế, đặc biệt vào ban đêm hoặc khi người chăm sóc không có mặt trực tiếp tại khu vực giám sát.
-
-Đề tài hướng đến xây dựng một hệ thống giám sát tự động, không tiếp xúc trực tiếp với cơ thể trẻ, có khả năng xử lý dữ liệu ngay trên thiết bị nhúng và gửi cảnh báo từ xa.
-
-### 2. Mục tiêu đề tài
-
-- Thiết kế hệ thống giám sát trên nền tảng Raspberry Pi 4.
-- Phát hiện và xác nhận sự xuất hiện của trẻ trong khung hình.
-- Nhận diện tư thế ngủ, đặc biệt là tư thế nằm sấp.
-- Phát hiện tình trạng vùng mặt bị che phủ.
-- Nhận diện tiếng khóc thông qua xử lý âm thanh và học sâu.
-- Hỗ trợ giám sát trong điều kiện thiếu sáng.
-- Xây dựng cơ chế xác nhận trạng thái theo thời gian.
-- Gửi cảnh báo từ xa thông qua Telegram.
-- Hỗ trợ xác nhận cảnh báo từ người chăm sóc.
-- Gửi SMS cảnh báo dự phòng thông qua module SIM7600CE.
-- Phát âm thanh White Noise theo chính sách điều khiển.
-- Lưu trữ thông tin sự kiện phục vụ theo dõi và truy xuất.
-
-### 3. Công nghệ sử dụng
-
-| Lĩnh vực | Công nghệ |
+| File | Nội dung |
 | --- | --- |
-| Embedded Systems | Raspberry Pi 4 |
-| Operating System | Raspberry Pi OS / Linux |
-| Programming Language | Python |
-| Object Detection | YOLO |
-| Pose Estimation | RTMPose-m |
-| Audio Classification | YAMNet |
-| AI Deployment | ONNX Runtime, TensorFlow Lite |
-| Image Processing | OpenCV |
-| Audio Acquisition | ALSA |
-| Remote Notification | Telegram Bot API |
-| Cellular Communication | SIM7600CE, AT Commands |
-| Hardware Interface | CSI, USB, USB Serial |
-| Database | SQLite |
-| Version Control | Git, GitHub |
+| [README.md](README.md) | Tổng quan dự án, thiết kế phần cứng, phần mềm, các chức năng và nguyên lý hoạt động của hệ thống. |
+| [docs/DATASETS_AND_MODELS.md](docs/DATASETS_AND_MODELS.md) | Thông tin về bộ dữ liệu và các mô hình AI được sử dụng trong quá trình phát triển hệ thống. |
 
----
+## Introduction
 
-## II. THIẾT KẾ PHẦN CỨNG
+Baby Sleep Safety Monitor là hệ thống giám sát an toàn giấc ngủ cho trẻ sơ sinh được phát triển trên nền tảng Raspberry Pi 4, kết hợp công nghệ Edge AI, xử lý hình ảnh, xử lý âm thanh và truyền thông IoT.
 
-### 1. Danh sách linh kiện
+Hệ thống có khả năng nhận diện các tình huống tiềm ẩn nguy cơ trong quá trình trẻ ngủ, bao gồm tư thế nằm sấp, tình trạng che phủ vùng mặt và sự xuất hiện của tiếng khóc. Kết quả nhận diện được xử lý trực tiếp trên thiết bị nhúng, sau đó được sử dụng để điều phối các chức năng cảnh báo và hỗ trợ người chăm sóc.
 
-| STT | Linh kiện | Chức năng | Giao tiếp |
+**Các đặc điểm nổi bật của hệ thống:**
+
+- **On-device AI:** Thực hiện suy luận AI trực tiếp trên Raspberry Pi 4, không phụ thuộc vào máy chủ xử lý AI từ xa.
+- **Multi-modal Processing:** Kết hợp hai nguồn dữ liệu hình ảnh và âm thanh trong quá trình giám sát.
+- **Sleep Posture Recognition:** Nhận diện tư thế ngủ thông qua Computer Vision và các điểm đặc trưng cơ thể.
+- **Face Coverage Detection:** Phát hiện tình trạng vùng mặt bị che phủ.
+- **Cry Detection:** Nhận diện tiếng khóc bằng mô hình học sâu.
+- **Night Monitoring:** Hỗ trợ giám sát trong điều kiện thiếu sáng bằng camera NoIR kết hợp nguồn chiếu sáng hồng ngoại.
+- **Temporal Validation:** Xác nhận trạng thái theo thời gian nhằm hạn chế cảnh báo sai.
+- **Remote Notification:** Gửi cảnh báo và tiếp nhận xác nhận từ người chăm sóc qua Telegram.
+- **SMS Fallback:** Tích hợp kênh cảnh báo SMS dự phòng thông qua module SIM7600CE.
+- **White Noise Control:** Điều khiển phát âm thanh hỗ trợ chăm sóc trẻ theo chính sách của hệ thống.
+- **Event Logging:** Lưu trữ lịch sử sự kiện trực tiếp trên thiết bị bằng SQLite.
+
+## I. Hardware
+
+### Hardware Components
+
+Hệ thống sử dụng Raspberry Pi 4 làm bộ xử lý trung tâm, kết hợp camera, microphone, loa, module truyền thông di động và nguồn chiếu sáng hồng ngoại.
+
+| STT | Thành phần | Chức năng | Giao tiếp |
 | :---: | --- | --- | :---: |
-| 1 | Raspberry Pi 4 | Bộ xử lý trung tâm | - |
-| 2 | Raspberry Pi Camera NoIR V2 | Thu nhận hình ảnh | CSI |
-| 3 | LED hồng ngoại 850 nm | Chiếu sáng trong môi trường thiếu sáng | Nguồn độc lập |
-| 4 | USB Microphone | Thu nhận âm thanh | USB |
+| 1 | Raspberry Pi 4 | Bộ xử lý trung tâm, thực hiện suy luận AI và điều phối hệ thống | - |
+| 2 | Raspberry Pi Camera NoIR V2 | Thu nhận hình ảnh phục vụ giám sát | CSI |
+| 3 | LED hồng ngoại 850 nm | Hỗ trợ quan sát trong điều kiện thiếu sáng | Nguồn độc lập |
+| 4 | USB Microphone | Thu nhận dữ liệu âm thanh | USB |
 | 5 | USB Speaker | Phát âm thanh White Noise | USB |
-| 6 | SIM7600CE 4G HAT | Gửi SMS cảnh báo dự phòng | USB |
-| 7 | Nguồn cấp và giá đỡ | Cấp nguồn, cố định phần cứng | - |
+| 6 | SIM7600CE 4G HAT | Gửi tin nhắn SMS cảnh báo dự phòng | USB |
+| 7 | Nguồn cấp và giá đỡ | Cấp nguồn và cố định các thành phần phần cứng | - |
 
-### 2. Raspberry Pi 4
+### 1. Raspberry Pi 4
 
-Raspberry Pi 4 đóng vai trò bộ xử lý trung tâm, thực hiện các nhiệm vụ:
+Raspberry Pi 4 đóng vai trò bộ xử lý trung tâm của toàn bộ hệ thống, đảm nhiệm các công việc:
 
 - Thu nhận dữ liệu hình ảnh và âm thanh.
 - Tiền xử lý dữ liệu đầu vào.
 - Thực thi các mô hình AI.
 - Phân tích và xác nhận trạng thái giám sát.
-- Điều phối các chức năng cảnh báo.
-- Giao tiếp với module SIM7600CE.
-- Điều khiển phát âm thanh.
+- Quản lý sự kiện và điều phối cảnh báo.
+- Giao tiếp với các thiết bị ngoại vi.
 - Lưu trữ thông tin sự kiện.
 
-Việc sử dụng Raspberry Pi 4 cho phép triển khai toàn bộ quá trình suy luận AI trực tiếp trên nền tảng Embedded Linux.
+Việc sử dụng Raspberry Pi 4 cho phép triển khai các mô hình AI trực tiếp trên nền tảng Embedded Linux.
 
-### 3. Raspberry Pi Camera NoIR V2
+### 2. Raspberry Pi Camera NoIR V2
 
 Camera NoIR V2 được sử dụng để thu nhận hình ảnh phục vụ các chức năng Computer Vision.
 
 **Thông số và đặc điểm chính:**
 
-- Cảm biến Sony IMX219.
+- Cảm biến hình ảnh Sony IMX219.
 - Độ phân giải cảm biến 8 MP.
-- Kết nối thông qua giao tiếp CSI.
-- Không sử dụng bộ lọc loại bỏ ánh sáng hồng ngoại.
-- Hỗ trợ quan sát trong điều kiện thiếu sáng khi kết hợp với nguồn chiếu sáng hồng ngoại.
+- Giao tiếp CSI.
+- Không tích hợp bộ lọc loại bỏ ánh sáng hồng ngoại.
+- Hỗ trợ quan sát trong môi trường thiếu sáng khi kết hợp với nguồn chiếu sáng hồng ngoại.
 
 Camera được bố trí tại vị trí phù hợp để quan sát khu vực giám sát của trẻ.
 
-### 4. LED hồng ngoại
+### 3. Infrared LED
 
-Hệ thống sử dụng nguồn chiếu sáng hồng ngoại nhằm hỗ trợ camera thu nhận hình ảnh trong môi trường thiếu sáng.
+Nguồn chiếu sáng hồng ngoại được sử dụng để hỗ trợ camera thu nhận hình ảnh trong điều kiện thiếu sáng.
 
 | Thông số | Giá trị |
 | --- | --- |
@@ -152,23 +100,23 @@ Hệ thống sử dụng nguồn chiếu sáng hồng ngoại nhằm hỗ trợ 
 | Công suất danh định | 3 W |
 | Phương thức cấp nguồn | Nguồn độc lập |
 
-LED hồng ngoại được cấp nguồn riêng, không lấy nguồn trực tiếp từ chân GPIO của Raspberry Pi.
+LED hồng ngoại được cấp nguồn riêng, không lấy nguồn trực tiếp từ các chân GPIO của Raspberry Pi.
 
-### 5. USB Microphone
+### 4. USB Microphone
 
-Microphone được sử dụng để thu nhận âm thanh từ môi trường giám sát.
+Microphone được sử dụng để thu nhận tín hiệu âm thanh từ môi trường giám sát.
 
-Dữ liệu âm thanh được chuyển đến pipeline xử lý tín hiệu và mô hình học sâu để phân biệt tiếng khóc với các âm thanh khác trong môi trường.
+Dữ liệu âm thanh được chuyển đến pipeline xử lý tín hiệu và mô hình học sâu nhằm phân biệt tiếng khóc với các âm thanh khác trong môi trường.
 
-### 6. USB Speaker
+### 5. USB Speaker
 
 Loa được sử dụng để phát âm thanh White Noise khi các điều kiện kích hoạt của hệ thống được đáp ứng.
 
-Quá trình phát âm thanh được điều phối bởi phần mềm nhằm hạn chế kích hoạt không phù hợp trong quá trình giám sát.
+Quá trình phát âm thanh được quản lý bởi System Runtime nhằm hạn chế việc kích hoạt không phù hợp.
 
-### 7. SIM7600CE 4G HAT
+### 6. SIM7600CE 4G HAT
 
-Module SIM7600CE cung cấp kênh truyền thông qua mạng di động, phục vụ chức năng gửi SMS cảnh báo dự phòng.
+Module SIM7600CE cung cấp kênh truyền thông qua mạng di động, phục vụ chức năng cảnh báo SMS dự phòng.
 
 Raspberry Pi giao tiếp với module thông qua USB Serial và sử dụng tập lệnh AT để thực hiện:
 
@@ -179,301 +127,164 @@ Raspberry Pi giao tiếp với module thông qua USB Serial và sử dụng tậ
 - Gửi tin nhắn cảnh báo.
 - Phân tích phản hồi từ module.
 
-### 8. Sơ đồ kết nối phần cứng
+## II. Software Architecture
 
-```mermaid
-flowchart LR
-    CAM["Camera NoIR V2"] -->|CSI| PI["Raspberry Pi 4"]
-    MIC["USB Microphone"] -->|USB| PI
-    PI -->|USB| SPK["USB Speaker"]
-    PI <-->|USB Serial| SIM["SIM7600CE"]
-    SIM --> NET["Mạng di động"]
-    PI <-->|Internet| TG["Telegram"]
-    PSU["Nguồn độc lập"] --> IR["LED IR 850 nm"]
-    IR -. Chiếu sáng .-> SCENE["Khu vực giám sát"]
-    SCENE --> CAM
-```
+### Technologies and Frameworks
 
----
-
-## III. THIẾT KẾ PHẦN MỀM
-
-### 1. Tổng quan
-
-Phần mềm được thiết kế theo hướng module hóa, phân chia thành các thành phần chức năng nhằm thuận tiện cho quá trình phát triển, tích hợp, kiểm thử và bảo trì.
-
-| Module | Chức năng |
+| Lĩnh vực | Công nghệ |
 | --- | --- |
-| Camera Acquisition | Thu nhận dữ liệu hình ảnh |
-| Audio Acquisition | Thu nhận dữ liệu âm thanh |
-| Baby Detection | Phát hiện đối tượng trẻ |
-| Baby Gate | Xác nhận đối tượng giám sát hợp lệ |
-| ROI Extraction | Trích xuất vùng ảnh cần phân tích |
-| Pose Estimation | Trích xuất các điểm đặc trưng cơ thể |
-| Posture Recognition | Nhận diện tư thế ngủ |
-| Face Coverage Detection | Phát hiện che phủ vùng mặt |
-| Cry Detection | Nhận diện tiếng khóc |
-| Temporal Validation | Xác nhận trạng thái theo thời gian |
-| Event Decision | Phân tích và quyết định sự kiện |
-| Alert Management | Điều phối cảnh báo |
-| SMS Communication | Giao tiếp và gửi SMS |
-| Audio Playback | Điều khiển phát White Noise |
-| Database Logging | Lưu trữ thông tin sự kiện |
-| System Runtime | Điều phối hoạt động toàn hệ thống |
+| Operating System | Raspberry Pi OS / Embedded Linux |
+| Programming Language | Python |
+| Object Detection | YOLO |
+| Pose Estimation | RTMPose-m |
+| Audio Classification | YAMNet |
+| AI Inference | ONNX Runtime, TensorFlow Lite |
+| Image Processing | OpenCV |
+| Audio Acquisition | ALSA |
+| Cellular Communication | SIM7600CE, AT Commands |
+| Remote Notification | Telegram Bot API |
+| Hardware Interface | CSI, USB, USB Serial |
+| Database | SQLite |
+| Version Control | Git, GitHub |
 
-### 2. Các mô hình AI
+### Software Modules
 
-| Thành phần | Mô hình / Công nghệ | Chức năng |
-| --- | --- | --- |
-| Baby Detection | YOLO | Phát hiện vị trí của trẻ trong khung hình |
-| Pose Estimation | RTMPose-m | Trích xuất các điểm đặc trưng cơ thể |
-| Posture Recognition | Mô hình phân loại tư thế | Phân tích tư thế ngủ |
-| Face Coverage Detection | Mô hình thị giác máy tính | Phân tích trạng thái che phủ vùng mặt |
-| Cry Detection | YAMNet-based Model | Phân loại âm thanh tiếng khóc |
+Phần mềm được tổ chức theo hướng module hóa, phân chia thành các thành phần chức năng nhằm thuận tiện cho quá trình phát triển, tích hợp, kiểm thử và bảo trì.
 
-### 3. Triển khai Edge AI
+| Module | Mô tả |
+| --- | --- |
+| Camera Acquisition | Thu nhận dữ liệu hình ảnh từ camera. |
+| Audio Acquisition | Thu nhận dữ liệu âm thanh từ microphone. |
+| Baby Detection | Phát hiện đối tượng trẻ trong khung hình. |
+| Baby Gate | Xác nhận đối tượng giám sát hợp lệ. |
+| ROI Extraction | Trích xuất vùng ảnh phục vụ các mô hình AI. |
+| Pose Estimation | Trích xuất các điểm đặc trưng trên cơ thể. |
+| Posture Recognition | Phân tích và nhận diện tư thế ngủ. |
+| Face Coverage Detection | Nhận diện tình trạng che phủ vùng mặt. |
+| Cry Detection | Phân loại âm thanh và nhận diện tiếng khóc. |
+| Temporal Validation | Xác nhận trạng thái dựa trên chuỗi quan sát. |
+| Event Decision | Tổng hợp trạng thái và quyết định sự kiện. |
+| Alert Management | Điều phối cảnh báo và quản lý xác nhận. |
+| SMS Communication | Giao tiếp với SIM7600CE và gửi SMS. |
+| Audio Playback | Điều khiển phát âm thanh White Noise. |
+| Database Logging | Lưu trữ thông tin sự kiện bằng SQLite. |
+| System Runtime | Điều phối hoạt động của các thành phần trong hệ thống. |
 
-Các mô hình AI được chuyển đổi và triển khai trên Raspberry Pi 4 thông qua các định dạng và công cụ phù hợp:
+### Edge AI Deployment
 
-- ONNX.
-- ONNX Runtime.
-- TensorFlow Lite.
+Các mô hình AI được triển khai trực tiếp trên Raspberry Pi 4 thông qua ONNX Runtime và TensorFlow Lite.
 
-Việc triển khai AI trực tiếp trên thiết bị mang lại các ưu điểm:
+Kiến trúc Edge AI cho phép:
 
-- Không cần gửi dữ liệu liên tục đến máy chủ AI.
+- Xử lý dữ liệu ngay tại thiết bị.
 - Giảm phụ thuộc vào kết nối Internet trong quá trình nhận diện.
 - Hạn chế truyền dữ liệu hình ảnh và âm thanh ra bên ngoài.
-- Giảm chi phí triển khai máy chủ.
-- Phù hợp với kiến trúc hệ thống nhúng độc lập.
+- Giảm nhu cầu sử dụng máy chủ xử lý AI.
+- Tận dụng tài nguyên tính toán trên nền tảng hệ thống nhúng.
 
-### 4. System Runtime
+## III. System Functions
 
-System Runtime đóng vai trò điều phối các thành phần phần mềm trong quá trình hệ thống hoạt động.
+Phần này mô tả các chức năng chính của hệ thống, từ quá trình thu nhận dữ liệu, suy luận AI đến xác nhận sự kiện và điều phối cảnh báo.
 
-Các nhiệm vụ chính:
-
-- Khởi tạo thiết bị và nạp mô hình AI.
-- Điều phối quá trình thu nhận dữ liệu hình ảnh và âm thanh.
-- Tổng hợp kết quả suy luận từ các mô hình.
-- Quản lý trạng thái giám sát.
-- Áp dụng cơ chế xác nhận theo thời gian.
-- Điều phối cảnh báo Telegram và SMS.
-- Quản lý phát âm thanh White Noise.
-- Ghi nhận thông tin sự kiện vào cơ sở dữ liệu.
-
----
-
-## IV. KIẾN TRÚC HỆ THỐNG
-
-### 1. Kiến trúc tổng thể
-
-Hệ thống được chia thành bốn lớp chức năng chính:
-
-| Lớp | Chức năng |
-| --- | --- |
-| Data Acquisition | Thu nhận hình ảnh và âm thanh |
-| AI Processing | Tiền xử lý và suy luận AI |
-| Decision & Control | Xác nhận trạng thái và quyết định sự kiện |
-| Notification & Storage | Cảnh báo, phát âm thanh và lưu trữ |
-
-```mermaid
-flowchart TD
-    subgraph INPUT["DATA ACQUISITION"]
-        CAM["Camera NoIR V2"]
-        MIC["USB Microphone"]
-    end
-
-    subgraph AI["EDGE AI PROCESSING - RASPBERRY PI 4"]
-        CAM --> BABY["YOLO Baby Detection"]
-        BABY --> GATE["Baby Gate"]
-        GATE --> ROI["ROI Extraction"]
-
-        ROI --> POSE["RTMPose-m"]
-        POSE --> POSTURE["Posture Recognition"]
-
-        ROI --> HEAD["Head ROI"]
-        HEAD --> FACE["Face Coverage Detection"]
-
-        POSTURE --> VIS["Visual Temporal Validation"]
-        FACE --> VIS
-
-        MIC --> AUDIO["Audio Preprocessing"]
-        AUDIO --> CRY["YAMNet-based Cry Detection"]
-        CRY --> AT["Audio Temporal Validation"]
-
-        VIS --> EVENT["Event Decision"]
-        AT --> EVENT
-    end
-
-    subgraph OUTPUT["NOTIFICATION AND STORAGE"]
-        EVENT --> DB[("SQLite Database")]
-        EVENT --> TG["Telegram Alert"]
-        EVENT --> SPK["White Noise Control"]
-
-        TG --> ACK["Caregiver Acknowledgement"]
-        TG -. SMS Fallback .-> SIM["SIM7600CE"]
-        SIM --> SMS["SMS Alert"]
-    end
-```
-
-### 2. Luồng xử lý hình ảnh
-
-```mermaid
-flowchart TD
-    A["Thu nhận khung hình"] --> B["YOLO Baby Detection"]
-    B --> C{"Trẻ hợp lệ?"}
-
-    C -->|Không| D["UNKNOWN"]
-    D --> A
-
-    C -->|Có| E["Trích xuất ROI chứa trẻ"]
-
-    E --> F["RTMPose-m"]
-    F --> G["Phân tích tư thế ngủ"]
-
-    E --> H["Xác định Head ROI"]
-    H --> I["Phân tích che phủ vùng mặt"]
-
-    G --> J["Tổng hợp kết quả"]
-    I --> J
-
-    J --> K["Xác nhận trạng thái theo thời gian"]
-    K --> L["Cập nhật trạng thái giám sát"]
-```
-
-### 3. Luồng xử lý âm thanh
-
-```mermaid
-flowchart LR
-    A["USB Microphone"] --> B["Audio Capture"]
-    B --> C["Audio Preprocessing"]
-    C --> D["Cry Detection Model"]
-    D --> E["Temporal Validation"]
-    E --> F["Event Decision"]
-```
-
----
-
-## V. CÁC CHỨC NĂNG CHÍNH
-
-### 1. Phát hiện trẻ — Baby Detection
+### 1. Baby Detection
 
 Mô hình YOLO được sử dụng để phát hiện đối tượng trẻ trong khung hình do camera thu nhận.
 
-Kết quả của mô hình bao gồm:
-
-- Tọa độ Bounding Box.
-- Độ tin cậy của đối tượng.
-- Thông tin lớp đối tượng.
+Kết quả phát hiện bao gồm tọa độ Bounding Box, độ tin cậy và thông tin lớp đối tượng.
 
 <p align="center">
-    <img src="docs/images/baby_detect.png" width="650">
+  <img src="./docs/images/baby_detect.jpg" width="650" alt="YOLO Baby Detection">
 </p>
-
 <p align="center">
-    <i>Kết quả phát hiện đối tượng trẻ bằng mô hình YOLO</i>
+  <i>Hình 2. Kết quả phát hiện đối tượng trẻ bằng mô hình YOLO</i>
 </p>
 
-Hệ thống áp dụng cơ chế **Baby Gate** nhằm xác nhận đối tượng giám sát hợp lệ trước khi thực hiện các bước phân tích chuyên sâu.
+Hệ thống sử dụng cơ chế **Baby Gate** để xác nhận đối tượng giám sát hợp lệ trước khi thực hiện các bước phân tích tiếp theo.
 
-Sau khi đối tượng được xác nhận, tọa độ Bounding Box được sử dụng để trích xuất vùng ảnh ROI (Region of Interest).
+Sau khi đối tượng được xác nhận, tọa độ Bounding Box được sử dụng để trích xuất vùng ảnh ROI (Region of Interest) chứa trẻ.
 
 Việc trích xuất ROI giúp:
 
 - Tập trung xử lý vào đối tượng cần giám sát.
-- Hạn chế ảnh hưởng của nền và vật thể xung quanh.
-- Chuẩn bị dữ liệu đầu vào cho các mô hình tiếp theo.
-- Giảm lượng thông tin không cần thiết trong quá trình xử lý.
+- Hạn chế ảnh hưởng của nền và các vật thể xung quanh.
+- Chuẩn bị dữ liệu đầu vào cho mô hình phân tích tư thế.
 
-Khi không đủ thông tin để xác nhận đối tượng, hệ thống áp dụng **Unknown Policy**, tránh mặc định kết luận trẻ đang ở trạng thái an toàn.
+Khi không đủ thông tin để xác nhận đối tượng hoặc trạng thái giám sát, hệ thống áp dụng **Unknown Policy** thay vì mặc định kết luận trẻ đang ở trạng thái an toàn.
 
-### 2. Trích xuất các điểm đặc trưng cơ thể — Pose Estimation
+### 2. Pose Estimation
 
-RTMPose-m được sử dụng để trích xuất các điểm đặc trưng (Keypoints) trên cơ thể trẻ.
+RTMPose-m được sử dụng để trích xuất các điểm đặc trưng (Keypoints) trên cơ thể trẻ từ vùng ảnh ROI.
 
-Các điểm đặc trưng cung cấp thông tin về cấu trúc cơ thể, vị trí tương đối giữa các bộ phận và đặc điểm tư thế của đối tượng.
-
-<p align="center">
-    <img src="docs/images/rtmpose_results.png" width="850">
-</p>
+Các Keypoints cung cấp thông tin về vị trí tương đối giữa các bộ phận cơ thể, hỗ trợ quá trình phân tích đặc điểm tư thế.
 
 <p align="center">
-    <i>Minh họa kết quả trích xuất các điểm đặc trưng bằng RTMPose-m</i>
+  <img src="./docs/images/rtmpose_results.jpg" width="850" alt="RTMPose Keypoint Estimation">
+</p>
+<p align="center">
+  <i>Hình 3. Kết quả trích xuất các điểm đặc trưng cơ thể bằng RTMPose-m</i>
 </p>
 
-Kết quả trích xuất đặc trưng được sử dụng để hỗ trợ quá trình phân tích tư thế ngủ, thay vì chỉ dựa trên thông tin hình ảnh tổng thể.
+Thông tin đặc trưng cơ thể được sử dụng trong quá trình nhận diện tư thế ngủ, giúp hệ thống khai thác thêm thông tin về cấu trúc cơ thể thay vì chỉ dựa trên hình ảnh tổng thể.
 
-### 3. Nhận diện tư thế ngủ — Sleep Posture Recognition
+### 3. Sleep Posture Recognition
 
-Hệ thống phân tích thông tin hình ảnh và các đặc trưng cơ thể nhằm nhận diện tư thế ngủ của trẻ.
+Chức năng nhận diện tư thế ngủ tập trung vào việc phân biệt tư thế nằm sấp với các tư thế không nằm sấp thuộc phạm vi nhận diện của mô hình.
 
-Các trạng thái giám sát:
-
-| Trạng thái | Ý nghĩa |
+| Trạng thái | Mô tả |
 | :---: | --- |
-| SAFE | Nhận diện được tư thế không nằm sấp thuộc các lớp mô hình hỗ trợ |
-| PRONE | Phát hiện tư thế nằm sấp |
-| UNKNOWN | Chưa đủ thông tin để xác định tư thế |
+| SAFE | Nhận diện được tư thế không nằm sấp thuộc các lớp mô hình hỗ trợ. |
+| PRONE | Phát hiện tư thế nằm sấp. |
+| UNKNOWN | Chưa đủ thông tin để xác định tư thế. |
 
-Kết quả nhận diện được tổng hợp trên chuỗi 5 khung hình nhằm hạn chế ảnh hưởng của nhiễu, sai số mô hình và chuyển động tức thời.
+Hệ thống sử dụng chuỗi 5 khung hình phục vụ quá trình phân tích và xác nhận tư thế nhằm hạn chế ảnh hưởng của nhiễu, sai số nhận diện và các chuyển động tức thời.
 
-Việc lựa chọn chuỗi 5 khung hình hướng đến sự cân bằng giữa:
+Việc sử dụng chuỗi khung hình hướng đến sự cân bằng giữa độ ổn định của kết quả nhận diện, độ trễ phát hiện và tài nguyên tính toán trên Raspberry Pi 4.
 
-- Độ ổn định của kết quả nhận diện.
-- Độ trễ phát hiện trạng thái.
-- Khả năng đáp ứng của hệ thống.
-- Tài nguyên tính toán trên Raspberry Pi 4.
+> Trạng thái SAFE chỉ thể hiện kết quả phân loại tư thế trong phạm vi của mô hình, không khẳng định trẻ hoàn toàn an toàn về mặt y tế.
 
-Trạng thái SAFE chỉ thể hiện kết quả phân loại tư thế trong phạm vi của mô hình, không khẳng định trẻ hoàn toàn an toàn về mặt y tế.
-
-### 4. Xác định vùng đầu — Head ROI Extraction
+### 4. Head ROI Extraction
 
 Sau khi xác định được đối tượng cần giám sát, hệ thống tiếp tục xác định vùng ảnh chứa đầu của trẻ.
 
 <p align="center">
-    <img src="docs/images/roi_head.png" width="850">
+  <img src="./docs/images/roi_head.jpg" width="850" alt="Head ROI Extraction">
 </p>
+<p align="center">
+  <i>Hình 4. Kết quả xác định và trích xuất vùng Head ROI</i>
+</p>
+
+Head ROI được sử dụng làm dữ liệu phục vụ quá trình phân tích trạng thái che phủ vùng mặt.
+
+Việc giới hạn vùng xử lý giúp mô hình tập trung vào khu vực cần quan sát, hạn chế ảnh hưởng của phần thân, nền ảnh và các vật thể không liên quan.
+
+### 5. Face Coverage Detection
+
+Chức năng Face Coverage Detection được xây dựng nhằm nhận diện tình trạng vùng mặt của trẻ có khả năng bị che phủ bởi chăn, gối hoặc các vật thể khác.
 
 <p align="center">
-    <i>Kết quả xác định và trích xuất vùng Head ROI</i>
+  <img src="./docs/images/face_covered.jpg" width="850" alt="Face Coverage Detection">
 </p>
-
-Head ROI được sử dụng để tập trung phân tích khu vực liên quan trực tiếp đến trạng thái che phủ vùng mặt.
-
-Việc giới hạn vùng xử lý giúp hạn chế ảnh hưởng của phần thân, nền ảnh và các vật thể không liên quan.
-
-### 5. Phát hiện che phủ vùng mặt — Face Coverage Detection
-
-Chức năng này được xây dựng nhằm nhận diện tình trạng vùng mặt của trẻ có khả năng bị che phủ bởi chăn, gối hoặc các vật thể khác.
-
 <p align="center">
-    <img src="docs/images/face_covered.png" width="850">
+  <i>Hình 5. Kết quả nhận diện tình trạng che phủ vùng mặt</i>
 </p>
 
-<p align="center">
-    <i>Minh họa kết quả nhận diện tình trạng che phủ vùng mặt</i>
-</p>
-
-Các trạng thái giám sát:
-
-| Trạng thái | Ý nghĩa |
+| Trạng thái | Mô tả |
 | :---: | --- |
-| CLEAR | Không phát hiện tình trạng che phủ vùng mặt |
-| COVERED | Phát hiện tình trạng vùng mặt có khả năng bị che phủ |
-| UNKNOWN | Chưa đủ thông tin để xác định trạng thái |
+| CLEAR | Không phát hiện tình trạng che phủ vùng mặt. |
+| COVERED | Phát hiện tình trạng vùng mặt có khả năng bị che phủ. |
+| UNKNOWN | Chưa đủ thông tin để xác định trạng thái. |
 
 Kết quả nhận diện được xác nhận theo thời gian trước khi tạo sự kiện cảnh báo.
 
-Chức năng này đánh giá trạng thái che phủ dựa trên dữ liệu hình ảnh, không trực tiếp đo nhịp thở hoặc các chỉ số sinh tồn của trẻ.
+Chức năng này đánh giá trạng thái che phủ dựa trên dữ liệu hình ảnh, không trực tiếp đo nhịp thở hoặc các chỉ số sinh tồn.
 
-### 6. Phát hiện tiếng khóc — Cry Detection
+### 6. Cry Detection
 
 Dữ liệu âm thanh được thu nhận liên tục thông qua USB Microphone và đưa vào pipeline xử lý âm thanh.
 
 Hệ thống sử dụng mô hình phân loại tiếng khóc dựa trên YAMNet, được triển khai dưới định dạng TensorFlow Lite trên Raspberry Pi 4.
 
-**Cấu hình thu nhận âm thanh:**
+**Audio Configuration**
 
 | Thông số | Giá trị |
 | --- | --- |
@@ -483,41 +294,35 @@ Hệ thống sử dụng mô hình phân loại tiếng khóc dựa trên YAMNet
 | Audio Interface | ALSA |
 | Deployment Format | TensorFlow Lite |
 
-**Pipeline xử lý:**
+**Audio Processing Pipeline**
 
 1. Thu nhận tín hiệu âm thanh.
-2. Chuẩn hóa dữ liệu âm thanh.
-3. Tiền xử lý và trích xuất đặc trưng.
+2. Chuẩn hóa dữ liệu đầu vào.
+3. Tiền xử lý và trích xuất đặc trưng âm thanh.
 4. Thực hiện suy luận mô hình.
-5. Đánh giá độ tin cậy của kết quả.
+5. Đánh giá độ tin cậy.
 6. Xác nhận trạng thái theo thời gian.
 7. Cập nhật trạng thái tiếng khóc.
 
-| Trạng thái | Ý nghĩa |
+| Trạng thái | Mô tả |
 | :---: | --- |
-| CRY | Phát hiện tiếng khóc |
-| NO CRY | Không phát hiện tiếng khóc |
+| CRY | Phát hiện tiếng khóc. |
+| NO CRY | Không phát hiện tiếng khóc. |
 
-### 7. Xác nhận trạng thái theo thời gian — Temporal Validation
+### 7. Temporal Validation
 
-Kết quả suy luận tại một thời điểm có thể bị ảnh hưởng bởi:
+Kết quả suy luận AI tại một thời điểm có thể bị ảnh hưởng bởi nhiễu, điều kiện chiếu sáng, chuyển động của đối tượng hoặc các sai số của mô hình.
 
-- Nhiễu hình ảnh và âm thanh.
-- Thay đổi điều kiện chiếu sáng.
-- Chuyển động của đối tượng.
-- Che khuất tạm thời.
-- Sai số của mô hình AI.
+Do đó, hệ thống áp dụng cơ chế xác nhận trạng thái theo thời gian nhằm:
 
-Do đó, hệ thống không chỉ dựa trên kết quả suy luận đơn lẻ mà còn tổng hợp kết quả trong một khoảng quan sát.
-
-Cơ chế xác nhận trạng thái theo thời gian giúp:
-
-- Hạn chế cảnh báo sai.
 - Tăng tính ổn định của kết quả nhận diện.
-- Phân biệt trạng thái ổn định với thay đổi tức thời.
-- Hạn chế việc kích hoạt cảnh báo liên tục không cần thiết.
+- Hạn chế cảnh báo sai do kết quả suy luận tức thời.
+- Phân biệt trạng thái ổn định với thay đổi ngắn hạn.
+- Hạn chế kích hoạt cảnh báo liên tục không cần thiết.
 
-### 8. Cảnh báo qua Telegram — Telegram Alert
+Các kết quả từ nhánh hình ảnh và nhánh âm thanh được tổng hợp tại thành phần quản lý trạng thái và quyết định sự kiện.
+
+### 8. Telegram Alert
 
 Telegram được sử dụng làm kênh cảnh báo từ xa chính của hệ thống.
 
@@ -531,159 +336,116 @@ Nội dung thông báo có thể bao gồm:
 - Hình ảnh tại thời điểm xảy ra sự kiện đối với các sự kiện hình ảnh phù hợp.
 
 <p align="center">
-    <img src="docs/images/telegram_alert.png" width="850">
+  <img src="./docs/images/telegram_alert.jpg" width="750" alt="Telegram Alert">
 </p>
-
 <p align="center">
-    <i>Kết quả gửi cảnh báo và xác nhận cảnh báo qua Telegram</i>
+  <i>Hình 6. Kết quả gửi và xác nhận cảnh báo qua Telegram</i>
 </p>
 
 Hệ thống hỗ trợ cơ chế **Acknowledgement (ACK)**, cho phép người chăm sóc xác nhận sau khi tiếp nhận thông báo.
 
 Thông tin xác nhận được sử dụng trong quá trình quản lý sự kiện và điều phối cảnh báo dự phòng.
 
-### 9. Cảnh báo SMS dự phòng — SMS Fallback
+### 9. SMS Fallback
 
-Bên cạnh Telegram, hệ thống tích hợp module SIM7600CE nhằm cung cấp kênh cảnh báo SMS thông qua mạng di động.
+Bên cạnh Telegram, hệ thống tích hợp module SIM7600CE để cung cấp kênh cảnh báo SMS thông qua mạng di động.
 
-Khi điều kiện cảnh báo dự phòng được đáp ứng, hệ thống thực hiện gửi SMS đến số điện thoại đã được cấu hình.
-
-<p align="center">
-    <img src="docs/images/sms_alert.png" width="750">
-</p>
+Khi các điều kiện cảnh báo dự phòng được đáp ứng, hệ thống thực hiện gửi tin nhắn đến số điện thoại đã được cấu hình.
 
 <p align="center">
-    <i>Kết quả gửi tin nhắn SMS cảnh báo dự phòng</i>
+  <img src="./docs/images/sms_alert.jpg" width="650" alt="SMS Fallback">
+</p>
+<p align="center">
+  <i>Hình 7. Kết quả gửi tin nhắn SMS cảnh báo dự phòng</i>
 </p>
 
-Cơ chế SMS Fallback giúp bổ sung một phương thức tiếp cận người chăm sóc khi kênh cảnh báo chính không đáp ứng yêu cầu.
+Cơ chế SMS Fallback cung cấp thêm một phương thức tiếp cận người chăm sóc khi kênh cảnh báo chính không đáp ứng yêu cầu.
 
 Quá trình truyền nhận giữa Raspberry Pi và SIM7600CE được thực hiện thông qua USB Serial và tập lệnh AT.
 
-```mermaid
-flowchart TD
-    A["Sự kiện cần cảnh báo"] --> B["Gửi Telegram"]
-    B --> C["Theo dõi trạng thái cảnh báo"]
-    C --> D{"Cần kích hoạt SMS dự phòng?"}
+### 10. White Noise Control
 
-    D -->|Không| E["Tiếp tục giám sát"]
-    D -->|Có| F["SIM7600CE"]
-    F --> G["Gửi SMS"]
-    G --> H["Ghi nhận kết quả"]
-    H --> E
-```
+Hệ thống hỗ trợ phát âm thanh White Noise thông qua USB Speaker.
 
-### 10. Phát âm thanh White Noise
+Chức năng này được điều phối bởi System Runtime dựa trên trạng thái giám sát và các điều kiện kích hoạt.
 
-Hệ thống hỗ trợ phát âm thanh White Noise thông qua USB Speaker nhằm hỗ trợ quá trình chăm sóc trẻ.
+Việc phát hiện tiếng khóc không đồng nghĩa với việc White Noise luôn được kích hoạt. Hệ thống còn xem xét các trạng thái và điều kiện điều khiển liên quan nhằm hạn chế việc phát âm thanh không phù hợp.
 
-Chức năng được điều phối bởi System Runtime dựa trên trạng thái giám sát và các điều kiện kích hoạt.
-
-Việc nhận diện tiếng khóc không đồng nghĩa với việc White Noise luôn được kích hoạt. Hệ thống còn xem xét các điều kiện điều khiển và trạng thái liên quan nhằm hạn chế phát âm thanh không phù hợp.
-
-### 11. Lưu trữ sự kiện — Event Logging
+### 11. Event Logging
 
 SQLite được sử dụng để lưu trữ thông tin sự kiện trực tiếp trên Raspberry Pi.
 
 Thông tin ghi nhận phục vụ các mục đích:
 
-- Theo dõi lịch sử hoạt động.
+- Theo dõi lịch sử hoạt động của hệ thống.
 - Truy xuất các sự kiện đã phát hiện.
-- Theo dõi quá trình gửi cảnh báo.
-- Hỗ trợ phân tích và đánh giá hệ thống.
+- Theo dõi quá trình gửi và xác nhận cảnh báo.
+- Hỗ trợ phân tích kết quả giám sát.
 - Hỗ trợ quá trình kiểm thử và gỡ lỗi.
 
 Hệ thống cũng hỗ trợ lưu hình ảnh tại thời điểm phát hiện các sự kiện hình ảnh phù hợp.
 
-### 12. Giám sát trong điều kiện thiếu sáng
+## IV. System Sequence Logic
 
-Hệ thống kết hợp Camera NoIR V2 với nguồn chiếu sáng hồng ngoại 850 nm nhằm hỗ trợ thu nhận hình ảnh trong môi trường thiếu sáng.
+Phần này trình bày nguyên lý hoạt động của hệ thống thông qua các lưu đồ tổng quát, xử lý hình ảnh, xử lý tiếng khóc và điều phối cảnh báo.
 
-Khả năng này giúp mở rộng phạm vi hoạt động của hệ thống, đặc biệt trong quá trình giám sát giấc ngủ vào ban đêm.
+### 1. Overall System Flow
 
----
+Khi chương trình được khởi chạy, hệ thống thực hiện khởi tạo các thiết bị ngoại vi, nạp mô hình AI, chuẩn bị các thành phần truyền thông và lưu trữ.
 
-## VI. NGUYÊN LÝ HOẠT ĐỘNG
+Sau khi hoàn tất quá trình khởi tạo, hệ thống chuyển sang trạng thái giám sát, thực hiện thu nhận và xử lý dữ liệu hình ảnh, âm thanh.
 
-### 1. Khởi tạo hệ thống
+Kết quả nhận diện từ các mô hình AI được tổng hợp để xác định trạng thái giám sát và điều phối các chức năng tương ứng.
 
-Khi chương trình được khởi chạy, hệ thống thực hiện các công việc khởi tạo:
+<p align="center">
+  <img src="./docs/images/luudo_tongquat.jpg" width="650" alt="Overall System Flowchart">
+</p>
+<p align="center">
+  <i>Hình 8. Lưu đồ thuật toán tổng quát của hệ thống</i>
+</p>
 
-1. Đọc thông tin cấu hình.
-2. Khởi tạo camera.
-3. Khởi tạo thiết bị thu và phát âm thanh.
-4. Nạp các mô hình AI.
-5. Khởi tạo thành phần truyền thông Telegram.
-6. Kiểm tra module truyền thông SMS.
-7. Khởi tạo cơ sở dữ liệu.
-8. Chuyển sang trạng thái giám sát.
+### 2. Image Processing Flow
 
-### 2. Quá trình giám sát
+Nhánh xử lý hình ảnh thực hiện các chức năng phát hiện trẻ, xác nhận đối tượng giám sát, trích xuất ROI, phân tích tư thế ngủ và nhận diện tình trạng che phủ vùng mặt.
 
-Sau khi hoàn tất quá trình khởi tạo, hệ thống thực hiện thu nhận và xử lý dữ liệu hình ảnh, âm thanh.
+Các kết quả nhận diện được xác nhận trước khi sử dụng để cập nhật trạng thái giám sát và quyết định sự kiện.
 
-Nhánh xử lý hình ảnh đảm nhiệm:
+<p align="center">
+  <img src="./docs/images/luudo_hinhanh.jpg" width="750" alt="Image Processing Flowchart">
+</p>
+<p align="center">
+  <i>Hình 9. Lưu đồ thuật toán xử lý hình ảnh</i>
+</p>
 
-- Phát hiện trẻ.
-- Xác nhận đối tượng giám sát.
-- Trích xuất ROI.
-- Trích xuất các điểm đặc trưng cơ thể.
-- Nhận diện tư thế ngủ.
-- Phát hiện che phủ vùng mặt.
+### 3. Cry Detection Flow
 
-Nhánh xử lý âm thanh đảm nhiệm:
+Nhánh xử lý âm thanh thực hiện thu nhận tín hiệu từ microphone, tiền xử lý dữ liệu, suy luận mô hình nhận diện tiếng khóc và xác nhận trạng thái theo thời gian.
 
-- Thu nhận tín hiệu âm thanh.
-- Tiền xử lý dữ liệu.
-- Nhận diện tiếng khóc.
-- Xác nhận trạng thái âm thanh.
+Kết quả nhận diện được chuyển đến thành phần điều phối hệ thống để thực hiện các hành động phù hợp.
 
-Kết quả từ các nhánh được đưa đến thành phần quản lý trạng thái và quyết định sự kiện.
+<p align="center">
+  <img src="./docs/images/luudo_tiengkhoc.jpg" width="650" alt="Cry Detection Flowchart">
+</p>
+<p align="center">
+  <i>Hình 10. Lưu đồ thuật toán nhận diện tiếng khóc</i>
+</p>
 
-### 3. Quá trình xử lý sự kiện
+### 4. Alert Management Flow
 
-Khi phát hiện sự kiện đã được xác nhận, hệ thống thực hiện các hành động phù hợp với loại sự kiện và chính sách điều khiển:
+Khi phát hiện sự kiện cần cảnh báo, hệ thống áp dụng chính sách điều phối cảnh báo, gửi thông báo qua Telegram và theo dõi trạng thái xác nhận.
 
-- Cập nhật trạng thái giám sát.
-- Ghi nhận thông tin sự kiện.
-- Lưu hình ảnh đối với các sự kiện phù hợp.
-- Gửi thông báo Telegram.
-- Theo dõi trạng thái xác nhận cảnh báo.
-- Gửi SMS dự phòng khi cần thiết.
-- Điều phối chức năng phát White Noise.
+Kênh SMS dự phòng được kích hoạt khi đáp ứng các điều kiện đã thiết lập trong hệ thống.
 
-### 4. Lưu đồ hoạt động tổng quát
+Thông tin liên quan đến sự kiện và quá trình cảnh báo được ghi nhận phục vụ theo dõi và truy xuất.
 
-```mermaid
-flowchart TD
-    START(["Bắt đầu"]) --> INIT["Khởi tạo hệ thống"]
-    INIT --> INPUT["Thu nhận hình ảnh và âm thanh"]
-    INPUT --> AI["Thực hiện suy luận AI"]
-    AI --> VALID["Xác nhận trạng thái"]
-    VALID --> EVENT{"Có sự kiện cần xử lý?"}
+<p align="center">
+  <img src="./docs/images/luudo_canhbao.jpg" width="750" alt="Alert Management Flowchart">
+</p>
+<p align="center">
+  <i>Hình 11. Lưu đồ thuật toán xử lý và điều phối cảnh báo</i>
+</p>
 
-    EVENT -->|Không| INPUT
-    EVENT -->|Có| LOG["Ghi nhận sự kiện"]
-
-    LOG --> POLICY["Áp dụng chính sách điều khiển"]
-    POLICY --> ALERT["Điều phối cảnh báo"]
-    POLICY --> AUDIO["Điều phối White Noise"]
-
-    ALERT --> TG["Telegram"]
-    TG --> CHECK{"Cần SMS dự phòng?"}
-
-    CHECK -->|Có| SMS["Gửi SMS qua SIM7600CE"]
-    CHECK -->|Không| INPUT
-
-    SMS --> INPUT
-    AUDIO --> INPUT
-```
-
-Các lưu đồ trên mô tả kiến trúc logic và nguyên lý điều phối của hệ thống. Quá trình thu nhận dữ liệu, suy luận và xử lý cảnh báo không nhất thiết phải thực hiện tuần tự hoặc chặn lẫn nhau trong chương trình.
-
----
-
-## VII. CẤU TRÚC THƯ MỤC
+## V. Repository Structure
 
 ```text
 baby-sleep-safety-monitor/
@@ -696,48 +458,30 @@ baby-sleep-safety-monitor/
 │
 ├── docs/
 │   ├── images/
-│   │   ├── baby_detect.png
-│   │   ├── face_covered.png
-│   │   ├── roi_head.png
-│   │   ├── rtmpose_results.png
-│   │   ├── san_pham.png
-│   │   ├── sms_alert.png
-│   │   └── telegram_alert.png
-│   │
 │   └── DATASETS_AND_MODELS.md
 │
 ├── models/
-│
 ├── src/
-│
 ├── .gitattributes
 ├── .gitignore
 └── README.md
 ```
 
-| Thư mục / File | Mô tả |
+| Directory / File | Description |
 | --- | --- |
-| `configs/` | Các tệp cấu hình phục vụ phát triển và huấn luyện |
-| `datasets/` | Dữ liệu và tài nguyên liên quan đến bộ dữ liệu |
-| `docs/` | Tài liệu kỹ thuật của dự án |
-| `docs/images/` | Hình ảnh hệ thống và kết quả thực nghiệm |
-| `models/` | Các mô hình AI phục vụ phát triển và triển khai |
-| `src/` | Mã nguồn xử lý, phát triển và tích hợp hệ thống |
-| `.gitattributes` | Cấu hình thuộc tính tệp trong Git |
-| `.gitignore` | Danh sách tệp và thư mục không đưa lên Git |
-| `README.md` | Tài liệu giới thiệu tổng quan dự án |
+| `configs/` | Các tệp cấu hình phục vụ phát triển và huấn luyện mô hình. |
+| `datasets/` | Dữ liệu và tài nguyên liên quan đến bộ dữ liệu. |
+| `docs/` | Tài liệu kỹ thuật của dự án. |
+| `docs/images/` | Hình ảnh hệ thống, lưu đồ thuật toán và kết quả thực nghiệm. |
+| `models/` | Các mô hình AI phục vụ phát triển và triển khai. |
+| `src/` | Mã nguồn xử lý, phát triển và tích hợp hệ thống. |
+| `.gitattributes` | Cấu hình thuộc tính tệp trong Git. |
+| `.gitignore` | Danh sách các tệp và thư mục được loại trừ khỏi Git. |
+| `README.md` | Tài liệu giới thiệu tổng quan dự án. |
 
-Repository công khai lưu trữ các thành phần mã nguồn và tài nguyên phục vụ quá trình nghiên cứu, phát triển và tích hợp hệ thống.
+## VI. Getting Started
 
-Một số dữ liệu riêng tư, thông tin cấu hình bảo mật và tài nguyên triển khai nội bộ không được công khai.
-
----
-
-## VIII. HƯỚNG DẪN TRIỂN KHAI
-
-### 1. Yêu cầu môi trường
-
-**Hardware Requirements:**
+### 1. Hardware Requirements
 
 - Raspberry Pi 4.
 - Raspberry Pi Camera NoIR V2.
@@ -747,7 +491,7 @@ Một số dữ liệu riêng tư, thông tin cấu hình bảo mật và tài n
 - SIM7600CE 4G HAT.
 - Nguồn cấp tương ứng.
 
-**Software Requirements:**
+### 2. Software Requirements
 
 - Raspberry Pi OS / Linux.
 - Python 3.
@@ -760,14 +504,14 @@ Một số dữ liệu riêng tư, thông tin cấu hình bảo mật và tài n
 - SQLite.
 - Các mô hình AI tương ứng với phiên bản triển khai.
 
-### 2. Clone repository
+### 3. Clone Repository
 
 ```bash
 git clone https://github.com/TrieuHzang/baby-sleep-safety-monitor.git
 cd baby-sleep-safety-monitor
 ```
 
-### 3. Lắp đặt phần cứng
+### 4. Hardware Setup
 
 1. Cố định Raspberry Pi tại vị trí phù hợp.
 2. Kết nối Camera NoIR V2 với cổng CSI.
@@ -779,70 +523,58 @@ cd baby-sleep-safety-monitor
 8. Kiểm tra vị trí thu nhận âm thanh.
 9. Kiểm tra nguồn cấp và các kết nối phần cứng.
 
-### 4. Kiểm tra thiết bị ngoại vi
+### 5. Peripheral Verification
 
-**Kiểm tra các thiết bị USB:**
+Kiểm tra danh sách thiết bị USB:
 
 ```bash
 lsusb
 ```
 
-**Kiểm tra thiết bị thu âm:**
+Kiểm tra thiết bị thu âm:
 
 ```bash
 arecord -l
 ```
 
-**Kiểm tra thiết bị phát âm thanh:**
+Kiểm tra thiết bị phát âm thanh:
 
 ```bash
 aplay -l
 ```
 
-**Kiểm tra các cổng Serial của module SIM7600CE:**
+Kiểm tra các cổng Serial của module SIM7600CE:
 
 ```bash
 ls /dev/ttyUSB*
 ```
 
-### 5. Cấu hình hệ thống
+### 6. System Configuration
 
 Thiết lập các thông tin tương ứng với môi trường triển khai:
 
 - Đường dẫn các mô hình AI.
 - Thiết bị thu nhận hình ảnh.
-- Thiết bị thu âm ALSA.
-- Thiết bị phát âm thanh.
+- Thiết bị thu và phát âm thanh.
 - Telegram Bot Token.
 - Telegram Chat ID.
 - Số điện thoại nhận cảnh báo SMS.
 - Cổng Serial của module SIM7600CE.
 - Các tham số nhận diện và điều phối cảnh báo.
 
-**Lưu ý:** Không đưa Bot Token, Chat ID, số điện thoại hoặc các thông tin xác thực cá nhân lên repository công khai.
+> Note: Không công khai Bot Token, Chat ID, số điện thoại hoặc các thông tin xác thực cá nhân trong mã nguồn.
 
-### 6. Khởi động hệ thống
+### 7. System Startup
 
-Hệ thống được khởi động thủ công trên Raspberry Pi thông qua chương trình Runtime tương ứng với phiên bản triển khai.
+Hệ thống hiện được khởi động thủ công trên Raspberry Pi thông qua chương trình Runtime tương ứng với phiên bản triển khai.
 
-Sau khi khởi động, theo dõi thông tin trên Terminal để kiểm tra:
+Sau khi khởi động, người vận hành có thể theo dõi thông tin trên Terminal để kiểm tra trạng thái của các thiết bị ngoại vi, mô hình AI và chức năng cảnh báo.
 
-- Trạng thái camera.
-- Trạng thái microphone.
-- Trạng thái các mô hình AI.
-- Trạng thái nhận diện tư thế.
-- Trạng thái che phủ vùng mặt.
-- Trạng thái nhận diện tiếng khóc.
-- Trạng thái cảnh báo.
-- Trạng thái phát âm thanh.
+Các thư viện, đường dẫn mô hình, cấu hình và lệnh khởi chạy cần được thiết lập phù hợp với phiên bản triển khai.
 
-Các đường dẫn, cấu hình và lệnh khởi chạy cần được điều chỉnh phù hợp với phiên bản triển khai thực tế.
+## VII. Testing and Evaluation
 
----
-
-## IX. KIỂM THỬ VÀ ĐÁNH GIÁ
-
-### 1. Kiểm thử chức năng
+### Functional Testing
 
 | STT | Kịch bản kiểm thử | Mục tiêu |
 | :---: | --- | --- |
@@ -854,7 +586,7 @@ Các đường dẫn, cấu hình và lệnh khởi chạy cần được điề
 | 6 | Vùng mặt bị che phủ | Kiểm tra nhận diện COVERED |
 | 7 | Xuất hiện tiếng khóc | Kiểm tra Cry Detection |
 | 8 | Xuất hiện âm thanh môi trường | Kiểm tra khả năng phân biệt âm thanh |
-| 9 | Giám sát trong điều kiện thiếu sáng | Kiểm tra camera và LED hồng ngoại |
+| 9 | Điều kiện thiếu sáng | Kiểm tra camera và nguồn chiếu sáng hồng ngoại |
 | 10 | Gửi thông báo Telegram | Kiểm tra kênh cảnh báo chính |
 | 11 | Xác nhận cảnh báo | Kiểm tra cơ chế ACK |
 | 12 | Kích hoạt cảnh báo dự phòng | Kiểm tra chức năng gửi SMS |
@@ -862,105 +594,73 @@ Các đường dẫn, cấu hình và lệnh khởi chạy cần được điề
 | 14 | Ghi nhận sự kiện | Kiểm tra lưu trữ SQLite |
 | 15 | Tích hợp toàn hệ thống | Kiểm tra sự phối hợp giữa các thành phần |
 
-### 2. Đánh giá mô hình AI
+### Model Evaluation
 
-Các mô hình được đánh giá dựa trên các tiêu chí phù hợp với từng bài toán:
+Các mô hình AI được đánh giá dựa trên những tiêu chí phù hợp với từng bài toán:
 
-- **Accuracy:** Độ chính xác tổng thể.
-- **Precision:** Độ chính xác của các dự đoán thuộc lớp quan tâm.
-- **Recall:** Khả năng phát hiện các mẫu thực sự thuộc lớp quan tâm.
-- **F1-score:** Trung bình điều hòa của Precision và Recall.
-- **Confusion Matrix:** Ma trận thể hiện kết quả phân loại.
-- **Inference Time:** Thời gian thực hiện suy luận.
+- Accuracy.
+- Precision.
+- Recall.
+- F1-score.
+- Confusion Matrix.
+- Inference Time.
 
-Bên cạnh hiệu quả nhận diện, quá trình đánh giá còn xem xét khả năng triển khai và đáp ứng của mô hình trên nền tảng Raspberry Pi 4.
+Bên cạnh hiệu quả nhận diện, quá trình đánh giá còn xem xét khả năng triển khai mô hình và đáp ứng yêu cầu xử lý trên nền tảng Raspberry Pi 4.
 
-### 3. Đánh giá hệ thống tích hợp
+### System Evaluation
 
-Hệ thống được kiểm thử trên phần cứng thực tế nhằm đánh giá:
-
-- Khả năng thu nhận và xử lý dữ liệu.
-- Khả năng thực thi mô hình AI trên thiết bị nhúng.
-- Tính ổn định của cơ chế xác nhận trạng thái.
-- Khả năng phối hợp giữa các nhánh xử lý.
-- Khả năng gửi và xác nhận cảnh báo.
-- Khả năng điều phối cảnh báo dự phòng.
-- Khả năng ghi nhận thông tin sự kiện.
+Hệ thống được kiểm thử trên phần cứng thực tế nhằm đánh giá khả năng thu nhận dữ liệu, thực thi các mô hình AI, xác nhận trạng thái, gửi cảnh báo và lưu trữ sự kiện.
 
 Ngoài các kịch bản kiểm thử chức năng, hệ thống cũng được thử nghiệm với trẻ trong môi trường thực tế thuộc phạm vi nghiên cứu của đề tài.
 
----
-
-## X. KẾT QUẢ ĐẠT ĐƯỢC
+## VIII. Project Results
 
 - [x] Xây dựng nguyên mẫu hệ thống trên Raspberry Pi 4.
 - [x] Tích hợp camera và các thiết bị ngoại vi.
 - [x] Triển khai mô hình AI trực tiếp trên thiết bị nhúng.
 - [x] Phát hiện và xác nhận đối tượng trẻ.
-- [x] Trích xuất ROI chứa trẻ.
-- [x] Trích xuất các điểm đặc trưng cơ thể bằng RTMPose-m.
+- [x] Trích xuất ROI và các điểm đặc trưng cơ thể.
 - [x] Nhận diện tư thế ngủ.
-- [x] Xác định Head ROI.
-- [x] Phát hiện che phủ vùng mặt.
+- [x] Phát hiện tình trạng che phủ vùng mặt.
 - [x] Nhận diện tiếng khóc.
 - [x] Xây dựng cơ chế xác nhận trạng thái theo thời gian.
-- [x] Xây dựng cơ chế Baby Gate và Unknown Policy.
+- [x] Xây dựng Baby Gate và Unknown Policy.
 - [x] Hỗ trợ giám sát trong điều kiện thiếu sáng.
-- [x] Gửi cảnh báo qua Telegram.
-- [x] Xây dựng cơ chế xác nhận cảnh báo ACK.
-- [x] Tích hợp SMS dự phòng qua SIM7600CE.
-- [x] Tích hợp chức năng phát White Noise.
+- [x] Gửi và xác nhận cảnh báo qua Telegram.
+- [x] Tích hợp kênh SMS dự phòng qua SIM7600CE.
+- [x] Điều khiển phát âm thanh White Noise.
 - [x] Lưu trữ sự kiện bằng SQLite.
 - [x] Tích hợp và kiểm thử toàn hệ thống.
 - [x] Thử nghiệm hệ thống trong môi trường thực tế.
 
-<p align="center">
-    <img src="docs/images/san_pham.png" width="850">
-</p>
+## IX. Limitations and Future Work
 
-<p align="center">
-    <i>Sản phẩm sau quá trình thiết kế, triển khai và tích hợp</i>
-</p>
-
----
-
-## XI. HẠN CHẾ
+### Limitations
 
 Mặc dù đã hoàn thiện nguyên mẫu tích hợp, hệ thống vẫn còn một số hạn chế:
 
 - Hiệu quả nhận diện phụ thuộc vào góc đặt camera, điều kiện chiếu sáng và mức độ che khuất của đối tượng.
-- Dữ liệu huấn luyện và kiểm thử chưa bao phủ toàn bộ các tình huống có thể xuất hiện trong thực tế.
+- Bộ dữ liệu chưa bao phủ toàn bộ các tình huống có thể xuất hiện trong thực tế.
 - Tài nguyên tính toán trên Raspberry Pi 4 còn giới hạn.
 - Chất lượng thu nhận âm thanh có thể bị ảnh hưởng bởi tiếng ồn môi trường.
-- Khả năng gửi cảnh báo từ xa phụ thuộc vào trạng thái kết nối của các kênh truyền thông.
+- Khả năng gửi cảnh báo phụ thuộc vào trạng thái kết nối của các kênh truyền thông.
 - Cần tiếp tục đánh giá độ ổn định trong quá trình vận hành dài hạn.
-- Quá trình khởi động hệ thống hiện được thực hiện thủ công.
 
----
+### Future Work
 
-## XII. HƯỚNG PHÁT TRIỂN
-
-- [ ] Mở rộng bộ dữ liệu huấn luyện và kiểm thử trong nhiều điều kiện thực tế.
+- [ ] Mở rộng bộ dữ liệu huấn luyện và kiểm thử.
 - [ ] Nâng cao độ chính xác và tính ổn định của các mô hình AI.
-- [ ] Tối ưu thời gian suy luận và mức sử dụng tài nguyên trên thiết bị nhúng.
-- [ ] Nghiên cứu các kỹ thuật lượng tử hóa và tối ưu mô hình.
+- [ ] Tối ưu thời gian suy luận và mức sử dụng tài nguyên.
+- [ ] Nghiên cứu các kỹ thuật lượng tử hóa mô hình.
 - [ ] Mở rộng phạm vi nhận diện các tình huống tiềm ẩn nguy cơ.
 - [ ] Tự động hóa quá trình khởi động hệ thống.
 - [ ] Xây dựng cơ chế tự động phục hồi khi xảy ra lỗi.
 - [ ] Nâng cao khả năng giám sát và chẩn đoán trạng thái thiết bị.
 - [ ] Cải tiến thiết kế cơ khí và bố trí phần cứng.
 - [ ] Xây dựng giao diện quản lý và theo dõi lịch sử giám sát.
-- [ ] Mở rộng đánh giá trong quá trình vận hành dài hạn.
+- [ ] Mở rộng đánh giá hệ thống trong quá trình vận hành dài hạn.
 
----
-
-## TÀI LIỆU KỸ THUẬT
-
-| Tài liệu | Nội dung |
-| --- | --- |
-| [Datasets and Models](docs/DATASETS_AND_MODELS.md) | Thông tin về bộ dữ liệu và các mô hình AI |
-
-## TÀI LIỆU THAM KHẢO
+## References
 
 - [Raspberry Pi Documentation](https://www.raspberrypi.com/documentation/)
 - [Ultralytics YOLO](https://docs.ultralytics.com/)
@@ -973,41 +673,24 @@ Mặc dù đã hoàn thiện nguyên mẫu tích hợp, hệ thống vẫn còn 
 - [Telegram Bot API](https://core.telegram.org/bots/api)
 - [SQLite Documentation](https://www.sqlite.org/docs.html)
 
----
+## Contact & Support
 
-## BẢO MẬT VÀ QUYỀN RIÊNG TƯ
+**Trieu Ha Giang - Embedded Systems Engineering Student**
 
-Các thông tin cá nhân, thông tin xác thực, dữ liệu hình ảnh riêng tư và dữ liệu giám sát nhạy cảm không được công khai trong repository.
+Academy of Cryptography Techniques (ACT), Vietnam.
 
-Dữ liệu hình ảnh và âm thanh được xử lý trực tiếp trên thiết bị. Việc truyền thông tin ra bên ngoài được thực hiện phục vụ các chức năng cảnh báo đã được cấu hình.
+```
+Thank you for visiting this repository.
 
----
+If you have any questions or feedback about the embedded system,
+AI models, software architecture, or system implementation,
+feel free to reach out directly.
+```
 
-## DISCLAIMER
+> **Note:** This project was developed as a graduation thesis. Some datasets, private configuration files, sensitive information, and deployment-specific resources are not included in this public repository.
 
-Hệ thống được phát triển phục vụ mục đích nghiên cứu và thực hiện đồ án tốt nghiệp.
+> **Disclaimer:** This system is a research prototype, not a certified medical device. It is not intended to replace direct caregiver supervision or professional medical monitoring.
 
-Đây là nguyên mẫu nghiên cứu, không phải thiết bị y tế đã được chứng nhận. Hệ thống không thay thế việc giám sát trực tiếp của người chăm sóc, không trực tiếp theo dõi các chỉ số sinh tồn và không đảm bảo phát hiện được tất cả các tình huống nguy hiểm.
+**My contact:**
 
----
-
-## AUTHOR
-
-**Trieu Ha Giang**
-
-- Academy of Cryptography Techniques
-- Embedded Systems Development
-- Embedded Software | Embedded Linux | Edge AI
-- Graduation Thesis Project — 2026
-
-[![GitHub](https://img.shields.io/badge/GitHub-TrieuHzang-181717?logo=github&logoColor=white)](https://github.com/TrieuHzang)
-
----
-
-<p align="center">
-    <b>Thank you for visiting this repository!</b>
-</p>
-
-<p align="center">
-    If you find this project interesting, please consider giving it a ⭐.
-</p>
+📧 [trieuhagiang1312@gmail.com](mailto:trieuhagiang1312@gmail.com)
