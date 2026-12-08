@@ -48,7 +48,7 @@ Các chức năng chính:
 | :---: | --- | --- | --- |
 | 1 | Raspberry Pi 4 | Xử lý dữ liệu, chạy mô hình AI và điều phối hệ thống | Bộ xử lý trung tâm |
 | 2 | Camera Raspberry Pi NoIR V2 | Thu nhận hình ảnh | CSI |
-| 3 | Đèn hồng ngoại 850 nm, 5 V – 3 W | Chiếu sáng hỗ trợ camera khi thiếu sáng | Nguồn cấp riêng |
+| 3 | Đèn hồng ngoại 850 nm, 5 V - 3 W | Chiếu sáng hỗ trợ camera khi thiếu sáng | Nguồn cấp riêng |
 | 4 | Microphone USB | Thu nhận âm thanh | USB |
 | 5 | Loa USB | Phát âm thanh trắng | USB |
 | 6 | SIM7600CE 4G HAT | Gửi cảnh báo SMS dự phòng | USB |
