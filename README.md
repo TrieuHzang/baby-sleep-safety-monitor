@@ -1,395 +1,394 @@
-
 <p align="center">
   <img src="https://visitor-badge.laobi.icu/badge?page_id=TrieuHzang.baby-sleep-safety-monitor&left_text=Repo%20Traffic" alt="Repo Traffic">
 </p>
 
-<h1 align="center">Hệ thống giám sát an toàn giấc ngủ và cảnh báo cho trẻ sơ sinh</h1>
+<h1 align="center">Baby Sleep Safety Monitoring and Alert System</h1>
 
 <p align="center"><strong>Baby Sleep Safety Monitor - Raspberry Pi 4</strong></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/N%E1%BB%81n%20t%E1%BA%A3ng-Raspberry%20Pi%204-C51A4A?logo=raspberrypi&logoColor=white" alt="Raspberry Pi 4">
-  <img src="https://img.shields.io/badge/Ng%C3%B4n%20ng%E1%BB%AF-Python-3776AB?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/H%E1%BB%87%20%C4%91i%E1%BB%81u%20h%C3%A0nh-Linux-FCC624?logo=linux&logoColor=black" alt="Linux">
-  <img src="https://img.shields.io/badge/C%C3%B4ng%20ngh%E1%BB%87-Edge%20AI-007ACC" alt="Edge AI">
+  <img src="https://img.shields.io/badge/Platform-Raspberry%20Pi%204-C51A4A?logo=raspberrypi&logoColor=white" alt="Raspberry Pi 4">
+  <img src="https://img.shields.io/badge/Language-Python-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/OS-Linux-FCC624?logo=linux&logoColor=black" alt="Linux">
+  <img src="https://img.shields.io/badge/Technology-Edge%20AI-007ACC" alt="Edge AI">
 </p>
 
-**Đồ án tốt nghiệp - Chuyên ngành Phát triển hệ thống nhúng, Học viện Kỹ thuật Mật mã.**
+**Graduation Thesis - Embedded Systems Development, Academy of Cryptography Techniques.**
 
 <p align="center">
-  <img src="./docs/images/san_pham.jpg" width="850" alt="Nguyên mẫu hệ thống">
+  <img src="./docs/images/san_pham.jpg" width="850" alt="System prototype">
 </p>
 
-<p align="center"><i>Hình 1. Nguyên mẫu hệ thống giám sát an toàn giấc ngủ cho trẻ sơ sinh</i></p>
+<p align="center"><i>Figure 1. Baby sleep safety monitoring system prototype</i></p>
 
-## 1. Giới thiệu
+## 1. Introduction
 
-Đề tài xây dựng hệ thống giám sát giấc ngủ trẻ sơ sinh trên nền tảng **Raspberry Pi 4**, kết hợp xử lý hình ảnh, âm thanh và truyền thông để phát hiện các tình huống cần người chăm sóc chú ý. Các mô hình trí tuệ nhân tạo được thực thi trực tiếp trên thiết bị (Edge AI), không cần gửi dữ liệu đến máy chủ để suy luận.
+This project develops an infant sleep monitoring system based on the **Raspberry Pi 4**, combining computer vision, audio processing, and communication capabilities to detect situations that require caregiver attention. AI models run directly on the device (Edge AI), without requiring data to be sent to a remote server for inference.
 
-Hệ thống tập trung vào ba nhóm tình huống: **tư thế nằm sấp**, **vùng mặt bị che phủ** và **tiếng khóc**. Khi nhận diện được sự kiện phù hợp với chính sách giám sát, hệ thống điều phối thông báo qua Telegram, sử dụng SMS làm kênh dự phòng, quản lý phát âm thanh trắng và lưu lịch sử sự kiện bằng SQLite.
+The system focuses on three types of events: **prone sleeping posture**, **face covering**, and **infant crying**. When an event meets the monitoring policy, the system coordinates Telegram notifications, uses SMS as a fallback alert channel, manages white noise playback, and records event history in SQLite.
 
-Các chức năng chính:
+Key features:
 
-- Phát hiện và xác nhận đối tượng trẻ trong khung hình.
-- Nhận diện tư thế ngủ từ hình ảnh và các điểm đặc trưng cơ thể.
-- Phân tích vùng đầu để xác định tình trạng che phủ mặt.
-- Nhận diện tiếng khóc từ microphone.
-- Xác nhận trạng thái theo thời gian, hạn chế cảnh báo do kết quả tức thời.
-- Gửi cảnh báo qua Telegram, hỗ trợ xác nhận đã nhận thông báo và cảnh báo SMS dự phòng.
-- Điều khiển âm thanh trắng theo điều kiện vận hành của hệ thống.
-- Ghi nhận sự kiện và thông tin cảnh báo vào cơ sở dữ liệu SQLite.
-- Giám sát trong điều kiện thiếu sáng nhờ camera NoIR và đèn hồng ngoại.
-- Hỗ trợ giám sát liên tục, không giới hạn tổng số sự kiện cảnh báo theo phiên trong chế độ Real Baby được cấu hình tương ứng.
-- Hỗ trợ quản lý vòng đời chương trình bằng systemd trên Raspberry Pi OS.
+- Detect and confirm the presence of an infant in the camera frame.
+- Recognize sleeping posture using images and body keypoints.
+- Analyze the head region to identify face covering.
+- Detect infant crying using microphone input.
+- Confirm states over time to reduce alerts triggered by isolated predictions.
+- Send Telegram alerts, support alert acknowledgment, and provide fallback SMS notifications.
+- Control white noise playback according to system operating conditions.
+- Record events and alert information in an SQLite database.
+- Support low-light monitoring using a NoIR camera and infrared illumination.
+- Support continuous monitoring without a per-session limit on the total number of alert events in the appropriately configured Real Baby mode.
+- Support application lifecycle management through systemd on Raspberry Pi OS.
 
-## 2. Thiết kế phần cứng
+## 2. Hardware Design
 
-| STT | Thành phần | Vai trò | Kết nối |
+| No. | Component | Function | Connection |
 | :---: | --- | --- | --- |
-| 1 | Raspberry Pi 4 | Xử lý dữ liệu, chạy mô hình AI và điều phối hệ thống | Bộ xử lý trung tâm |
-| 2 | Camera Raspberry Pi NoIR V2 | Thu nhận hình ảnh | CSI |
-| 3 | Đèn hồng ngoại 850 nm, 5 V - 3 W | Chiếu sáng hỗ trợ camera khi thiếu sáng | Nguồn cấp riêng |
-| 4 | Microphone USB | Thu nhận âm thanh | USB |
-| 5 | Loa USB | Phát âm thanh trắng | USB |
-| 6 | SIM7600CE 4G HAT | Gửi cảnh báo SMS dự phòng | USB |
-| 7 | Giá đỡ và bộ nguồn | Cố định, cấp nguồn cho các thành phần | Theo từng thiết bị |
+| 1 | Raspberry Pi 4 | Data processing, AI inference, and system coordination | Central processor |
+| 2 | Raspberry Pi NoIR V2 Camera | Image acquisition | CSI |
+| 3 | 850 nm infrared LED, 5 V - 3 W | Auxiliary illumination for low-light camera operation | Separate power supply |
+| 4 | USB microphone | Audio acquisition | USB |
+| 5 | USB speaker | White noise playback | USB |
+| 6 | SIM7600CE 4G HAT | Fallback SMS alerts | USB |
+| 7 | Mounting brackets and power supplies | Mount and power the components | Device-specific |
 
-**Raspberry Pi 4** thực hiện thu nhận dữ liệu từ camera và microphone, tiền xử lý, suy luận mô hình, xác nhận trạng thái và điều phối cảnh báo.
+The **Raspberry Pi 4** handles camera and microphone data acquisition, preprocessing, model inference, state confirmation, and alert coordination.
 
-**Camera NoIR V2** sử dụng cảm biến Sony IMX219 (8 MP), kết nối qua CSI. Do không có bộ lọc chặn tia hồng ngoại, camera có thể kết hợp với đèn hồng ngoại 850 nm để thu ảnh trong điều kiện thiếu sáng. Đèn hồng ngoại sử dụng **nguồn cấp riêng**, không lấy nguồn từ GPIO.
+The **NoIR V2 Camera** uses an 8 MP Sony IMX219 sensor and connects via CSI. Without an infrared-cut filter, the camera can be used with an 850 nm infrared LED to capture images in low-light conditions. The infrared LED uses a **separate power supply** rather than GPIO power.
 
-**Microphone và loa** kết nối qua USB. Hệ thống sử dụng ALSA để làm việc với thiết bị âm thanh trên Raspberry Pi.
+The **microphone and speaker** connect via USB. The system uses ALSA to interface with audio devices on the Raspberry Pi.
 
-**SIM7600CE** kết nối với Raspberry Pi bằng **USB**, đồng thời nhận dữ liệu và nguồn qua cổng USB này. Chương trình giao tiếp với module qua cổng nối tiếp USB và các lệnh AT; không dùng GPIO để truyền dữ liệu với SIM7600CE trong cấu hình triển khai.
+The **SIM7600CE** connects to the Raspberry Pi via **USB**, which provides both data communication and power. The application communicates with the module through a USB serial port using AT commands. GPIO is not used for data communication with the SIM7600CE in this deployment configuration.
 
-## 3. Kiến trúc phần mềm
+## 3. Software Architecture
 
-### 3.1. Công nghệ sử dụng
+### 3.1. Technology Stack
 
-| Thành phần | Công nghệ |
+| Component | Technology |
 | --- | --- |
-| Hệ điều hành | Raspberry Pi OS / Linux |
-| Ngôn ngữ lập trình | Python |
-| Phát hiện đối tượng | YOLO |
-| Ước lượng tư thế | RTMPose-m |
-| Nhận diện tiếng khóc | Mô hình âm thanh dựa trên YAMNet |
-| Thực thi mô hình | ONNX Runtime, TensorFlow Lite |
-| Xử lý hình ảnh | OpenCV |
-| Thu và phát âm thanh | ALSA |
-| Gửi thông báo | Telegram Bot API |
-| Gửi SMS | SIM7600CE, lệnh AT |
-| Lưu trữ sự kiện | SQLite |
-| Quản lý tiến trình | systemd |
-| Quản lý mã nguồn | Git, GitHub |
+| Operating system | Raspberry Pi OS / Linux |
+| Programming language | Python |
+| Object detection | YOLO |
+| Pose estimation | RTMPose-m |
+| Cry detection | YAMNet-based audio model |
+| Model inference | ONNX Runtime, TensorFlow Lite |
+| Image processing | OpenCV |
+| Audio capture and playback | ALSA |
+| Notifications | Telegram Bot API |
+| SMS notifications | SIM7600CE, AT commands |
+| Event storage | SQLite |
+| Process management | systemd |
+| Version control | Git, GitHub |
 
-### 3.2. Nguyên lý hoạt động
+### 3.2. Operating Principle
 
-Hệ thống có hai nhánh xử lý chính:
+The system consists of two main processing pipelines:
 
-- **Nhánh hình ảnh:** Camera -> phát hiện trẻ -> xác nhận đối tượng -> trích xuất vùng ảnh -> ước lượng các điểm đặc trưng -> phân tích tư thế và tình trạng che phủ mặt.
-- **Nhánh âm thanh:** Microphone -> tiền xử lý tín hiệu -> suy luận mô hình nhận diện tiếng khóc -> xác nhận theo thời gian.
+- **Vision pipeline:** Camera -> infant detection -> subject confirmation -> region extraction -> keypoint estimation -> sleeping posture and face covering analysis.
+- **Audio pipeline:** Microphone -> signal preprocessing -> cry detection model inference -> temporal confirmation.
 
-Kết quả từ hai nhánh được đưa đến bộ điều phối sự kiện. Thành phần này quyết định việc gửi thông báo, xử lý xác nhận, kích hoạt SMS dự phòng, điều khiển âm thanh trắng và ghi nhận sự kiện.
-
-<p align="center">
-  <img src="./docs/images/luudo_tongquat.jpg" width="450" alt="Lưu đồ hoạt động tổng quát">
-</p>
-
-<p align="center"><i>Hình 2. Lưu đồ hoạt động tổng quát của hệ thống</i></p>
-
-### 3.3. Chương trình tích hợp Real Baby R46I
-
-Chương trình Real Baby R46I kế thừa các thành phần xử lý đã được xây dựng qua những giai đoạn phát triển trước đó.
-
-`run_live.py` đóng vai trò chương trình khởi chạy, quản lý tiến trình xử lý chính và ghi nhật ký hoạt động.
-
-`r46l_real_live_candidate.py` tích hợp cơ chế sử dụng chung kết quả suy luận thị giác, giúp hạn chế các phép tính trùng lặp trên cùng khung hình.
-
-Các thành phần xử lý phía dưới tiếp tục thực hiện thu nhận dữ liệu, phát hiện trẻ, suy luận tư thế, phân tích che phủ mặt, nhận diện tiếng khóc và điều phối cảnh báo.
-
-Đối với chế độ không giới hạn tổng số sự kiện, chương trình sử dụng thêm `r46i_unlimited_boot.py`. Thành phần này điều chỉnh giới hạn của bộ điều phối cảnh báo trong phiên chạy Real Baby mà không cần sửa trực tiếp các tệp nguồn đã được khóa SHA256.
-
-## 4. Các chức năng chính
-
-### 4.1. Phát hiện và xác nhận trẻ
-
-Mô hình **YOLO** phát hiện trẻ trong khung hình và trả về khung giới hạn (Bounding Box) cùng độ tin cậy. Hệ thống áp dụng cơ chế **Baby Gate** để xác nhận đối tượng cần giám sát trước khi chuyển sang các bước xử lý tiếp theo.
-
-Từ khung giới hạn đã phát hiện, chương trình trích xuất **vùng quan tâm (ROI)** chứa trẻ để làm đầu vào cho mô hình phân tích tư thế. Đây là thao tác cắt vùng ảnh phục vụ xử lý, không phải phát hiện trẻ lần thứ hai.
-
-Khi không đủ điều kiện xác nhận, hệ thống áp dụng **chính sách trạng thái không xác định (Unknown Policy)** thay vì tự động kết luận trạng thái an toàn.
+The results from both pipelines are passed to the event coordinator. This component determines when to send notifications, handles acknowledgments, triggers fallback SMS alerts, controls white noise playback, and records events.
 
 <p align="center">
-  <img src="./docs/images/baby_detect.jpg" width="550" alt="Kết quả phát hiện trẻ">
+  <img src="./docs/images/luudo_tongquat.jpg" width="450" alt="Overall system flowchart">
 </p>
 
-<p align="center"><i>Hình 3. Kết quả phát hiện trẻ bằng YOLO</i></p>
+<p align="center"><i>Figure 2. Overall system flowchart</i></p>
 
-### 4.2. Ước lượng điểm đặc trưng và nhận diện tư thế
+### 3.3. Real Baby R46I Integrated Application
 
-Mô hình **RTMPose-m** trích xuất các điểm đặc trưng trên cơ thể trẻ từ vùng ảnh đã cắt. Các đặc trưng này được sử dụng để hỗ trợ phân tích tư thế ngủ.
+The Real Baby R46I application builds on processing components developed during earlier stages of the project.
+
+`run_live.py` serves as the launcher, manages the main processing process, and logs runtime activity.
+
+`r46l_real_live_candidate.py` integrates a mechanism for sharing vision inference results to reduce redundant computations on the same frame.
+
+The underlying components continue to perform data acquisition, infant detection, posture inference, face covering analysis, cry detection, and alert coordination.
+
+For unlimited-event operation, the application also uses `r46i_unlimited_boot.py`. This component adjusts the alert coordinator's per-session limit in Real Baby mode without directly modifying source files locked by SHA256 hashes.
+
+## 4. Key Features
+
+### 4.1. Infant Detection and Confirmation
+
+The **YOLO** model detects infants in the camera frame and returns bounding boxes with confidence scores. The system applies a **Baby Gate** mechanism to confirm the subject to be monitored before proceeding to subsequent processing stages.
+
+Using the detected bounding box, the application extracts a **Region of Interest (ROI)** containing the infant as input to the posture analysis model. This is an image cropping operation for further processing, not a second infant detection step.
+
+When the confirmation criteria are not met, the system applies an **Unknown Policy** rather than automatically classifying the state as safe.
 
 <p align="center">
-  <img src="./docs/images/rtmpose_results.jpg" width="800" alt="Kết quả ước lượng điểm đặc trưng">
+  <img src="./docs/images/baby_detect.jpg" width="550" alt="Infant detection results">
 </p>
 
-<p align="center"><i>Hình 4. Kết quả ước lượng các điểm đặc trưng cơ thể</i></p>
+<p align="center"><i>Figure 3. Infant detection results using YOLO</i></p>
 
-Các trạng thái tư thế được biểu diễn như sau:
+### 4.2. Keypoint Estimation and Posture Recognition
 
-| Trạng thái | Ý nghĩa |
+The **RTMPose-m** model extracts infant body keypoints from the cropped image region. These features are used to support sleeping posture analysis.
+
+<p align="center">
+  <img src="./docs/images/rtmpose_results.jpg" width="800" alt="Keypoint estimation results">
+</p>
+
+<p align="center"><i>Figure 4. Body keypoint estimation results</i></p>
+
+Posture states are represented as follows:
+
+| State | Description |
 | --- | --- |
-| `SAFE` | Tư thế không nằm sấp thuộc phạm vi nhận diện của mô hình. |
-| `PRONE` | Tư thế nằm sấp. |
-| `UNKNOWN` | Chưa đủ thông tin để kết luận. |
+| `SAFE` | A non-prone posture within the model's recognition scope. |
+| `PRONE` | Prone sleeping posture. |
+| `UNKNOWN` | Insufficient information to determine the state. |
 
-Hệ thống sử dụng **chuỗi 5 khung hình** để hỗ trợ phân tích và xác nhận tư thế, giảm ảnh hưởng của nhiễu và chuyển động tức thời. Việc lựa chọn số khung hình nhằm cân bằng giữa độ ổn định, độ trễ và tài nguyên tính toán của Raspberry Pi 4.
+The system uses a **sequence of five frames** to support posture analysis and confirmation, reducing the impact of noise and momentary movements. The number of frames was selected to balance stability, latency, and the computational resources of the Raspberry Pi 4.
 
-> `SAFE` là nhãn phân loại tư thế, không đồng nghĩa trẻ chắc chắn an toàn về mặt y tế.
+> `SAFE` is a posture classification label and does not guarantee medical safety.
 
-### 4.3. Nhận diện tình trạng che phủ vùng mặt
+### 4.3. Face Covering Detection
 
-Chương trình xác định vùng quan tâm chứa đầu trẻ (**Head ROI**) rồi phân tích khả năng che phủ mặt. Việc tách riêng vùng đầu giúp hạn chế ảnh hưởng từ nền ảnh và các vùng cơ thể không liên quan.
-
-<p align="center">
-  <img src="./docs/images/roi_head.jpg" width="600" alt="Vùng quan tâm chứa đầu trẻ">
-</p>
-
-<p align="center"><i>Hình 5. Kết quả xác định vùng đầu</i></p>
+The application identifies the Region of Interest containing the infant's head (**Head ROI**) and analyzes it for potential face covering. Isolating the head region reduces the influence of the background and unrelated body regions.
 
 <p align="center">
-  <img src="./docs/images/face_covered.jpg" width="600" alt="Kết quả phát hiện che mặt">
+  <img src="./docs/images/roi_head.jpg" width="600" alt="Infant head region of interest">
 </p>
 
-<p align="center"><i>Hình 6. Kết quả nhận diện tình trạng che phủ vùng mặt</i></p>
+<p align="center"><i>Figure 5. Head region localization results</i></p>
 
-| Trạng thái | Ý nghĩa |
+<p align="center">
+  <img src="./docs/images/face_covered.jpg" width="600" alt="Face covering detection results">
+</p>
+
+<p align="center"><i>Figure 6. Face covering detection results</i></p>
+
+| State | Description |
 | --- | --- |
-| `CLEAR` | Không phát hiện tình trạng che phủ vùng mặt. |
-| `COVERED` | Phát hiện dấu hiệu vùng mặt bị che phủ. |
-| `UNKNOWN` | Chưa đủ thông tin để kết luận. |
+| `CLEAR` | No face covering detected. |
+| `COVERED` | Signs of face covering detected. |
+| `UNKNOWN` | Insufficient information to determine the state. |
 
-Chức năng dựa trên dữ liệu hình ảnh, **không trực tiếp đo nhịp thở hay chỉ số sinh tồn**.
+This feature relies on image data and **does not directly measure breathing rate or vital signs**.
 
-### 4.4. Nhận diện tiếng khóc
+### 4.4. Infant Cry Detection
 
-Âm thanh từ microphone được thu ở cấu hình **16 kHz, một kênh, PCM 16 bit**, sau đó được tiền xử lý và đưa vào mô hình TensorFlow Lite dựa trên YAMNet.
+Audio from the microphone is captured at **16 kHz, mono, 16-bit PCM**, then preprocessed and passed to a YAMNet-based TensorFlow Lite model.
 
-Quá trình xử lý gồm thu nhận âm thanh, chuẩn hóa dữ liệu, suy luận mô hình, đánh giá độ tin cậy và xác nhận kết quả theo thời gian. Trạng thái được biểu diễn là `CRY` (có tiếng khóc) hoặc `NO CRY` (không có tiếng khóc).
+The processing pipeline includes audio acquisition, data normalization, model inference, confidence evaluation, and temporal confirmation. The output states are `CRY` (crying detected) and `NO CRY` (no crying detected).
 
-Việc xác nhận theo nhiều cửa sổ âm thanh giúp hạn chế kích hoạt do nhiễu hoặc tín hiệu ngắn. Các ngưỡng nhận diện và chính sách xác nhận được quản lý trong mã nguồn tương ứng với từng phiên bản thử nghiệm.
+Confirmation across multiple audio windows helps reduce triggers caused by noise or brief signals. Detection thresholds and confirmation policies are managed in the source code for each experimental version.
 
-### 4.5. Xác nhận trạng thái theo thời gian
+### 4.5. Temporal State Confirmation
 
-Kết quả suy luận đơn lẻ có thể sai lệch do thay đổi ánh sáng, chuyển động, che khuất hoặc tiếng ồn. Vì vậy, hệ thống kết hợp các kết quả theo thời gian trước khi xác nhận sự kiện cần xử lý, đồng thời có cơ chế hạn chế cảnh báo lặp lại liên tục.
+Individual inference results can be affected by changes in lighting, movement, occlusion, or noise. The system therefore combines results over time before confirming events that require action. It also includes mechanisms to limit repeated alerts.
 
-### 4.6. Cảnh báo qua Telegram và SMS
+### 4.6. Telegram and SMS Alerts
 
-**Telegram** là kênh cảnh báo chính. Thông báo có thể kèm loại sự kiện, thời điểm xảy ra và ảnh chụp đối với các sự kiện hình ảnh. Hệ thống hỗ trợ **xác nhận đã nhận cảnh báo (ACK)** để quản lý trạng thái xử lý.
+**Telegram** is the primary alert channel. Notifications may include the event type, timestamp, and a snapshot for vision-related events. The system supports **alert acknowledgment (ACK)** to manage alert processing states.
 
-**SMS qua SIM7600CE** là kênh cảnh báo dự phòng, được điều phối theo điều kiện cảnh báo và trạng thái của kênh chính. Thông tin gửi và phản hồi của module được xử lý bằng các lệnh AT.
-
-<p align="center">
-  <img src="./docs/images/telegram_alert.jpg" width="750" alt="Cảnh báo qua Telegram">
-</p>
-
-<p align="center"><i>Hình 7. Thông báo và xác nhận cảnh báo qua Telegram</i></p>
+**SMS via SIM7600CE** serves as a fallback alert channel, coordinated according to alert conditions and the status of the primary channel. Message submission and module responses are handled using AT commands.
 
 <p align="center">
-  <img src="./docs/images/sms_alert.jpg" width="650" alt="Cảnh báo SMS dự phòng">
+  <img src="./docs/images/telegram_alert.jpg" width="750" alt="Telegram alerts">
 </p>
 
-<p align="center"><i>Hình 8. Tin nhắn SMS cảnh báo dự phòng</i></p>
+<p align="center"><i>Figure 7. Telegram notifications and alert acknowledgment</i></p>
 
-### 4.7. Phát âm thanh trắng
+<p align="center">
+  <img src="./docs/images/sms_alert.jpg" width="650" alt="Fallback SMS alert">
+</p>
 
-Hệ thống hỗ trợ phát âm thanh trắng qua loa USB nhằm phục vụ chức năng hỗ trợ chăm sóc trẻ. Việc phát âm thanh được điều phối theo trạng thái giám sát và các điều kiện kích hoạt; **không phải cứ phát hiện tiếng khóc là loa sẽ phát ngay**.
+<p align="center"><i>Figure 8. Fallback SMS alert message</i></p>
 
-### 4.8. Lưu trữ sự kiện
+### 4.7. White Noise Playback
 
-Cơ sở dữ liệu **SQLite** lưu thông tin sự kiện, trạng thái cảnh báo và các dữ liệu phục vụ theo dõi, kiểm thử. Đối với sự kiện hình ảnh phù hợp, hệ thống có thể lưu ảnh tại thời điểm phát hiện.
+The system supports white noise playback through a USB speaker as a caregiver assistance feature. Playback is coordinated according to monitoring states and activation conditions; **detecting crying does not necessarily trigger immediate playback**.
 
-### 4.9. Quản lý sự kiện và vận hành liên tục
+### 4.8. Event Storage
 
-Ở các phiên bản thử nghiệm ban đầu, hệ thống sử dụng tham số `max-events` để giới hạn tổng số tuyến cảnh báo được tạo trong một phiên chạy.
+An **SQLite** database stores event information, alert states, and data used for monitoring and testing. For applicable vision events, the system can also save snapshots captured at the time of detection.
 
-Đối với chế độ giám sát liên tục của Real Baby R46I, chương trình bổ sung cơ chế cho phép sử dụng:
+### 4.9. Event Management and Continuous Operation
+
+In earlier experimental versions, the system used the `max-events` parameter to limit the total number of alert routes created during a session.
+
+For continuous monitoring in Real Baby R46I mode, the application introduces a mechanism that supports:
 
 `--seconds 0 --max-events 0`
 
-Trong đó:
+Where:
 
-- `--seconds 0`: không đặt giới hạn thời gian cho vòng lặp giám sát.
-- `--max-events 0`: kích hoạt cơ chế không giới hạn tổng số tuyến cảnh báo theo phiên thông qua adapter R46I.
+- `--seconds 0`: removes the time limit on the monitoring loop.
+- `--max-events 0`: enables unlimited alert routes per session through the R46I adapter.
 
-Cơ chế này loại bỏ giới hạn tổng số sự kiện của bộ điều phối, nhưng không vô hiệu hóa các chính sách kiểm tra tính hợp lệ của sự kiện, chống trùng, xác nhận ACK hoặc hạn chế cảnh báo lặp.
+This mechanism removes the coordinator's total event limit without disabling event validation, duplicate prevention, ACK handling, or repeated-alert suppression policies.
 
-Chương trình cũng hỗ trợ quản lý tiến trình bằng systemd, bao gồm gửi tín hiệu dừng, theo dõi mã thoát và cấu hình khởi động lại có giới hạn khi xảy ra lỗi.
+The application also supports process management through systemd, including stop signals, exit code monitoring, and limited restart attempts in the event of a failure.
 
-## 5. Lưu đồ thuật toán
+## 5. Algorithm Flowcharts
 
-### 5.1. Xử lý hình ảnh
-
-<p align="center">
-  <img src="./docs/images/luudo_hinhanh.jpg" width="750" alt="Lưu đồ xử lý hình ảnh">
-</p>
-
-<p align="center"><i>Hình 9. Lưu đồ xử lý hình ảnh</i></p>
-
-### 5.2. Nhận diện tiếng khóc
+### 5.1. Vision Processing
 
 <p align="center">
-  <img src="./docs/images/luudo_tiengkhoc.jpg" width="450" alt="Lưu đồ nhận diện tiếng khóc">
+  <img src="./docs/images/luudo_hinhanh.jpg" width="750" alt="Vision processing flowchart">
 </p>
 
-<p align="center"><i>Hình 10. Lưu đồ nhận diện tiếng khóc</i></p>
+<p align="center"><i>Figure 9. Vision processing flowchart</i></p>
 
-### 5.3. Điều phối cảnh báo
+### 5.2. Cry Detection
 
 <p align="center">
-  <img src="./docs/images/luudo_canhbao.jpg" width="750" alt="Lưu đồ xử lý cảnh báo">
+  <img src="./docs/images/luudo_tiengkhoc.jpg" width="450" alt="Cry detection flowchart">
 </p>
 
-<p align="center"><i>Hình 11. Lưu đồ xử lý và điều phối cảnh báo</i></p>
+<p align="center"><i>Figure 10. Cry detection flowchart</i></p>
 
-## 6. Cấu trúc kho mã nguồn
+### 5.3. Alert Coordination
+
+<p align="center">
+  <img src="./docs/images/luudo_canhbao.jpg" width="750" alt="Alert processing flowchart">
+</p>
+
+<p align="center"><i>Figure 11. Alert processing and coordination flowchart</i></p>
+
+## 6. Repository Structure
 
 ```text
 baby-sleep-safety-monitor/
-├── configs/                         # Cấu hình dữ liệu và mô hình
+├── configs/                         # Dataset and model configurations
 ├── datasets/
-│   └── posture_v4/                  # Bộ dữ liệu tư thế được công bố
+│   └── posture_v4/                  # Published posture dataset
 ├── deployment/
 │   └── systemd/
-│       ├── baby-real-r46i.service   # Dịch vụ tự khởi chạy Real Baby
-│       └── README.md                # Hướng dẫn triển khai dịch vụ
+│       ├── baby-real-r46i.service   # Real Baby automatic startup service
+│       └── README.md                # Service deployment guide
 ├── docs/
-│   ├── images/                      # Ảnh hệ thống, kết quả và lưu đồ
+│   ├── images/                      # System images, results, and flowcharts
 │   ├── DATASETS_AND_MODELS.md
 │   └── SOURCE_NOTES.md
-├── models/                           # Các mô hình AI
+├── models/                          # AI models
 ├── src/
 │   ├── step260r46i_candidate/
-│   │   ├── run_live.py              # Chương trình khởi chạy
+│   │   ├── run_live.py              # Application launcher
 │   │   ├── r46l_real_live_candidate.py
-│   │   ├── r46i_unlimited_boot.py    # Adapter không giới hạn sự kiện
+│   │   ├── r46i_unlimited_boot.py   # Unlimited-event adapter
 │   │   ├── selftest_r46i_unlimited_integration.py
-│   │   └── ...                      # Các module tích hợp liên quan
-│   ├── step260r46f_candidate/        # Các thành phần tích hợp liên quan
-│   ├── real_baby_unified_v31/        # Xử lý thị giác và tư thế
-│   ├── baby_monitor_runtime_v1/     # Các thành phần xử lý nền tảng
-│   ├── yamnet_cry_pipeline_v2/      # Xử lý tiếng khóc và cảnh báo
-│   └── research/                     # Mã nguồn nghiên cứu tư thế V2/V3
+│   │   └── ...                      # Related integration modules
+│   ├── step260r46f_candidate/       # Related integration components
+│   ├── real_baby_unified_v31/       # Vision and posture processing
+│   ├── baby_monitor_runtime_v1/     # Core processing components
+│   ├── yamnet_cry_pipeline_v2/      # Cry detection and alert processing
+│   └── research/                   # V2/V3 posture research source code
 ├── results/
-│   ├── system_tests/                # Kiểm thử toàn hệ thống
-│   ├── vision/                      # Kiểm thử thị giác và vùng đầu
-│   └── research/                    # Kết quả nghiên cứu theo giai đoạn
+│   ├── system_tests/               # End-to-end system tests
+│   ├── vision/                     # Vision and head region tests
+│   └── research/                   # Research results by development stage
 ├── .gitattributes
 ├── .gitignore
 └── README.md
 ```
 
-Sơ đồ chỉ thể hiện các thư mục chính; mã nguồn còn có những thư mục theo từng bước phát triển và thử nghiệm.
+The tree shows only the main directories. The repository also contains directories for individual development and experimental stages.
 
-**Mã nguồn chương trình tích hợp:** [`src/step260r46i_candidate/run_live.py`](src/step260r46i_candidate/run_live.py).
+**Integrated application source code:** [`src/step260r46i_candidate/run_live.py`](src/step260r46i_candidate/run_live.py).
 
-**Bộ điều chỉnh giới hạn sự kiện:** [`src/step260r46i_candidate/r46i_unlimited_boot.py`](src/step260r46i_candidate/r46i_unlimited_boot.py).
+**Event limit adapter:** [`src/step260r46i_candidate/r46i_unlimited_boot.py`](src/step260r46i_candidate/r46i_unlimited_boot.py).
 
-**Bài kiểm thử tích hợp:** [`src/step260r46i_candidate/selftest_r46i_unlimited_integration.py`](src/step260r46i_candidate/selftest_r46i_unlimited_integration.py).
+**Integration test:** [`src/step260r46i_candidate/selftest_r46i_unlimited_integration.py`](src/step260r46i_candidate/selftest_r46i_unlimited_integration.py).
 
-**Cấu hình và hướng dẫn triển khai systemd:** [`deployment/systemd/`](deployment/systemd/).
+**systemd configuration and deployment guide:** [`deployment/systemd/`](deployment/systemd/).
 
-**Các bước nghiên cứu tư thế:** [`src/research/posture_candidate_v2/`](src/research/posture_candidate_v2/) và [`src/research/posture_candidate_v3/`](src/research/posture_candidate_v3/), bao gồm chọn dữ liệu, tạo tập dữ liệu, huấn luyện, so sánh phương án và đánh giá.
+**Posture research stages:** [`src/research/posture_candidate_v2/`](src/research/posture_candidate_v2/) and [`src/research/posture_candidate_v3/`](src/research/posture_candidate_v3/), including data selection, dataset preparation, training, comparison of approaches, and evaluation.
 
-## 7. Dữ liệu và mô hình
+## 7. Datasets and Models
 
-Tài liệu [DATASETS_AND_MODELS.md](docs/DATASETS_AND_MODELS.md) mô tả các bộ dữ liệu và mô hình được sử dụng trong quá trình xây dựng hệ thống.
+The [DATASETS_AND_MODELS.md](docs/DATASETS_AND_MODELS.md) document describes the datasets and models used during system development.
 
-- [`datasets/posture_v4/`](datasets/posture_v4/): dữ liệu tư thế và các tệp mô tả liên quan được công bố.
-- [`models/`](models/): các mô hình AI phục vụ nghiên cứu và triển khai.
-- [`configs/`](configs/): cấu hình và tài liệu liên quan đến dữ liệu, mô hình.
-- [`src/research/`](src/research/): các chương trình xử lý dữ liệu, huấn luyện và đánh giá.
+- [`datasets/posture_v4/`](datasets/posture_v4/): published posture data and related documentation.
+- [`models/`](models/): AI models for research and deployment.
+- [`configs/`](configs/): dataset and model configurations and related documentation.
+- [`src/research/`](src/research/): data processing, training, and evaluation scripts.
 
-Một số dữ liệu gốc, thông tin riêng tư và tài nguyên phụ thuộc môi trường triển khai không được đưa vào kho mã nguồn công khai.
+Some original datasets, private information, and deployment-specific resources are not included in the public repository.
 
-## 8. Kiểm thử và kết quả thực nghiệm
+## 8. Testing and Experimental Results
 
-Hệ thống được kiểm thử theo từng chức năng và ở mức tích hợp, bao gồm phát hiện trẻ, nhận diện tư thế, che phủ mặt, tiếng khóc, thu nhận dữ liệu trong điều kiện thiếu sáng, gửi cảnh báo, điều khiển âm thanh và ghi nhật ký sự kiện.
+The system was tested at both functional and integration levels, including infant detection, posture recognition, face covering detection, cry detection, low-light data acquisition, alert delivery, audio control, and event logging.
 
-Các tiêu chí đánh giá mô hình gồm độ chính xác, độ chính xác dự đoán dương (Precision), độ bao phủ (Recall), điểm F1, ma trận nhầm lẫn và thời gian suy luận, tùy theo đặc điểm từng bài toán.
+Depending on the task, model evaluation metrics include accuracy, precision, recall, F1 score, confusion matrix, and inference time.
 
-### 8.1. Kiểm thử hệ thống
+### 8.1. System Testing
 
-| Tài liệu | Nội dung |
+| Document | Description |
 | --- | --- |
-| [Ma trận kiểm thử](results/system_tests/FINAL_SYSTEM_TEST_MATRIX.csv) | Các trường hợp kiểm thử chức năng. |
-| [Báo cáo kiểm thử](results/system_tests/FINAL_SYSTEM_TEST_REPORT.json) | Kết quả kiểm thử hệ thống. |
-| [Danh mục bản triển khai](results/system_tests/FINAL_DEPLOYMENT_MANIFEST.json) | Thành phần và tài nguyên của bản triển khai được ghi nhận. |
-| [Kiểm thử xử lý hình ảnh](results/vision/) | Kết quả kiểm thử nhận diện thị giác, che mặt và vùng đầu. |
+| [Test matrix](results/system_tests/FINAL_SYSTEM_TEST_MATRIX.csv) | Functional test cases. |
+| [Test report](results/system_tests/FINAL_SYSTEM_TEST_REPORT.json) | System test results. |
+| [Deployment manifest](results/system_tests/FINAL_DEPLOYMENT_MANIFEST.json) | Recorded deployment components and resources. |
+| [Vision processing tests](results/vision/) | Test results for vision recognition, face covering, and head region processing. |
 
-### 8.2. Nghiên cứu và đánh giá mô hình
+### 8.2. Model Research and Evaluation
 
-| Nội dung | Tệp kết quả |
+| Description | Result file |
 | --- | --- |
-| So sánh đặc trưng tư thế BODY8 và ALL17 | [summary.json](results/research/posture_candidate_v2/results/step245e_compare_body8_all17/summary.json) |
-| Đánh giá toàn bộ chuỗi xử lý tư thế | [STEP250B_RESULT.json](results/research/posture_candidate_v3/evidence/step250b_full_pipeline/STEP250B_RESULT.json) |
-| Thử nghiệm mô hình tư thế V3.1 | [STEP250C_RESULT.json](results/research/posture_candidate_v3/evidence/step250c_candidate_v3_1/STEP250C_RESULT.json) |
-| Kiểm tra phần mềm xử lý hình ảnh trên Pi | [STEP257D_RESULT.json](results/research/real_baby_unified_v31/evidence/step257d/STEP257D_RESULT.json) |
-| Đánh giá nhận diện tiếng khóc | [step42_unseen_live_eval_v1.csv](results/research/yamnet_cry_pipeline_v2/pi_results/unseen_live_eval_v1/step42_unseen_live_eval_v1.csv) |
-| Toàn bộ kết quả nghiên cứu được công bố | [results/research/](results/research/) |
+| Comparison of BODY8 and ALL17 posture features | [summary.json](results/research/posture_candidate_v2/results/step245e_compare_body8_all17/summary.json) |
+| Evaluation of the complete posture pipeline | [STEP250B_RESULT.json](results/research/posture_candidate_v3/evidence/step250b_full_pipeline/STEP250B_RESULT.json) |
+| V3.1 posture model evaluation | [STEP250C_RESULT.json](results/research/posture_candidate_v3/evidence/step250c_candidate_v3_1/STEP250C_RESULT.json) |
+| Vision software testing on Raspberry Pi | [STEP257D_RESULT.json](results/research/real_baby_unified_v31/evidence/step257d/STEP257D_RESULT.json) |
+| Cry detection evaluation | [step42_unseen_live_eval_v1.csv](results/research/yamnet_cry_pipeline_v2/pi_results/unseen_live_eval_v1/step42_unseen_live_eval_v1.csv) |
+| All published research results | [results/research/](results/research/) |
 
-Các tệp trong `results/research/` được giữ theo tên nhánh và giai đoạn nghiên cứu để bảo toàn nguồn gốc. **Kết quả của những thử nghiệm trung gian không đồng nghĩa với kết quả cuối cùng của hệ thống**, vì dữ liệu, mô hình và điều kiện đánh giá có thể khác nhau.
+Files in `results/research/` retain their original branch and research stage names to preserve provenance. **Intermediate experimental results do not represent the final performance of the system**, as datasets, models, and evaluation conditions may differ.
 
-### 8.3. Kiểm thử vận hành liên tục và quản lý tiến trình
+### 8.3. Continuous Operation and Process Management Testing
 
-Đối với Real Baby R46I, hệ thống đã được bổ sung và kiểm thử cơ chế loại bỏ giới hạn tổng số tuyến cảnh báo theo phiên.
+For Real Baby R46I, a mechanism for removing the per-session limit on the total number of alert routes was implemented and tested.
 
-Bài kiểm thử tích hợp sử dụng `LifecycleCoordinator`, cơ sở dữ liệu SQLite tạm và bộ vận chuyển giả lập, không cần truy cập camera, microphone hoặc gửi thông báo thật.
+The integration test uses `LifecycleCoordinator`, a temporary SQLite database, and a mock alert transport. It does not require access to the camera or microphone and does not send real notifications.
 
-Kết quả:
+Results:
 
-| Nội dung kiểm thử | Kết quả |
+| Test case | Result |
 | --- | --- |
-| Khởi tạo bộ điều phối không giới hạn sự kiện | PASS |
-| Tiếp nhận liên tiếp 15 sự kiện | PASS |
-| Sự kiện thứ 11–15 không bị chặn bởi giới hạn tổng | PASS |
-| Kiểm tra chống trùng `event_id` | PASS |
-| SQLite ghi nhận đủ 15 tuyến cảnh báo | PASS |
-| Bộ vận chuyển giả lập xử lý 15 lượt gửi Telegram | PASS |
-| ACK ngăn SMS dự phòng trong bài kiểm thử | PASS |
-| Kiểm thử tích hợp thông qua `systemd-run` | PASS |
-| Truyền mã thoát chương trình con về launcher | PASS |
-| Chuyển tiếp SIGINT và dừng an toàn giả lập | PASS |
-| systemd gửi SIGINT khi dừng dịch vụ thử nghiệm | PASS |
-| Kiểm tra cú pháp file systemd | PASS |
+| Initialize the coordinator in unlimited-event mode | PASS |
+| Accept 15 consecutive events | PASS |
+| Events 11–15 are not blocked by the total event limit | PASS |
+| Check duplicate `event_id` prevention | PASS |
+| SQLite records all 15 alert routes | PASS |
+| Mock transport handles 15 Telegram sends | PASS |
+| ACK prevents fallback SMS during the test | PASS |
+| Integration testing through `systemd-run` | PASS |
+| Propagate child process exit codes to the launcher | PASS |
+| Simulated SIGINT forwarding and graceful shutdown | PASS |
+| systemd sends SIGINT when stopping the test service | PASS |
+| Validate systemd unit file syntax | PASS |
 
-Bài kiểm thử tích hợp kết thúc với trạng thái:
+The integration test completes with the following status:
 
 ```text
 R46I_UNLIMITED_INTEGRATION_PASS
 ```
 
-Bài kiểm thử này xác nhận bộ điều phối không còn chặn các sự kiện thử nghiệm sau giới hạn 10 sự kiện và các cơ chế ACK, chống trùng vẫn hoạt động trong phạm vi kiểm thử.
+This test confirms that the coordinator no longer blocks test events after the previous limit of 10 events, while ACK handling and duplicate prevention remain functional within the scope of the test.
 
-Các kết quả trên **không đồng nghĩa hệ thống đã được xác nhận vận hành liên tục không gián đoạn trong nhiều ngày**, hoặc đã kiểm thử đầy đủ khả năng phục hồi và gửi cảnh báo thật sau khi khởi động lại.
+These results **do not establish that the system can operate continuously without interruption for multiple days**, nor do they establish that recovery and real alert delivery after a restart have been fully tested.
 
-Mã nguồn bài kiểm thử được lưu tại:
+The integration test source code is available at:
 
 [`src/step260r46i_candidate/selftest_r46i_unlimited_integration.py`](src/step260r46i_candidate/selftest_r46i_unlimited_integration.py).
 
-## 9. Cài đặt và khởi chạy
+## 9. Installation and Startup
 
-### 9.1. Phần mềm cần thiết
+### 9.1. Software Requirements
 
-- Raspberry Pi OS và Python 3.
+- Raspberry Pi OS and Python 3.
 - OpenCV, NumPy, ONNX Runtime, TensorFlow Lite Runtime.
-- ALSA, PySerial và SQLite.
-- Các mô hình, thiết bị ngoại vi và cấu hình phù hợp với phiên bản triển khai.
-- systemd để quản lý dịch vụ giám sát khi triển khai tự khởi chạy.
+- ALSA, PySerial, and SQLite.
+- Models, peripherals, and configurations appropriate for the deployment version.
+- systemd for monitoring service management when automatic startup is deployed.
 
-Kho mã nguồn chứa các thành phần nghiên cứu và triển khai; không phải mọi thành phần đều có thể chạy ngay trên một thiết bị mới chỉ bằng thao tác clone repository. Cần chuẩn bị đúng môi trường Python, đường dẫn mô hình, các module phụ thuộc và cấu hình thiết bị.
+The repository contains both research and deployment components. Not all components can be run immediately on a new device simply by cloning the repository. The appropriate Python environment, model paths, module dependencies, and device configurations must be prepared.
 
-### 9.2. Kiểm tra thiết bị
+### 9.2. Device Verification
 
 ```bash
 lsusb
@@ -398,15 +397,15 @@ aplay -l
 ls /dev/ttyUSB*
 ```
 
-Thông tin cần cấu hình gồm đường dẫn mô hình, thiết bị camera và âm thanh, thông tin Telegram, số điện thoại nhận SMS và cổng nối tiếp của SIM7600CE. Không công khai mã truy cập Telegram hoặc thông tin cá nhân trong mã nguồn.
+Required configuration includes model paths, camera and audio devices, Telegram settings, the SMS recipient phone number, and the SIM7600CE serial port. Do not publish Telegram access tokens or personal information in the source code.
 
-### 9.3. Khởi chạy thủ công
+### 9.3. Manual Startup
 
-Trên Raspberry Pi đã được cấu hình đầy đủ, chương trình tích hợp Real Baby được lưu tại:
+On a fully configured Raspberry Pi, the Real Baby integrated application is located at:
 
 `/home/pi4/step260r46i_candidate/run_live.py`
 
-Lệnh khởi chạy ở chế độ giám sát liên tục:
+Launch the application in continuous monitoring mode:
 
 ```bash
 cd /home/pi4/step260r46i_candidate
@@ -419,45 +418,45 @@ python3 -u run_live.py \
   --max-events 0
 ```
 
-Trong đó, `--real` cho phép sử dụng các kênh cảnh báo thật, còn `--speaker-real --volume-checked` yêu cầu người vận hành đã kiểm tra âm lượng trước khi sử dụng loa.
+The `--real` flag enables real alert channels, while `--speaker-real --volume-checked` indicates that the operator has verified the speaker volume before use.
 
-**Lưu ý:** Lệnh trên chỉ dành cho thiết bị đã cấu hình và kiểm tra đầy đủ. Khi chạy, chương trình có thể gửi cảnh báo thật. Không khởi chạy đồng thời một chương trình khác đang sử dụng cùng camera, microphone hoặc các thiết bị cảnh báo.
+**Note:** This command is intended only for a fully configured and verified device. The application may send real alerts when running. Do not simultaneously run another application that uses the same camera, microphone, or alert devices.
 
-### 9.4. Tự khởi chạy bằng systemd
+### 9.4. Automatic Startup with systemd
 
-Hệ thống cung cấp file cấu hình systemd để hỗ trợ tự khởi chạy chương trình giám sát khi Raspberry Pi hoàn tất quá trình khởi động hệ điều hành.
+The system provides a systemd configuration file to support automatic startup of the monitoring application after Raspberry Pi OS has booted.
 
-Tệp cấu hình:
+Service configuration:
 
 [`deployment/systemd/baby-real-r46i.service`](deployment/systemd/baby-real-r46i.service)
 
-Tệp hướng dẫn:
+Deployment guide:
 
 [`deployment/systemd/README.md`](deployment/systemd/README.md)
 
-Cấu hình chính:
+Main configuration:
 
-| Thuộc tính | Giá trị |
+| Property | Value |
 | --- | --- |
-| Chương trình khởi chạy | `run_live.py` |
-| Giới hạn thời gian | `--seconds 0` |
-| Giới hạn tổng sự kiện | `--max-events 0` |
-| Chính sách khởi động lại | `Restart=on-failure` |
-| Thời gian chờ trước khi khởi động lại | `RestartSec=30s` |
-| Khoảng thời gian giới hạn khởi động | `StartLimitIntervalSec=600s` |
-| Số lần khởi động được giới hạn | `StartLimitBurst=3` |
-| Tín hiệu dừng | `SIGINT` |
-| Thời gian chờ dừng | `TimeoutStopSec=90s` |
+| Application launcher | `run_live.py` |
+| Time limit | `--seconds 0` |
+| Total event limit | `--max-events 0` |
+| Restart policy | `Restart=on-failure` |
+| Restart delay | `RestartSec=30s` |
+| Startup rate-limit interval | `StartLimitIntervalSec=600s` |
+| Maximum startup attempts within the interval | `StartLimitBurst=3` |
+| Stop signal | `SIGINT` |
+| Stop timeout | `TimeoutStopSec=90s` |
 
-Sau khi triển khai đúng mã nguồn và môi trường phụ thuộc trên Raspberry Pi, người vận hành có thể cài đặt file dịch vụ vào thư mục `/etc/systemd/system/`, nạp lại cấu hình và kích hoạt dịch vụ theo hướng dẫn trong `deployment/systemd/README.md`.
+After deploying the correct source code and dependency environment on the Raspberry Pi, the operator can install the service file in `/etc/systemd/system/`, reload the configuration, and enable the service according to the instructions in `deployment/systemd/README.md`.
 
-File dịch vụ sử dụng các đường dẫn tuyệt đối phù hợp với cấu hình Raspberry Pi của dự án. Nếu triển khai sang thiết bị khác, cần điều chỉnh đường dẫn và môi trường thực thi tương ứng.
+The service file uses absolute paths specific to the project's Raspberry Pi configuration. When deploying to another device, the paths and runtime environment must be adjusted accordingly.
 
-**Trạng thái kiểm thử:** Cấu hình systemd và các cơ chế quản lý tiến trình đã vượt qua những bài kiểm thử ngoại tuyến. Dịch vụ Real Baby chưa được kích hoạt và chưa được xác nhận tự khởi chạy sau khi cấp nguồn trong cấu hình triển khai hiện tại.
+**Test status:** The systemd configuration and process management mechanisms have passed offline tests. In the current deployment configuration, the Real Baby service has not been enabled, and automatic startup after power-on has not yet been verified.
 
-### 9.5. Kiểm thử ngoại tuyến
+### 9.5. Offline Testing
 
-Bài kiểm thử tích hợp cho cơ chế không giới hạn tổng số sự kiện:
+Integration test for unlimited-event operation:
 
 ```bash
 PYTHONPATH=/usr/lib/python3/dist-packages \
@@ -465,51 +464,51 @@ PYTHONPATH=/usr/lib/python3/dist-packages \
 -u /home/pi4/step260r46i_candidate/selftest_r46i_unlimited_integration.py
 ```
 
-Bài kiểm thử sử dụng sự kiện, cơ sở dữ liệu và bộ vận chuyển thử nghiệm. Nó không truy cập camera, microphone hoặc gửi Telegram/SMS thật.
+The test uses test events, a test database, and a mock transport. It does not access the camera or microphone or send real Telegram or SMS notifications.
 
-## 10. Kết quả đạt được và hạn chế
+## 10. Achievements and Limitations
 
-### 10.1. Kết quả đạt được
+### 10.1. Achievements
 
-- Hoàn thiện nguyên mẫu giám sát trên Raspberry Pi 4.
-- Tích hợp thu nhận hình ảnh, âm thanh và các thiết bị ngoại vi.
-- Triển khai các mô hình AI trực tiếp trên thiết bị nhúng.
-- Xây dựng cơ chế phát hiện trẻ, phân tích tư thế và che phủ mặt.
-- Xây dựng chức năng nhận diện tiếng khóc và xác nhận theo thời gian.
-- Tích hợp cảnh báo Telegram, xác nhận thông báo và SMS dự phòng.
-- Tích hợp phát âm thanh trắng và ghi nhận sự kiện bằng SQLite.
-- Bổ sung cơ chế không giới hạn tổng số sự kiện theo phiên cho bộ điều phối Real Baby R46I.
-- Kiểm thử tích hợp 15 sự kiện với SQLite và bộ vận chuyển cảnh báo giả lập.
-- Xây dựng cấu hình systemd để hỗ trợ tự khởi chạy và khởi động lại khi chương trình báo lỗi.
-- Kiểm thử ngoại tuyến khả năng truyền mã lỗi, chuyển tiếp SIGINT và dừng an toàn của chương trình.
-- Thực hiện các thử nghiệm riêng lẻ và tích hợp trên hệ thống thực tế, đồng thời bổ sung các bài kiểm thử phần mềm ngoại tuyến.
+- Completed a monitoring system prototype on Raspberry Pi 4.
+- Integrated image and audio acquisition with peripheral devices.
+- Deployed AI models directly on an embedded device.
+- Developed infant detection, posture analysis, and face covering detection mechanisms.
+- Implemented cry detection and temporal confirmation.
+- Integrated Telegram alerts, alert acknowledgment, and fallback SMS.
+- Integrated white noise playback and SQLite event logging.
+- Added unlimited-event operation per session to the Real Baby R46I coordinator.
+- Completed integration testing with 15 events using SQLite and a mock alert transport.
+- Developed a systemd configuration to support automatic startup and restart on application failure.
+- Completed offline tests for exit code propagation, SIGINT forwarding, and graceful shutdown.
+- Conducted individual and integration tests on the physical system, supplemented by offline software tests.
 
-### 10.2. Hạn chế
+### 10.2. Limitations
 
-- Kết quả nhận diện phụ thuộc vào góc camera, ánh sáng và mức độ che khuất.
-- Bộ dữ liệu chưa bao phủ mọi tình huống có thể xuất hiện trong thực tế.
-- Tài nguyên tính toán của Raspberry Pi 4 còn hạn chế.
-- Chất lượng nhận diện tiếng khóc phụ thuộc vào tiếng ồn và vị trí microphone.
-- Việc gửi cảnh báo chịu ảnh hưởng của trạng thái kết nối mạng và module truyền thông.
-- Cơ chế vận hành không giới hạn sự kiện mới được xác nhận ở mức kiểm thử tích hợp ngoại tuyến; cần đánh giá thêm với toàn bộ hệ thống hoạt động trong thời gian dài.
-- Dịch vụ Real Baby chưa được xác nhận qua kiểm thử tự khởi chạy sau khi cấp nguồn và phục hồi khi lỗi phần cứng xảy ra trong thực tế.
-- Cần tiếp tục đánh giá khả năng quản lý dung lượng nhật ký và tính liên tục của trạng thái cảnh báo sau khi tiến trình khởi động lại.
+- Recognition performance depends on camera angle, lighting, and the degree of occlusion.
+- The dataset does not cover every situation that may occur in real-world environments.
+- The Raspberry Pi 4 has limited computational resources.
+- Cry detection performance depends on background noise and microphone placement.
+- Alert delivery is affected by network connectivity and communication module status.
+- Unlimited-event operation has only been verified through offline integration testing; further evaluation is required with the complete system operating over extended periods.
+- Automatic startup after power-on and recovery from real hardware failures have not yet been verified for the Real Baby service.
+- Log storage management and the continuity of alert states across process restarts require further evaluation.
 
-## 11. Hướng phát triển
+## 11. Future Work
 
-- Mở rộng bộ dữ liệu huấn luyện và kiểm thử.
-- Cải thiện độ chính xác và độ ổn định của mô hình AI.
-- Tối ưu tốc độ xử lý và mức sử dụng tài nguyên trên Raspberry Pi.
-- Nghiên cứu lượng tử hóa mô hình để giảm chi phí suy luận.
-- Nâng cao khả năng tự phát hiện lỗi và khôi phục hoạt động khi camera, microphone hoặc các dịch vụ gặp sự cố.
-- Tiếp tục kiểm thử tự khởi chạy, phục hồi sau lỗi và điều phối cảnh báo trong điều kiện vận hành thực tế.
-- Bổ sung cơ chế quản lý dung lượng nhật ký, cơ sở dữ liệu và ảnh sự kiện khi giám sát lâu dài.
-- Cải tiến cách bố trí phần cứng, giao diện theo dõi và truy xuất lịch sử.
-- Mở rộng đánh giá trong nhiều điều kiện giám sát và thời gian vận hành dài hơn.
+- Expand training and testing datasets.
+- Improve AI model accuracy and robustness.
+- Optimize processing speed and resource usage on the Raspberry Pi.
+- Explore model quantization to reduce inference costs.
+- Improve automatic fault detection and recovery when the camera, microphone, or services encounter errors.
+- Continue testing automatic startup, failure recovery, and alert coordination under real-world operating conditions.
+- Introduce storage management mechanisms for logs, databases, and event snapshots during long-term monitoring.
+- Improve hardware arrangement, monitoring interface, and event history retrieval.
+- Extend evaluation across more monitoring conditions and longer operating periods.
 
-## 12. Tài liệu tham khảo
+## 12. References
 
-- [Tài liệu Raspberry Pi](https://www.raspberrypi.com/documentation/)
+- [Raspberry Pi Documentation](https://www.raspberrypi.com/documentation/)
 - [Ultralytics YOLO](https://docs.ultralytics.com/)
 - [OpenMMLab MMPose](https://github.com/open-mmlab/mmpose)
 - [RTMPose](https://github.com/open-mmlab/mmpose/tree/main/projects/rtmpose)
@@ -526,13 +525,13 @@ Bài kiểm thử sử dụng sự kiện, cơ sở dữ liệu và bộ vận c
 
 ```text
 Thank you for visiting this repository.
-If you have any questions or feedback about the game design or firmware, feel free to reach out directly.
+If you have any questions or feedback about the system design or embedded software, feel free to reach out directly.
 ```
 
 **My contact:**
 
-[![Email](https://img.shields.io/badge/Email-trieuhagiang1312%40gmail.com-EA4335?style=flat\&logo=gmail\&logoColor=white)](mailto:trieuhagiang1312@gmail.com)
-[![GitHub](https://img.shields.io/badge/GitHub-TrieuHzang-181717?style=flat\&logo=github\&logoColor=white)](https://github.com/TrieuHzang)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-haazangg-0A66C2?style=flat\&logo=linkedin\&logoColor=white)](https://www.linkedin.com/in/haazangg/)
+[![Email](https://img.shields.io/badge/Email-trieuhagiang1312%40gmail.com-EA4335?style=flat&logo=gmail&logoColor=white)](mailto:trieuhagiang1312@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-TrieuHzang-181717?style=flat&logo=github&logoColor=white)](https://github.com/TrieuHzang)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-haazangg-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/haazangg/)
 
 > **Note:** This system is a research prototype developed as part of a graduation thesis. It is not a certified medical device and is not intended to replace direct caregiver supervision. Some datasets, deployment resources, and private configurations are not publicly available in this repository.
