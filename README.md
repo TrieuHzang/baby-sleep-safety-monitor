@@ -13,8 +13,6 @@
   <img src="https://img.shields.io/badge/Technology-Edge%20AI-007ACC" alt="Edge AI">
 </p>
 
-**Graduation Thesis - Embedded Systems Development, Academy of Cryptography Techniques.**
-
 <p align="center">
   <img src="./docs/images/san_pham.jpg" width="850" alt="System prototype">
 </p>
@@ -351,7 +349,7 @@ Results:
 | --- | --- |
 | Initialize the coordinator in unlimited-event mode | PASS |
 | Accept 15 consecutive events | PASS |
-| Events 11–15 are not blocked by the total event limit | PASS |
+| Events 11-15 are not blocked by the total event limit | PASS |
 | Check duplicate `event_id` prevention | PASS |
 | SQLite records all 15 alert routes | PASS |
 | Mock transport handles 15 Telegram sends | PASS |
